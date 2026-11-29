@@ -151,7 +151,7 @@
         {#if $authStore.signedIn}
           <a
             href="/account"
-            class="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-[10px] bg-primary-600 px-3.5 py-1.5 text-sm font-medium text-white shadow-[0_1px_2px_rgba(0,0,0,0.3),0_0_12px_rgba(225,29,52,0.15)] transition hover:bg-primary-500 hover:shadow-[0_1px_2px_rgba(0,0,0,0.3),0_0_20px_rgba(225,29,52,0.25)]"
+            class="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-[10px] bg-primary-600 px-3.5 py-1.5 text-sm font-medium text-white transition hover:bg-primary-500"
           >
             Open app
             <ArrowRight size={14} aria-hidden="true" />
@@ -165,7 +165,7 @@
           </a>
           <a
             href="/sign-up"
-            class="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-[10px] bg-primary-600 px-3.5 py-1.5 text-sm font-medium text-white shadow-[0_1px_2px_rgba(0,0,0,0.3),0_0_12px_rgba(225,29,52,0.15)] transition hover:bg-primary-500 hover:shadow-[0_1px_2px_rgba(0,0,0,0.3),0_0_20px_rgba(225,29,52,0.25)]"
+            class="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-[10px] bg-primary-600 px-3.5 py-1.5 text-sm font-medium text-white transition hover:bg-primary-500"
           >
             Get started
           </a>
@@ -302,7 +302,7 @@
       <div class="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
         <a
           href="/account"
-          class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[10px] bg-primary-600 px-6 py-3 text-sm font-medium text-white shadow-[0_1px_2px_rgba(0,0,0,0.3),0_0_12px_rgba(225,29,52,0.15)] transition hover:bg-primary-500 hover:shadow-[0_1px_2px_rgba(0,0,0,0.3),0_0_20px_rgba(225,29,52,0.25)]"
+          class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[10px] bg-primary-600 px-6 py-3 text-sm font-medium text-white transition hover:bg-primary-500"
         >
           Open the app
         </a>
@@ -404,8 +404,7 @@
     font-weight: 600;
     text-decoration: none;
     box-shadow:
-      0 1px 0 rgba(255, 255, 255, 0.06),
-      0 6px 18px rgba(225, 29, 52, 0.18);
+      0 1px 0 rgba(255, 255, 255, 0.06);
     transition: background-color 150ms ease, transform 150ms ease,
       box-shadow 150ms ease;
   }
@@ -421,8 +420,7 @@
   .signin-cta:focus-visible {
     outline: none;
     box-shadow:
-      0 0 0 2px rgba(225, 29, 52, 0.55),
-      0 6px 18px rgba(225, 29, 52, 0.25);
+      0 0 0 2px rgba(225, 29, 52, 0.55);
   }
 
   .signin-cta__hint {
