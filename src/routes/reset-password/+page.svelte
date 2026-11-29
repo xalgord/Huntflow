@@ -283,8 +283,7 @@
     font-weight: 600;
     color: #ffffff;
     text-decoration: none;
-    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06),
-      0 8px 24px rgba(225, 29, 52, 0.18);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
     transition: background-color 150ms ease, transform 150ms ease,
       box-shadow 150ms ease;
   }
@@ -296,8 +295,7 @@
   }
   .primary-link:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 2px rgba(225, 29, 52, 0.55),
-      0 8px 24px rgba(225, 29, 52, 0.25);
+    box-shadow: 0 0 0 2px rgba(225, 29, 52, 0.55);
   }
 
   /* Secondary link used for the "Request a new link" affordance.

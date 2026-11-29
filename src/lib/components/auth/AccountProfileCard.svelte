@@ -516,8 +516,7 @@
     font-size: 0.8125rem;
     font-weight: 600;
     cursor: pointer;
-    box-shadow: 0 1px 0 var(--hf-hairline),
-      0 6px 18px rgba(225, 29, 52, 0.18);
+    box-shadow: none;
     transition: background-color 150ms ease, transform 150ms ease,
       box-shadow 150ms ease;
   }
@@ -532,8 +531,7 @@
 
   .primary-btn:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 2px rgba(225, 29, 52, 0.55),
-      0 6px 18px rgba(225, 29, 52, 0.25);
+    box-shadow: 0 0 0 3px hsl(var(--primary) / 0.4);
   }
 
   .primary-btn:disabled {

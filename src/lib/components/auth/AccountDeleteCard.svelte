@@ -520,8 +520,7 @@
     font-size: 0.8125rem;
     font-weight: 600;
     cursor: pointer;
-    box-shadow: 0 1px 0 var(--hf-hairline),
-      0 6px 18px rgba(225, 29, 72, 0.25);
+    box-shadow: 0 1px 0 var(--hf-hairline);
     transition: background-color 150ms ease, border-color 150ms ease,
       transform 150ms ease, box-shadow 150ms ease;
   }
@@ -538,8 +537,7 @@
   .danger-btn:focus-visible {
     outline: none;
     border-color: var(--hf-text-red); /* rose-400 */
-    box-shadow: 0 0 0 2px rgba(251, 113, 133, 0.55),
-      0 6px 18px rgba(225, 29, 72, 0.3);
+    box-shadow: 0 0 0 2px rgba(251, 113, 133, 0.55);
   }
 
   .danger-btn:disabled {
