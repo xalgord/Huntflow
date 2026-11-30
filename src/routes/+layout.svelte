@@ -198,6 +198,14 @@
     };
   });
 
+  const AUTH_ROUTES = new Set([
+    '/sign-in',
+    '/sign-up',
+    '/forgot-password',
+    '/reset-password',
+    '/verify-email'
+  ]);
+
   $: pathname = normalizePathname($page.url.pathname);
   $: canonicalUrl = `${$page.url.origin}${pathname}`;
   // Treat marketing/auth/billing pages as "no-chrome": they have their own
@@ -217,10 +225,15 @@
   // /account is chromeless (marketing layout) only when the user is NOT
   // signed in — guests see a full-page sign-in CTA without the app shell.
   // Once signed in, /account behaves like a normal app page with sidebar.
+  //
+  // The password and email-action pages (/forgot-password,
+  // /reset-password, /verify-email) also render inside `AuthShell`.
+  // They are reached from emailed links, often on a device that has
+  // never opened HuntFlow, so they must not show the side nav or the
+  // first-run welcome sheet on top of the form.
   $: isMarketing =
     (IS_WEB && pathname === '/') ||
-    pathname === '/sign-in' ||
-    pathname === '/sign-up' ||
+    AUTH_ROUTES.has(pathname) ||
     (pathname === '/account' && !signedIn) ||
     (IS_WEB && pathname === '/pricing') ||
     (IS_WEB && pathname === '/demo') ||

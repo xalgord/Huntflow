@@ -231,7 +231,7 @@
             <p class="mt-1 text-emerald-100/80">{successCopy(mode).body}</p>
           </div>
         </div>
-        <a href="/dashboard" class="primary-link">
+        <a href="/dashboard" class="hf-button-primary h-11 w-full">
           <span>Go to dashboard</span>
         </a>
       </div>
@@ -250,7 +250,7 @@
             <p class="mt-1 text-rose-100/80">{applyError}</p>
           </div>
         </div>
-        <a href="/forgot-password" class="secondary-link">
+        <a href="/forgot-password" class="hf-button-secondary h-11 w-full">
           <span>Request a new link</span>
         </a>
       </div>
@@ -264,73 +264,3 @@
     <PasswordResetConfirmForm {oobCode} />
   {/if}
 </AuthShell>
-
-<style>
-  /* Primary link button — matches the AuthForm accent so the visual
-     language stays consistent across every auth surface. Contrast of
-     `#070d0a` text on `hsl(var(--primary))` clears WCAG AAA. */
-  .primary-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    min-height: 44px;
-    width: 100%;
-    border-radius: 0.5rem;
-    background-color: hsl(var(--primary));
-    padding: 0.625rem 1rem;
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: #ffffff;
-    text-decoration: none;
-    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
-    transition: background-color 150ms ease, transform 150ms ease,
-      box-shadow 150ms ease;
-  }
-  .primary-link:hover {
-    background-color: #c81530;
-  }
-  .primary-link:active {
-    transform: scale(0.985);
-  }
-  .primary-link:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 2px rgba(225, 29, 52, 0.55);
-  }
-
-  /* Secondary link used for the "Request a new link" affordance.
-     Neutral chrome with the agreed accent ring on focus so keyboard
-     users see the active control clearly. The 4.5:1 contrast on
-     `text-zinc-50` over `#0e1612` clears WCAG AA. */
-  .secondary-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    min-height: 44px;
-    width: 100%;
-    border-radius: 0.5rem;
-    border: 1px solid #27272a; /* zinc-800 */
-    background-color: #0e1612;
-    padding: 0.625rem 1rem;
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: #fafafa; /* zinc-50 */
-    text-decoration: none;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-    transition: border-color 150ms ease, background-color 150ms ease,
-      transform 150ms ease;
-  }
-  .secondary-link:hover {
-    border-color: #3f3f46; /* zinc-700 */
-    background-color: #131c17;
-  }
-  .secondary-link:active {
-    transform: scale(0.985);
-  }
-  .secondary-link:focus-visible {
-    outline: none;
-    border-color: hsl(var(--primary));
-    box-shadow: 0 0 0 2px rgba(225, 29, 52, 0.35);
-  }
-</style>

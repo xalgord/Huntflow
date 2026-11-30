@@ -60,6 +60,12 @@
   const MANAGE_ERROR_MESSAGE =
     "Couldn't open the subscription portal. Try again in a minute.";
 
+  /**
+   * Compact mode renders only the action (and errors) without the card
+   * chrome, for use inside another surface such as the pricing plan card.
+   */
+  export let compact = false;
+
   /** True while either action round-trip is in flight. Disables the CTA. */
   let busy = false;
   /** Inline error rendered beneath the CTA. Empty string hides it. */
@@ -139,11 +145,17 @@
   }
 </script>
 
-<section
-  class="sub-card hf-rim"
-  aria-labelledby="account-subscription-heading"
+<svelte:element
+  this={compact ? 'div' : 'section'}
+  class={compact ? 'sub-inline' : 'sub-card hf-rim'}
+  aria-labelledby={compact ? undefined : 'account-subscription-heading'}
   data-testid="subscription-card"
 >
+  {#if compact}
+    {#if isPro}
+      <p class="sub-inline__note">You’re on HuntFlow Pro.</p>
+    {/if}
+  {:else}
   <header class="sub-card__header">
     <div class="sub-card__title-row">
       <h2 id="account-subscription-heading" class="sub-card__title">
@@ -164,6 +176,7 @@
       {/if}
     </p>
   </header>
+  {/if}
 
   <div class="sub-card__actions">
     {#if isPro}
@@ -211,7 +224,7 @@
       {error}
     </p>
   {/if}
-</section>
+</svelte:element>
 
 <style>
   /* ----------------------------------------------------------------------- */
@@ -349,5 +362,30 @@
     .primary-btn {
       width: 100%;
     }
+  }
+
+  /* Compact mode (pricing plan card): full-width action, no card chrome. */
+  .sub-inline {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+
+  .sub-inline .sub-card__actions {
+    display: block;
+  }
+
+  .sub-inline .primary-btn {
+    width: 100%;
+    min-height: 44px;
+    border-radius: 0.75rem;
+    font-size: 0.9375rem;
+  }
+
+  .sub-inline__note {
+    margin: 0;
+    font-size: 0.8125rem;
+    text-align: center;
+    color: hsl(var(--muted-foreground));
   }
 </style>

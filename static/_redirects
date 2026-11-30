@@ -2,3 +2,4 @@
 /signup    /sign-up  302
 /register  /sign-up  302
 /billing   /pricing  302
+/landing   /         301
