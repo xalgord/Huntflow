@@ -1,3 +1,4 @@
 // Prerendered so Cloudflare Pages serves real HTML with a 200 on this
-// public route; app routes keep the SPA fallback shell (404.html).
+// public route with its content in the HTML; client-rendered app routes get
+// a copy of the app shell from scripts/postbuild-cf-pages.mjs.
 export const prerender = true;
