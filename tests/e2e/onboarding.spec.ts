@@ -41,4 +41,19 @@ test.describe('first-run onboarding', () => {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await consoleWatcher.assertClean();
   });
+
+  // Password-reset and email-verification links are often opened on a
+  // device that has never run HuntFlow. Those pages must show only the
+  // form: no app sidebar and no welcome sheet covering it.
+  for (const route of ['/forgot-password', '/reset-password?mode=resetPassword&oobCode=test', '/verify-email']) {
+    test(`keeps the app chrome and welcome sheet off ${route.split('?')[0]}`, async ({ page }) => {
+      await seedFirstRunApp(page);
+      await expect(page.getByRole('dialog', { name: 'Welcome to HuntFlow' })).toBeVisible();
+
+      await gotoAppRoute(page, route);
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      await expect(page.getByRole('dialog')).toHaveCount(0);
+      await expect(page.getByRole('navigation', { name: 'Primary' })).toHaveCount(0);
+    });
+  }
 });

@@ -1015,7 +1015,7 @@
               <label class="relative space-y-1.5">
                 <span class="hf-label">Search</span>
                 <div class="relative">
-                  <Search class="pointer-events-none absolute left-3 top-1/2 -tranzinc-y-1/2 text-muted-foreground" size={16} aria-hidden="true" />
+                  <Search class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={16} aria-hidden="true" />
                   <input bind:value={search} class="hf-input pl-9" placeholder="Title, folder, tag, URL" />
                 </div>
               </label>

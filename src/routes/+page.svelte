@@ -1,6 +1,7 @@
 <script lang="ts">
-  import BrandMark from '$lib/components/brand/BrandMark.svelte';
   import FaqSection from '$lib/components/landing/FaqSection.svelte';
+  import SiteFooter from '$lib/components/landing/SiteFooter.svelte';
+  import SiteHeader from '$lib/components/landing/SiteHeader.svelte';
   import ProductShot from '$lib/components/landing/ProductShot.svelte';
   import TerminalDemo from '$lib/components/landing/TerminalDemo.svelte';
   import {
@@ -92,27 +93,7 @@
 </svelte:head>
 
 <div class="min-h-screen text-foreground" style="background: var(--hf-window)">
-  <header class="hf-toolbar-material sticky top-0 z-50 border-b-[0.5px] border-zinc-800">
-    <nav class="mx-auto flex h-12 max-w-[1024px] items-center justify-between px-5" aria-label="Main">
-      <a href="/" class="flex items-center gap-2 text-[0.9375rem] font-semibold">
-        <BrandMark size={24} />
-        HuntFlow
-      </a>
-      <div class="hidden items-center gap-7 text-[0.8125rem] text-muted-foreground md:flex">
-        <a class="transition hover:text-foreground" href="/#workflow">Workflow</a>
-        <a class="transition hover:text-foreground" href="/#terminal">Terminal</a>
-        <a class="transition hover:text-foreground" href="/#private">Privacy</a>
-        <a class="transition hover:text-foreground" href="/#faq">FAQ</a>
-        <a class="transition hover:text-foreground" href="/pricing">Pricing</a>
-      </div>
-      <div class="flex items-center gap-1.5">
-        <a href={REPO} class="hf-icon-button" target="_blank" rel="noreferrer" aria-label="HuntFlow on GitHub">
-          <Github size={17} aria-hidden="true" />
-        </a>
-        <a href="/dashboard" class="hf-button-primary h-8 min-h-0 px-3.5 text-[0.8125rem]">Open App</a>
-      </div>
-    </nav>
-  </header>
+  <SiteHeader />
 
   <main>
     <!-- Hero -->
@@ -270,16 +251,5 @@
     </section>
   </main>
 
-  <footer class="border-t-[0.5px] border-zinc-800 px-5 py-8 text-[0.75rem] text-zinc-500">
-    <div class="mx-auto flex max-w-[1024px] flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-      <p>© 2026 HuntFlow by xalgorix · MIT License · For authorised testing only.</p>
-      <nav class="flex flex-wrap gap-x-5 gap-y-2" aria-label="Footer">
-        <a class="hover:text-foreground" href="/dashboard">Open App</a>
-        <a class="hover:text-foreground" href="/pricing">Pricing</a>
-        <a class="hover:text-foreground" href="/sign-in">Sign In</a>
-        <a class="hover:text-foreground" href={REPO} rel="noreferrer">GitHub</a>
-        <a class="hover:text-foreground" href="mailto:huntflow@xalgorix.com">Contact</a>
-      </nav>
-    </div>
-  </footer>
+  <SiteFooter />
 </div>

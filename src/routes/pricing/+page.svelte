@@ -40,33 +40,57 @@
   import { authStore } from '$lib/cloud/firebase';
   import PlanCard from '$lib/components/auth/PlanCard.svelte';
   import SubscriptionCard from '$lib/components/auth/SubscriptionCard.svelte';
-  import {
-    ArrowRight,
-    Cloud,
-    Crosshair,
-    Github,
-    LogIn,
-    Lock,
-    Smartphone,
-    Sparkles
-  } from 'lucide-svelte';
-  import InstallCommand from '$lib/components/landing/InstallCommand.svelte';
+  import SiteFooter from '$lib/components/landing/SiteFooter.svelte';
+  import SiteHeader from '$lib/components/landing/SiteHeader.svelte';
+  import { ArrowRight, Cloud, Crosshair, Github, Lock, Smartphone } from 'lucide-svelte';
   import { onMount } from 'svelte';
 
   // Set true when bouncing to /account in local-mode so the marketing
   // chrome doesn't flash before the redirect lands.
   let redirectingLocal = false;
 
+  const REPO = 'https://github.com/xalgord/huntflow';
+
+  // What the free workspace includes. Everything here works with no
+  // account, on one device, offline.
+  const freeFeatures: string[] = [
+    'Programs, scope, targets, findings and payouts',
+    'Imports from HackerOne, Bugcrowd and Intigriti scopes, nuclei, Burp, httpx and nmap',
+    'Reports formatted for HackerOne, Bugcrowd, Intigriti and YesWeHack',
+    'Client-ready engagement reports as PDF or Markdown',
+    'Works offline; your data stays on your device',
+    'Automatic disk backups when you run npx huntflow'
+  ];
+
   // The `HuntFlow Pro` feature list rendered inside `<PlanCard>`. Kept
   // in sync with the value props on the landing page; brand-clean by
   // construction (no provider names, no third-party copy).
   const proFeatures: string[] = [
-    'Real-time cloud sync across every device you sign in on (web, desktop, mobile PWA)',
+    'Everything in Free',
+    'Cloud sync across every device you sign in on (web, desktop, mobile PWA)',
     'Evidence file backup, up to 1 GB',
     'Edit offline; changes merge automatically when you reconnect',
     'Encrypted in transit and at rest, readable only by your account',
     'Priority email support',
     'Early access to upcoming features'
+  ];
+
+  const proValues = [
+    {
+      icon: Cloud,
+      title: 'Sync that keeps up',
+      body: 'Every edit reaches your other signed-in devices within seconds. Same data on laptop, phone and tablet.'
+    },
+    {
+      icon: Lock,
+      title: 'Private by design',
+      body: 'Your workspace always lives on your device first. The cloud copy is encrypted in transit and at rest and is readable only by your signed-in account.'
+    },
+    {
+      icon: Smartphone,
+      title: 'Capture anywhere',
+      body: 'Note a finding on your phone the moment you spot it. It is on your laptop before you sit down.'
+    }
   ];
 
   function normalizePathname(pathname: string): string {
@@ -125,387 +149,113 @@
     <p class="text-sm font-medium text-zinc-200">Opening your local workspace&hellip;</p>
   </main>
 {:else}
-<div class="pricing-page min-h-screen overflow-hidden text-zinc-100">
-  <header class="pricing-header sticky top-0 z-50 border-b border-white/[0.06] bg-[hsl(350_18%_3%/0.8)] backdrop-blur-xl backdrop-saturate-150">
-    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
-      <a href="/" class="flex min-h-[44px] items-center gap-2.5 text-zinc-100 transition-opacity hover:opacity-80">
-        <img
-          src="/icons/huntflow-logo.png"
-          alt="HuntFlow"
-          width="36"
-          height="36"
-          class="h-9 w-9 rounded-lg"
-          loading="eager"
-          decoding="async"
-        />
-        <span class="text-base font-semibold tracking-tight">HuntFlow</span>
-      </a>
+<div class="min-h-screen text-foreground" style="background: var(--hf-window)">
+  <SiteHeader current="pricing" />
 
-      <nav class="hidden items-center gap-7 text-sm text-zinc-400 md:flex" aria-label="Pricing nav">
-        <a class="transition hover:text-zinc-100" href="/#workflow">Features</a>
-        <a class="transition hover:text-zinc-100" href="/#private">Privacy</a>
-        <a class="transition hover:text-zinc-100" href="/#faq">FAQ</a>
-      </nav>
-
-      <div class="flex items-center gap-2">
-        {#if $authStore.signedIn}
-          <a
-            href="/account"
-            class="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-[10px] bg-primary-600 px-3.5 py-1.5 text-sm font-medium text-white transition hover:bg-primary-500"
-          >
-            Open app
-            <ArrowRight size={14} aria-hidden="true" />
-          </a>
-        {:else}
-          <a
-            href="/sign-in"
-            class="hidden min-h-[36px] items-center justify-center rounded-md px-3 py-1.5 text-sm font-medium text-zinc-300 transition hover:text-zinc-100 sm:inline-flex"
-          >
-            Sign in
-          </a>
-          <a
-            href="/sign-up"
-            class="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-[10px] bg-primary-600 px-3.5 py-1.5 text-sm font-medium text-white transition hover:bg-primary-500"
-          >
-            Get started
-          </a>
-        {/if}
-      </div>
-    </div>
-  </header>
-
-  <section class="pricing-hero relative isolate border-b border-white/[0.06] px-4 py-24 sm:px-6 sm:py-32 lg:px-8">
-    <div class="absolute inset-0 -z-10" aria-hidden="true">
-      <div class="absolute inset-0" style="background: var(--hf-window)"></div>
-      <div class="absolute inset-x-0 top-0 h-[640px] bg-[radial-gradient(ellipse_at_top,_rgba(225,29,52,0.18),_transparent_55%)]"></div>
-      <div class="absolute inset-x-0 top-0 h-full bg-[radial-gradient(circle_at_80%_20%,_rgba(225,29,52,0.08),_transparent_40%)]"></div>
-      <div class="absolute inset-x-0 bottom-0 h-[320px] bg-[radial-gradient(ellipse_at_bottom,_rgba(225,29,52,0.06),_transparent_60%)]"></div>
-    </div>
-    <!-- Grid overlay matching landing page -->
-    <div class="absolute inset-0 -z-10 opacity-[0.18]" aria-hidden="true" style="background-image:linear-gradient(to right,rgb(30 41 59/0.5) 1px,transparent 1px),linear-gradient(to bottom,rgb(30 41 59/0.5) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at center top,black 0%,transparent 70%)"></div>
-
-    <div class="mx-auto max-w-3xl text-center">
-      <span class="pricing-badge inline-flex items-center gap-2 rounded-full border border-primary-500/25 bg-primary-500/[0.08] px-4 py-1.5 text-xs font-medium text-primary-300 shadow-[0_0_16px_rgba(225,29,52,0.08)] backdrop-blur-sm">
-        <Sparkles size={13} aria-hidden="true" class="animate-pulse" />
-        Simple, hunter-friendly pricing
-      </span>
-      <h1 class="mt-8 text-balance text-4xl font-bold leading-[1.05] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-        Free forever. Pro when you need
-        <span class="bg-gradient-to-br from-primary-200 via-primary-400 to-primary-600 bg-clip-text text-transparent">
-          real-time sync.
-        </span>
+  <main>
+    <!-- Hero -->
+    <section class="px-5 pb-12 pt-16 text-center sm:pb-16 sm:pt-24">
+      <p class="text-[0.9375rem] font-semibold text-primary">Pricing</p>
+      <h1 class="mx-auto mt-3 max-w-[820px] text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.03em] sm:text-[3.5rem] lg:text-[4rem]">
+        Free forever.<br />Pro when you need sync.
       </h1>
-      <p class="mx-auto mt-6 max-w-2xl text-pretty text-base leading-7 text-zinc-300 sm:text-lg">
-        Every feature except cloud sync is free, forever, with no account required. Upgrade only when you want
-        seamless real-time updates across every device you hunt from.
+      <p class="mx-auto mt-6 max-w-[620px] text-[1.0625rem] leading-7 text-muted-foreground sm:text-[1.1875rem] sm:leading-8">
+        Every feature works without an account. Pro adds cloud sync and evidence backup across the devices you hunt from.
       </p>
-    </div>
-  </section>
+    </section>
 
-  <!--
-    Plan presentation. Single tier ("HuntFlow Pro") rendered through the
-    brand-clean `<PlanCard>`. The CTA slot is filled by:
-      - `<SubscriptionCard>` for signed-in users (handles both Upgrade
-        and Manage states based on `$authStore.isPro` internally), or
-      - a "Sign in to upgrade" link for signed-out users (the
-        billing endpoints require an authenticated identity, so
-        we route through the sign-in form first instead of letting the
-        click fail). The `redirect=/pricing` query param brings the
-        user back here once authenticated.
-  -->
-  <section class="relative border-b border-white/[0.06] px-4 py-16 sm:px-6 lg:px-8">
-    <div class="mx-auto max-w-6xl">
-      <div class="mx-auto max-w-md">
+    <!--
+      Plans. The Pro CTA is:
+        - `<SubscriptionCard compact>` for signed-in users (Upgrade or
+          Manage, based on `$authStore.isPro`), or
+        - a "Sign in to upgrade" link for signed-out users (billing needs
+          an authenticated identity). `redirect=/pricing` brings them back
+          here afterwards.
+    -->
+    <section class="px-5 pb-20 sm:pb-28" aria-label="Plans">
+      <div class="mx-auto grid max-w-[880px] gap-5 md:grid-cols-2">
+        <PlanCard
+          name="Free"
+          tagline="The whole workspace on one device. No account needed."
+          price="$0"
+          period="forever"
+          features={freeFeatures}
+        >
+          <svelte:fragment slot="cta">
+            <a href="/dashboard" class="hf-button-secondary h-11 w-full text-[0.9375rem]" data-testid="pricing-free-cta">
+              Open HuntFlow
+            </a>
+            <p class="text-center text-[0.8125rem] text-muted-foreground">Or run it locally with <code class="font-mono text-[0.9em]">npx huntflow</code></p>
+          </svelte:fragment>
+        </PlanCard>
+
         <PlanCard
           name="HuntFlow Pro"
-          tagline="Real-time cloud sync, evidence backup, and cross-device hunting."
-          price="$9 / month"
+          label="Recommended"
+          highlight
+          tagline="Everything in Free, synced and backed up across your devices."
+          price="$9"
+          period="per month"
           features={proFeatures}
         >
           <svelte:fragment slot="cta">
             {#if $authStore.signedIn}
-              <SubscriptionCard />
+              <SubscriptionCard compact />
             {:else}
               <a
                 href="/sign-in?redirect=/pricing"
-                class="signin-cta"
+                class="hf-button-primary h-11 w-full text-[0.9375rem]"
                 data-testid="pricing-signin-cta"
               >
-                <LogIn size={16} aria-hidden="true" />
-                <span>Sign in to upgrade</span>
+                Sign in to upgrade
               </a>
-              <p class="signin-cta__hint">
-                Don&apos;t have an account?
-                <a href="/sign-up?redirect=/pricing" class="signin-cta__link">Create one</a>.
+              <p class="text-center text-[0.8125rem] text-muted-foreground">
+                New to HuntFlow? <a href="/sign-up?redirect=/pricing" class="hf-link">Create an account</a>
               </p>
             {/if}
           </svelte:fragment>
         </PlanCard>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Pro value reminder, three concrete callouts -->
-  <section class="relative border-b border-white/[0.06] px-4 py-20 sm:px-6 lg:px-8">
-    <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_bottom,_rgba(225,29,52,0.04),_transparent_60%)]" aria-hidden="true"></div>
-    <div class="mx-auto max-w-6xl">
-      <p class="hf-eyebrow">What Pro buys you</p>
-      <h2 class="mt-2 text-3xl font-bold leading-tight text-foreground sm:text-4xl">Three things, no fluff.</h2>
-
-      <div class="mt-10 grid gap-5 md:grid-cols-3">
-        <article class="value-card group relative overflow-hidden rounded-2xl border border-white/[0.08] p-6 backdrop-blur-sm transition-all duration-300 hover:border-primary-500/30 hover:-tranzinc-y-0.5">
-          <div class="absolute inset-0 -z-10 bg-gradient-to-br from-primary-500/[0.04] to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
-          <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-primary-500/20 bg-primary-500/10 text-primary-400 shadow-[0_0_12px_rgba(225,29,52,0.08)] transition-shadow group-hover:shadow-[0_0_20px_rgba(225,29,52,0.15)]">
-            <Cloud size={20} aria-hidden="true" />
-          </div>
-          <h3 class="mt-5 text-lg font-semibold text-foreground">Real-time sync</h3>
-          <p class="mt-2.5 text-sm leading-6 text-zinc-400">
-            Every edit reaches your other signed-in devices within seconds. Same data on laptop, phone, tablet.
-          </p>
-        </article>
-        <article class="value-card group relative overflow-hidden rounded-2xl border border-white/[0.08] p-6 backdrop-blur-sm transition-all duration-300 hover:border-primary-500/30 hover:-tranzinc-y-0.5">
-          <div class="absolute inset-0 -z-10 bg-gradient-to-br from-primary-500/[0.04] to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
-          <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-primary-500/20 bg-primary-500/10 text-primary-400 shadow-[0_0_12px_rgba(225,29,52,0.08)] transition-shadow group-hover:shadow-[0_0_20px_rgba(225,29,52,0.15)]">
-            <Lock size={20} aria-hidden="true" />
-          </div>
-          <h3 class="mt-5 text-lg font-semibold text-foreground">Private by design</h3>
-          <p class="mt-2.5 text-sm leading-6 text-zinc-400">
-            Your workspace always lives on your device first. The cloud copy is encrypted in transit and at rest and is
-            readable only by your signed-in account.
-          </p>
-        </article>
-        <article class="value-card group relative overflow-hidden rounded-2xl border border-white/[0.08] p-6 backdrop-blur-sm transition-all duration-300 hover:border-primary-500/30 hover:-tranzinc-y-0.5">
-          <div class="absolute inset-0 -z-10 bg-gradient-to-br from-primary-500/[0.04] to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
-          <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-primary-500/20 bg-primary-500/10 text-primary-400 shadow-[0_0_12px_rgba(225,29,52,0.08)] transition-shadow group-hover:shadow-[0_0_20px_rgba(225,29,52,0.15)]">
-            <Smartphone size={20} aria-hidden="true" />
-          </div>
-          <h3 class="mt-5 text-lg font-semibold text-foreground">Mobile-friendly</h3>
-          <p class="mt-2.5 text-sm leading-6 text-zinc-400">
-            Capture a finding on your phone the moment you spot it. It is on your laptop before you sit down.
-          </p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Closing CTA -->
-  <section class="relative border-b border-white/[0.06] px-4 py-20 sm:px-6 lg:px-8">
-    <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,_rgba(225,29,52,0.08),_transparent_60%)]" aria-hidden="true"></div>
-    <div class="mx-auto max-w-3xl text-center">
-      <h2 class="text-3xl font-bold leading-tight text-foreground sm:text-4xl">Stop juggling tabs. Start a hunt.</h2>
-      <p class="mt-3 text-base leading-7 text-zinc-400">
-        Install in one command. No login required to start.
-      </p>
-      <div class="mx-auto mt-6 max-w-xl">
-        <InstallCommand />
-      </div>
-      <div class="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
-        <a
-          href="/account"
-          class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[10px] bg-primary-600 px-6 py-3 text-sm font-medium text-white transition hover:bg-primary-500"
-        >
-          Open the app
-        </a>
-        <a
-          href="/sign-up"
-          class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[10px] border border-white/[0.08] bg-white/[0.04] px-6 py-3 text-sm font-medium text-zinc-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition hover:bg-white/[0.08] hover:border-white/[0.14]"
-        >
-          Create an account
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="relative px-4 py-12 sm:px-6 lg:px-8">
-    <div class="mx-auto flex max-w-6xl flex-col gap-8 md:flex-row md:items-start md:justify-between">
-      <div class="max-w-md">
-        <div class="flex items-center gap-2.5 text-zinc-100">
-          <img
-            src="/icons/huntflow-logo.png"
-            alt="HuntFlow"
-            width="36"
-            height="36"
-            class="h-9 w-9 rounded-lg"
-            loading="lazy"
-            decoding="async"
-          />
-          <span class="font-semibold">HuntFlow</span>
-        </div>
-        <p class="mt-3 text-sm leading-6 text-zinc-500">
-          The bug bounty workflow OS. Built by hunters, for hunters. Open core, offline-first.
+    <!-- What Pro adds -->
+    <section class="px-5 py-20 sm:py-28" style="background: var(--hf-surface)">
+      <div class="mx-auto max-w-[1024px]">
+        <h2 class="text-center text-[2.25rem] font-semibold leading-tight tracking-[-0.025em] sm:text-[3rem]">What Pro adds.</h2>
+        <p class="mx-auto mt-4 max-w-[620px] text-center text-[1.0625rem] leading-7 text-muted-foreground">
+          Three things, no fluff. Everything else is already free.
         </p>
+        <div class="mt-12 grid gap-4 sm:grid-cols-3">
+          {#each proValues as value}
+            <article class="rounded-[18px] p-6" style="background: var(--hf-window)">
+              <svelte:component this={value.icon} size={24} strokeWidth={1.8} class="text-primary" aria-hidden="true" />
+              <h3 class="mt-4 text-[1.0625rem] font-semibold">{value.title}</h3>
+              <p class="mt-1.5 text-[0.9375rem] leading-6 text-muted-foreground">{value.body}</p>
+            </article>
+          {/each}
+        </div>
       </div>
+    </section>
 
-      <div class="grid grid-cols-2 gap-x-12 gap-y-3 text-sm sm:grid-cols-3">
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">Product</p>
-          <a class="mt-3 block text-zinc-300 hover:text-zinc-100" href="/#workflow">Features</a>
-          <a class="mt-2 block text-zinc-300 hover:text-zinc-100" href="/pricing">Pricing</a>
-          <a class="mt-2 block text-zinc-300 hover:text-zinc-100" href="/#private">Privacy</a>
-          <a class="mt-2 block text-zinc-300 hover:text-zinc-100" href="/account">Open app</a>
-        </div>
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">Account</p>
-          <a class="mt-3 block text-zinc-300 hover:text-zinc-100" href="/sign-in">Sign in</a>
-          <a class="mt-2 block text-zinc-300 hover:text-zinc-100" href="/sign-up">Sign up</a>
-          <a class="mt-2 block text-zinc-300 hover:text-zinc-100" href="/#faq">FAQ</a>
-        </div>
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">Connect</p>
-          <a
-            class="mt-3 inline-flex items-center gap-2 text-zinc-300 hover:text-zinc-100"
-            href="https://github.com/xalgord/huntflow"
-            rel="noreferrer"
-          >
-            <Github size={14} aria-hidden="true" />
-            GitHub
+    <!-- Final CTA -->
+    <section class="px-5 py-24 text-center sm:py-32">
+      <div class="mx-auto max-w-[760px]">
+        <h2 class="text-[2.25rem] font-semibold leading-tight tracking-[-0.025em] sm:text-[3rem]">Start free. Upgrade any time.</h2>
+        <p class="mt-4 text-[1.0625rem] leading-7 text-muted-foreground">Open it in your browser, or run it locally with one command.</p>
+        <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <a href="/dashboard" class="hf-button-primary h-11 px-6 text-[0.9375rem]">
+            Open HuntFlow
+            <ArrowRight size={16} aria-hidden="true" />
+          </a>
+          <a href={REPO} target="_blank" rel="noreferrer" class="hf-button-secondary h-11 px-5 text-[0.9375rem]">
+            <Github size={16} aria-hidden="true" />
+            View on GitHub
           </a>
         </div>
       </div>
-    </div>
+    </section>
+  </main>
 
-    <div class="mx-auto mt-10 max-w-6xl border-t border-white/[0.06] pt-6 text-xs text-zinc-600">
-      &copy; 2026 HuntFlow. MIT Licensed.
-    </div>
-  </footer>
+  <SiteFooter />
 </div>
 {/if}
-
-<style>
-  /* ----------------------------------------------------------------------- */
-  /* Page chrome — subtle vertical gradient under the hero so the radial    */
-  /* glows in the markup get something to sit on top of.                    */
-  /* ----------------------------------------------------------------------- */
-  .pricing-page {
-    background:
-      linear-gradient(180deg, hsl(350 18% 3%) 0%, hsl(350 20% 2%) 100%);
-  }
-
-  /* ----------------------------------------------------------------------- */
-  /* Sign-in CTA inside the PlanCard slot — visual parity with             */
-  /* `SubscriptionCard.primary-btn` so signed-in and signed-out users see   */
-  /* the same button shape and color in the same slot. Contrast of         */
-  /* `#070d0a` text on `hsl(var(--primary))` is ~13:1, well past WCAG AAA.             */
-  /* ----------------------------------------------------------------------- */
-  .signin-cta {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    width: 100%;
-    min-height: 44px;
-    padding: 0.6rem 1rem;
-    border-radius: 0.5rem;
-    border: 1px solid transparent;
-    background-color: hsl(var(--primary));
-    color: #ffffff;
-    font-size: 0.875rem;
-    font-weight: 600;
-    text-decoration: none;
-    box-shadow:
-      0 1px 0 rgba(255, 255, 255, 0.06);
-    transition: background-color 150ms ease, transform 150ms ease,
-      box-shadow 150ms ease;
-  }
-
-  .signin-cta:hover {
-    background-color: #c81530;
-  }
-
-  .signin-cta:active {
-    transform: scale(0.985);
-  }
-
-  .signin-cta:focus-visible {
-    outline: none;
-    box-shadow:
-      0 0 0 2px rgba(225, 29, 52, 0.55);
-  }
-
-  .signin-cta__hint {
-    margin: 0;
-    font-size: 0.8125rem;
-    color: #a1a1aa; /* zinc-400 — clears WCAG AA on `#0e1612` at ~7:1 */
-    text-align: center;
-  }
-
-  .signin-cta__link {
-    color: #fda4af; /* crimson-300 */
-    text-decoration: none;
-    border-bottom: 1px solid rgba(253, 164, 175, 0.4);
-  }
-
-  .signin-cta__link:hover {
-    color: #fecdd3;
-    border-bottom-color: rgba(254, 205, 211, 0.6);
-  }
-
-  /* ----------------------------------------------------------------------- */
-  /* Hero / badge entrance animations — kept from the pre-migration page    */
-  /* so the marketing chrome still has the same polish.                    */
-  /* ----------------------------------------------------------------------- */
-  .pricing-hero {
-    animation: hero-fade-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
-  .pricing-badge {
-    animation: badge-slide-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
-  }
-
-  /* ----------------------------------------------------------------------- */
-  /* Value cards — three callout cards under the plan card. Each gets a    */
-  /* small staggered slide-up to draw the eye downward through the page.   */
-  /* ----------------------------------------------------------------------- */
-  .value-card {
-    background:
-      linear-gradient(180deg, hsl(var(--primary) / 0.025), transparent 40%),
-      hsl(350 14% 7% / 0.6);
-    box-shadow:
-      inset 0 1px 0 hsl(0 0% 100% / 0.04),
-      0 16px 48px -12px rgba(0, 0, 0, 0.35);
-  }
-
-  .value-card:nth-child(1) {
-    animation: card-slide-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
-  }
-  .value-card:nth-child(2) {
-    animation: card-slide-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
-  }
-  .value-card:nth-child(3) {
-    animation: card-slide-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
-  }
-
-  @keyframes hero-fade-in {
-    from {
-      opacity: 0;
-      transform: translateY(12px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes badge-slide-in {
-    from {
-      opacity: 0;
-      transform: translateY(-8px) scale(0.96);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-  }
-
-  @keyframes card-slide-up {
-    from {
-      opacity: 0;
-      transform: translateY(16px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-</style>

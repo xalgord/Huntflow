@@ -36,7 +36,8 @@
 </svelte:head>
 
 <main
-  class="flex min-h-screen items-center justify-center bg-zinc-950 px-4 text-sm text-zinc-400"
+  class="flex min-h-screen items-center justify-center px-4 text-sm text-muted-foreground"
+  style="background: var(--hf-window)"
   aria-busy="true"
   aria-live="polite"
 >

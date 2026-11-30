@@ -249,7 +249,7 @@
       <label class="block flex-1">
         <span class="hf-label">Search</span>
         <span class="relative mt-2 block">
-          <Search size={16} class="pointer-events-none absolute left-3 top-1/2 -tranzinc-y-1/2 text-zinc-500" aria-hidden="true" />
+          <Search size={16} class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" aria-hidden="true" />
           <input bind:value={query} class="hf-input pl-9" placeholder="Title, URL, tag, vuln class" />
         </span>
       </label>
