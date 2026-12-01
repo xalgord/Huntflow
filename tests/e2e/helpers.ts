@@ -35,7 +35,11 @@ export function watchConsole(page: Page): ConsoleWatcher {
   return {
     errors,
     async assertClean() {
-      await expect(page.locator('body')).not.toContainText(/Internal Error|500|Cannot access .* before initialization/i);
+      // A bare "500" would also match money like "$1,500"; SvelteKit's error
+      // page says "Internal Error", and other server errors name the status.
+      await expect(page.locator('body')).not.toContainText(
+        /Internal Error|\b(?:Error|HTTP|status)\s*500\b|\b500\s+(?:Internal|Server)|Cannot access .* before initialization/i
+      );
       expect(errors).toEqual([]);
     }
   };

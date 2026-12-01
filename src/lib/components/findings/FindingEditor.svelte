@@ -12,6 +12,7 @@
     SubmissionStatus,
     Target
   } from '$lib/types';
+  import { bountyFor, formatBountyRange } from '$lib/utils/bounties';
   import { applyFindingTemplate, findSimilarFindings, migrateLegacyReport, reportCompleteness } from '$lib/utils/findingReport';
   import { CLOSED_STATUSES, evidenceFromHttp, STATUS_FLOW, STATUS_LABELS, withStatus } from '$lib/utils/findingWorkflow';
   import { formatDate, formatMoney, formatRelativeDate, platformLabels } from '$lib/utils/workspace';
@@ -190,6 +191,7 @@
   }
 
   $: program = programs.find((item) => item.id === draft.targetId);
+  $: severityBounty = formatBountyRange(bountyFor(program?.bounties, draft.severity));
   $: programAssets = reconAssets.filter((asset) => asset.targetId === draft.targetId);
   $: assetSuggestions = Array.from(new Set(programAssets.map((asset) => asset.url ?? asset.hostname))).filter(
     (value) => !(draft.affectedAssets ?? []).includes(value)
@@ -299,6 +301,11 @@
               >
             {/each}
           </div>
+          {#if program && severityBounty}
+            <p class="w-full text-right text-xs text-zinc-500" data-testid="finding-severity-bounty">
+              {program.name} pays {severityBounty} for this severity
+            </p>
+          {/if}
         </div>
         <div class="grid gap-x-4 gap-y-2 px-3.5 py-2.5 sm:grid-cols-2">
           <label class="flex items-center justify-between gap-3">

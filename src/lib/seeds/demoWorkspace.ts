@@ -49,7 +49,8 @@ function makeTarget(name: string, partial: Partial<Target> & Pick<Target, 'platf
     createdAt: partial.createdAt ?? now - 14 * DAY,
     updatedAt: partial.updatedAt ?? now,
     lastSessionAt: partial.lastSessionAt,
-    sessionCount: partial.sessionCount ?? 0
+    sessionCount: partial.sessionCount ?? 0,
+    ...(partial.bounties ? { bounties: partial.bounties } : {})
   };
 }
 
@@ -177,7 +178,13 @@ export async function loadDemoWorkspace(_options: DemoLoadOptions = {}): Promise
       status: 'testing',
       sessionCount: 7,
       lastSessionAt: Date.now() - 1 * DAY,
-      notes: 'IDOR-prone account API, JWT auth. Triagers respond within 48h.'
+      notes: 'IDOR-prone account API, JWT auth. Triagers respond within 48h.',
+      bounties: {
+        critical: { min: 5000, max: 15000 },
+        high: { min: 1500, max: 4000 },
+        medium: { min: 500, max: 1500 },
+        low: { min: 100, max: 300 }
+      }
     }),
     makeTarget('Globex Public', {
       platform: 'bugcrowd',
@@ -187,7 +194,13 @@ export async function loadDemoWorkspace(_options: DemoLoadOptions = {}): Promise
       status: 'testing',
       sessionCount: 4,
       lastSessionAt: Date.now() - 3 * DAY,
-      notes: 'Shopify-style storefront. Promotion logic looks tasty.'
+      notes: 'Shopify-style storefront. Promotion logic looks tasty.',
+      bounties: {
+        critical: { min: 3000, max: 7500 },
+        high: { min: 1000, max: 2500 },
+        medium: { min: 300, max: 800 },
+        low: { max: 150 }
+      }
     }),
     makeTarget('Initech Lite', {
       platform: 'self-hosted',
