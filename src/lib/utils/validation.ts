@@ -21,6 +21,7 @@ import {
   type TargetStatus,
   type TemplateCategory
 } from '$lib/types';
+import { isValidBountyTable } from '$lib/utils/bounties';
 
 export interface ValidationResult {
   valid: boolean;
@@ -166,6 +167,9 @@ export function validateTarget(value: unknown): ValidationResult {
   }
   if (!isNumber(target.sessionCount) || target.sessionCount < 0) {
     errors.push('target.sessionCount must be a non-negative number');
+  }
+  if (target.bounties !== undefined && !isValidBountyTable(target.bounties)) {
+    errors.push('target.bounties must map critical/high/medium/low to non-negative amounts');
   }
 
   return result(errors);

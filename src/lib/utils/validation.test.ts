@@ -160,6 +160,13 @@ describe('validateTarget', () => {
     expect(result.errors.some((e) => e.includes('name'))).toBe(true);
   });
 
+  it('accepts a bounty table and rejects a malformed one', () => {
+    expect(validateTarget({ ...validTarget, bounties: { critical: { min: 5000, max: 20000 }, low: { max: 250 } } }).valid).toBe(true);
+    const result = validateTarget({ ...validTarget, bounties: { high: { min: -50 } } });
+    expect(result.valid).toBe(false);
+    expect(result.errors.some((e) => e.includes('bounties'))).toBe(true);
+  });
+
   it('fails for invalid UUID', () => {
     const result = validateTarget({ ...validTarget, id: 'not-a-uuid' });
     expect(result.valid).toBe(false);

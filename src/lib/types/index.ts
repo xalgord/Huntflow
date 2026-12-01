@@ -36,7 +36,19 @@ export interface Target {
   sessionCount: number;
   /** Engagement report settings, remembered per program. */
   report?: EngagementReportSettings;
+  /** The program's published reward per severity, in USD. */
+  bounties?: BountyTable;
 }
+
+/** A program's published reward for one severity, in USD. Either end may be missing. */
+export interface BountyRange {
+  min?: number;
+  max?: number;
+}
+
+export type BountySeverity = 'critical' | 'high' | 'medium' | 'low';
+
+export type BountyTable = Partial<Record<BountySeverity, BountyRange>>;
 
 export interface EngagementReportSettings {
   title?: string;

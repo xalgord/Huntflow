@@ -9,6 +9,7 @@ import { sessionDB } from './sessions';
 import { settingsDB } from './settings';
 import { submissionDB } from './submissions';
 import { targetDB } from './targets';
+import { isValidBountyTable } from '$lib/utils/bounties';
 import {
   DEFAULT_SETTINGS,
   type Bookmark,
@@ -319,6 +320,9 @@ function validateTarget(value: unknown, index: number, errors: string[]): Target
   }
   if (!isNumber(target.sessionCount) || target.sessionCount < 0) {
     errors.push(`targets[${index}].sessionCount must be a non-negative number`);
+  }
+  if (target.bounties !== undefined && !isValidBountyTable(target.bounties)) {
+    errors.push(`targets[${index}].bounties is invalid`);
   }
 
   return target as Target;

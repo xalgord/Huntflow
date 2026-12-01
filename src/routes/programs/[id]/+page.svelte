@@ -3,6 +3,7 @@
   import { page } from '$app/stores';
   import ImportSheet from '$lib/components/imports/ImportSheet.svelte';
   import ProgramActivity from '$lib/components/programs/ProgramActivity.svelte';
+  import ProgramBounties from '$lib/components/programs/ProgramBounties.svelte';
   import ProgramChecklists from '$lib/components/programs/ProgramChecklists.svelte';
   import TargetForm from '$lib/components/targets/TargetForm.svelte';
   import CopyButton from '$lib/components/workspace/CopyButton.svelte';
@@ -34,6 +35,7 @@
     statusTone,
     targetStatusLabels
   } from '$lib/utils/workspace';
+  import { expectedPayout, formatExpected, normalizeBountyTable, payoutsForProgram } from '$lib/utils/bounties';
   import { STATUS_LABELS } from '$lib/utils/findingWorkflow';
   import { evaluateScope, parseScopeRules } from '$lib/utils/scopeValidator';
   import {
@@ -111,9 +113,8 @@
   $: programNotes = $noteStore.filter((note) => note.targetId === programId).sort((a, b) => b.updatedAt - a.updatedAt);
   $: programSubmissions = $submissionStore.filter((submission) => submission.targetId === programId).sort((a, b) => b.updatedAt - a.updatedAt);
   $: programFindings = programSubmissions;
-  $: programPayouts = program
-    ? $payoutStore.filter((payout) => payout.program.toLowerCase() === program.name.toLowerCase() || payout.platform === program.platform)
-    : [];
+  $: programPayouts = program ? payoutsForProgram($payoutStore, program, programFindings) : [];
+  $: programExpected = expectedPayout(programFindings, normalizeBountyTable(program?.bounties));
   $: completedSeconds = programSessions
     .filter((session) => session.status === 'completed')
     .reduce((sum, session) => sum + session.durationActual, 0);
@@ -224,6 +225,9 @@
         <article class="hf-card p-4">
           <p class="text-xs text-zinc-500">Paid</p>
           <p class="mt-2 font-mono text-2xl text-zinc-50">{formatMoney(paidTotal)}</p>
+          {#if programExpected.priced > 0}
+            <p class="mt-1 text-xs text-zinc-500" data-testid="program-expected-stat">+ {formatExpected(programExpected)} awaiting</p>
+          {/if}
         </article>
       </section>
 
@@ -285,6 +289,10 @@
               {/each}
             </div>
           </article>
+
+          <div class="xl:col-span-2">
+            <ProgramBounties {program} findings={programFindings} payouts={programPayouts} />
+          </div>
 
           <article class="hf-card p-5 xl:col-span-2">
             <h2 class="mb-4 text-base font-semibold text-zinc-100">Program fields</h2>
