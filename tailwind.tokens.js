@@ -1,147 +1,150 @@
 /**
- * HuntFlow design tokens — Apple Human Interface Guidelines flavoured.
+ * HuntFlow design tokens — Geist (Vercel) flavoured.
  *
  * Every colour utility in the app resolves to a CSS custom property so a
  * single class (e.g. `text-zinc-500`, `bg-red-500/10`) renders correctly in
  * both light and dark appearance. The values below are generated into CSS
  * variables by the Tailwind plugin in `tailwind.config.js`.
  *
- * Gray scales are split by role, the way Apple separates "label",
- * "fill/background" and "separator" colours:
- *   - text   → label hierarchy (primary → quaternary)
- *   - bg     → grouped backgrounds and fills
+ * The chrome is achromatic: near-black `#171717` on white in light mode,
+ * `#EDEDED` on black in dark mode, with Geist's neutral gray ramp in
+ * between. Colour is functional only (status, severity, charts).
+ *
+ * Gray scales are split by role:
+ *   - text   → label hierarchy (primary → placeholder)
+ *   - bg     → fills and backgrounds
  *   - border → separators and control strokes
  *
  * The app was originally authored dark-first with Tailwind's zinc scale
  * (`text-zinc-100` = bright, `bg-zinc-950` = deep). The dark scales keep that
- * meaning; the light scales invert it so those same classes read as Apple
- * light-mode labels and fills without touching every component.
+ * meaning; the light scales invert it so those same classes read correctly
+ * in light mode without touching every component.
  */
 
 /** @typedef {Record<string, string>} Scale */
 
 const SHADES = ['50', '100', '200', '300', '400', '500', '600', '700', '750', '800', '850', '900', '950'];
 
-/** Label colours. */
+/** Label colours (Geist gray-1000 → gray-700). */
 export const grayText = {
   dark: {
     50: '#FFFFFF',
-    100: '#F5F5F7',
-    200: '#E5E5EA',
-    300: '#D1D1D6',
-    400: '#AEAEB2',
-    500: '#8E8E93',
-    600: '#6C6C70',
-    700: '#545458',
-    750: '#4A4A4E',
-    800: '#3A3A3C',
-    850: '#323234',
-    900: '#2C2C2E',
-    950: '#1C1C1E'
+    100: '#EDEDED',
+    200: '#D6D6D6',
+    300: '#BFBFBF',
+    400: '#A1A1A1',
+    500: '#8F8F8F',
+    600: '#737373',
+    700: '#5C5C5C',
+    750: '#525252',
+    800: '#454545',
+    850: '#3D3D3D',
+    900: '#2E2E2E',
+    950: '#0A0A0A'
   },
   light: {
-    50: '#000000',
-    100: '#1D1D1F',
-    200: '#2C2C2E',
-    300: '#3A3A3C',
-    400: '#515154',
-    500: '#6E6E73',
-    600: '#8E8E93',
-    700: '#AEAEB2',
-    750: '#BCBCC0',
-    800: '#C7C7CC',
-    850: '#D8D8DC',
-    900: '#E5E5EA',
+    50: '#0A0A0A',
+    100: '#171717',
+    200: '#262626',
+    300: '#383838',
+    400: '#4D4D4D',
+    500: '#666666',
+    600: '#8F8F8F',
+    700: '#A8A8A8',
+    750: '#B5B5B5',
+    800: '#C9C9C9',
+    850: '#DBDBDB',
+    900: '#EBEBEB',
     950: '#FFFFFF'
   }
 };
 
-/** Fills and grouped backgrounds. */
+/** Fills and backgrounds (Geist gray-100 → gray-1000). */
 export const grayBg = {
   dark: {
-    50: '#F2F2F7',
-    100: '#E5E5EA',
-    200: '#D1D1D6',
-    300: '#C7C7CC',
-    400: '#AEAEB2',
-    500: '#8E8E93',
-    600: '#636366',
-    700: '#48484A',
-    750: '#414144',
-    800: '#3A3A3C',
-    850: '#313134',
-    900: '#2C2C2E',
-    950: '#232325'
+    50: '#FAFAFA',
+    100: '#EDEDED',
+    200: '#D6D6D6',
+    300: '#BFBFBF',
+    400: '#A1A1A1',
+    500: '#8F8F8F',
+    600: '#5C5C5C',
+    700: '#454545',
+    750: '#3D3D3D',
+    800: '#333333',
+    850: '#292929',
+    900: '#1F1F1F',
+    950: '#141414'
   },
   light: {
-    50: '#1C1C1E',
-    100: '#2C2C2E',
-    200: '#3A3A3C',
-    300: '#48484A',
-    400: '#636366',
-    500: '#8E8E93',
-    600: '#AEAEB2',
-    700: '#D1D1D6',
-    750: '#DADADF',
-    800: '#E3E3E8',
-    850: '#E8E8ED',
-    900: '#EDEDF0',
-    950: '#F5F5F7'
+    50: '#171717',
+    100: '#262626',
+    200: '#383838',
+    300: '#4D4D4D',
+    400: '#666666',
+    500: '#8F8F8F',
+    600: '#A8A8A8',
+    700: '#C9C9C9',
+    750: '#D9D9D9',
+    800: '#E5E5E5',
+    850: '#EBEBEB',
+    900: '#F2F2F2',
+    950: '#FAFAFA'
   }
 };
 
 /** Separators and control strokes. */
 export const grayBorder = {
   dark: {
-    50: '#F2F2F7',
-    100: '#D1D1D6',
-    200: '#AEAEB2',
-    300: '#8E8E93',
-    400: '#6C6C70',
-    500: '#5A5A5E',
-    600: '#4C4C50',
-    700: '#444447',
-    750: '#3E3E41',
-    800: '#38383A',
-    850: '#333335',
-    900: '#2C2C2E',
-    950: '#232325'
+    50: '#FAFAFA',
+    100: '#D6D6D6',
+    200: '#A1A1A1',
+    300: '#8F8F8F',
+    400: '#737373',
+    500: '#5C5C5C',
+    600: '#4D4D4D',
+    700: '#3D3D3D',
+    750: '#333333',
+    800: '#2E2E2E',
+    850: '#292929',
+    900: '#242424',
+    950: '#1A1A1A'
   },
   light: {
-    50: '#1C1C1E',
-    100: '#3A3A3C',
-    200: '#636366',
-    300: '#8E8E93',
-    400: '#AEAEB2',
-    500: '#C7C7CC',
-    600: '#CFCFD4',
-    700: '#D6D6DB',
-    750: '#DCDCE0',
-    800: '#E3E3E7',
-    850: '#E8E8EB',
-    900: '#EDEDF0',
-    950: '#F5F5F7'
+    50: '#171717',
+    100: '#383838',
+    200: '#666666',
+    300: '#8F8F8F',
+    400: '#A8A8A8',
+    500: '#C9C9C9',
+    600: '#D4D4D4',
+    700: '#DEDEDE',
+    750: '#E3E3E3',
+    800: '#EBEBEB',
+    850: '#EDEDED',
+    900: '#F2F2F2',
+    950: '#F7F7F7'
   }
 };
 
 /**
- * Apple system colours (light / dark appearance). `textDarken` controls how
+ * Geist system colours (light / dark appearance). `textDarken` controls how
  * far the light-appearance text shades (50–400) are pulled toward black so
- * tinted labels stay legible on white; yellow needs the most help.
+ * tinted labels stay legible on white; amber needs the most help.
  */
 export const systemColors = {
-  red: { light: '#FF3B30', dark: '#FF453A', textDarken: 0.18 },
-  orange: { light: '#FF9500', dark: '#FF9F0A', textDarken: 0.3 },
-  yellow: { light: '#FFCC00', dark: '#FFD60A', textDarken: 0.42 },
-  green: { light: '#34C759', dark: '#30D158', textDarken: 0.32 },
-  mint: { light: '#00C7BE', dark: '#63E6E2', textDarken: 0.36 },
-  teal: { light: '#30B0C7', dark: '#40CBE0', textDarken: 0.3 },
-  cyan: { light: '#32ADE6', dark: '#64D2FF', textDarken: 0.28 },
-  blue: { light: '#007AFF', dark: '#0A84FF', textDarken: 0.08 },
-  indigo: { light: '#5856D6', dark: '#5E5CE6', textDarken: 0.04 },
-  purple: { light: '#AF52DE', dark: '#BF5AF2', textDarken: 0.12 },
-  pink: { light: '#FF2D55', dark: '#FF375F', textDarken: 0.16 },
-  brown: { light: '#A2845E', dark: '#AC8E68', textDarken: 0.12 }
+  red: { light: '#E5484D', dark: '#E5484D', textDarken: 0.2 },
+  orange: { light: '#F76B15', dark: '#F76B15', textDarken: 0.3 },
+  yellow: { light: '#FFB224', dark: '#FFB224', textDarken: 0.46 },
+  green: { light: '#45A557', dark: '#46A758', textDarken: 0.3 },
+  mint: { light: '#12A594', dark: '#12A594', textDarken: 0.34 },
+  teal: { light: '#0D9B8A', dark: '#12A594', textDarken: 0.3 },
+  cyan: { light: '#0797B9', dark: '#00A2C7', textDarken: 0.26 },
+  blue: { light: '#0070F3', dark: '#0A72EF', textDarken: 0.08 },
+  indigo: { light: '#5B5BD6', dark: '#6E6ADE', textDarken: 0.06 },
+  purple: { light: '#8E4EC6', dark: '#9A5CD0', textDarken: 0.1 },
+  pink: { light: '#E93D82', dark: '#E93D82', textDarken: 0.18 },
+  brown: { light: '#AD7F58', dark: '#AD7F58', textDarken: 0.14 }
 };
 
 /** Map Tailwind hue names used throughout the codebase onto system colours. */
@@ -166,19 +169,30 @@ export const hueAliases = {
 };
 
 /**
- * Accent ("tint") colours offered in Appearance settings. Crimson is the
- * HuntFlow brand tint; the rest follow Apple's accent choices, deepened where
- * needed so filled buttons with white labels pass WCAG AA.
+ * Accent colours offered in Appearance settings. `mono` is the default:
+ * Geist's black-on-white (white-on-black in dark mode) primary, with the
+ * Geist blue focus ring. The rest are deepened where needed so filled
+ * buttons with white labels pass WCAG AA.
+ *
+ * `foreground` overrides the label colour on filled buttons; `ring`
+ * overrides the focus-ring colour.
  */
 export const accents = {
+  mono: {
+    light: '#171717',
+    dark: '#EDEDED',
+    foreground: { light: '#FFFFFF', dark: '#0A0A0A' },
+    text: { light: '#171717', dark: '#EDEDED' },
+    ring: { light: '#0070F3', dark: '#3291FF' }
+  },
   // Each value keeps ≥ 4.5:1 contrast against white button labels (WCAG AA).
   crimson: { light: '#D70F3C', dark: '#E0244A' },
-  blue: { light: '#0066CC', dark: '#0071E3' },
-  indigo: { light: '#5856D6', dark: '#5E5CE6' },
-  purple: { light: '#9A48CF', dark: '#9A48CF' },
+  blue: { light: '#0062D1', dark: '#0070F3' },
+  indigo: { light: '#5151CD', dark: '#5B5BD6' },
+  purple: { light: '#8445BC', dark: '#8E4EC6' },
   orange: { light: '#B35F00', dark: '#B35F00' },
-  teal: { light: '#007A91', dark: '#007A91' },
-  graphite: { light: '#636366', dark: '#6E6E73' }
+  teal: { light: '#007A6E', dark: '#00796D' },
+  graphite: { light: '#5C5C5C', dark: '#6B6B6B' }
 };
 
 // ─── colour maths ──────────────────────────────────────────────────────────
@@ -285,14 +299,16 @@ export function buildCssVariables() {
     put(lightVars, 'accent', buildHueScale({ ...color, textDarken: 0.06 }, 'light'));
     put(darkVars, 'accent', buildHueScale(color, 'dark'));
     lightVars['--primary'] = hexToHslTriple(color.light);
+    darkVars['--primary'] = hexToHslTriple(color.dark);
+    lightVars['--primary-foreground'] = hexToHslTriple(color.foreground?.light ?? '#FFFFFF');
+    darkVars['--primary-foreground'] = hexToHslTriple(color.foreground?.dark ?? '#FFFFFF');
     // Accent used as *text* (links, tinted labels). Light appearance can use
     // the fill colour directly; dark appearance needs a lighter tint to stay
-    // ≥ 4.5:1 on dark grouped cards.
-    lightVars['--primary-text'] = hexToHslTriple(color.light);
-    darkVars['--primary-text'] = hexToHslTriple(buildHueScale(color, 'dark')['300']);
-    lightVars['--ring'] = hexToHslTriple(color.light);
-    darkVars['--primary'] = hexToHslTriple(color.dark);
-    darkVars['--ring'] = hexToHslTriple(color.dark);
+    // ≥ 4.5:1 on dark cards.
+    lightVars['--primary-text'] = hexToHslTriple(color.text?.light ?? color.light);
+    darkVars['--primary-text'] = hexToHslTriple(color.text?.dark ?? buildHueScale(color, 'dark')['300']);
+    lightVars['--ring'] = hexToHslTriple(color.ring?.light ?? color.light);
+    darkVars['--ring'] = hexToHslTriple(color.ring?.dark ?? color.dark);
     accentBlocks[name] = { light: lightVars, dark: darkVars };
   }
 

@@ -22,20 +22,31 @@
   }
 </script>
 
-<div class="overflow-hidden rounded-[14px] bg-[#1c1c1e] text-left shadow-[0_24px_64px_rgb(0_0_0/0.35)] ring-1 ring-white/10">
-  <div class="flex items-center gap-2 border-b border-white/10 px-4 py-3">
-    <span class="h-3 w-3 rounded-full bg-[#ff5f57]"></span>
-    <span class="h-3 w-3 rounded-full bg-[#febc2e]"></span>
-    <span class="h-3 w-3 rounded-full bg-[#28c840]"></span>
-    <span class="ml-2 flex-1 text-center text-xs font-medium text-white/40">zsh — recon</span>
+<div class="hf-terminal overflow-hidden rounded-xl text-left">
+  <div class="flex items-center gap-2 px-4 py-3" style="box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.1)">
+    <span class="h-2.5 w-2.5 rounded-full bg-white/20"></span>
+    <span class="h-2.5 w-2.5 rounded-full bg-white/20"></span>
+    <span class="h-2.5 w-2.5 rounded-full bg-white/20"></span>
+    <span class="ml-2 flex-1 text-center font-mono text-[0.6875rem] text-white/40">zsh — recon</span>
     <button
       type="button"
-      class="inline-flex h-7 items-center gap-1.5 rounded-full bg-white/10 px-2.5 text-xs font-medium text-white/80 transition hover:bg-white/15"
+      class="inline-flex h-7 items-center gap-1.5 rounded-md px-2 text-xs font-medium text-white/70 transition-colors hover:bg-white/10 hover:text-white"
       on:click={copy}
       aria-label="Copy the first command"
     >
       {#if copied}<Check size={12} aria-hidden="true" />Copied{:else}<Copy size={12} aria-hidden="true" />Copy{/if}
     </button>
   </div>
-  <pre class="overflow-x-auto px-5 py-4 font-mono text-[12.5px] leading-7 sm:text-[13px]"><code>{#each lines as line}<span class="block {line.prompt ? 'text-white' : 'text-[#30d158]'}">{#if line.prompt}<span class="select-none text-white/35">$ </span>{/if}{line.text}</span>{/each}</code></pre>
+  <pre class="overflow-x-auto px-5 py-4 font-mono text-[12.5px] leading-7 sm:text-[13px]"><code>{#each lines as line}<span class="block {line.prompt ? 'text-white' : 'text-white/50'}">{#if line.prompt}<span class="select-none text-[#3291ff]">$ </span>{/if}{line.text}</span>{/each}</code></pre>
 </div>
+
+<style>
+  .hf-terminal {
+    background: #0a0a0a;
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.1),
+      0 1px 1px rgb(0 0 0 / 0.02),
+      0 8px 16px -4px rgb(0 0 0 / 0.12),
+      0 24px 32px -8px rgb(0 0 0 / 0.16);
+  }
+</style>

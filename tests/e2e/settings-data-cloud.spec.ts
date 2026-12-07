@@ -19,14 +19,16 @@ test.describe('settings, data management, account, and PWA surfaces', () => {
     await consoleWatcher.assertClean();
   });
 
-  test('Reduce transparency swaps glass for solid surfaces and survives a reload', async ({ page }) => {
+  test('Reduce transparency makes the frosted top bar solid and survives a reload', async ({ page }) => {
     const consoleWatcher = watchConsole(page);
     await seedDemoApp(page);
     await gotoAppRoute(page, '/settings');
 
     const html = page.locator('html');
     await expect(html).toHaveAttribute('data-transparency', 'glass');
-    const card = page.locator('section.hf-card').first();
+    // Cards are solid in the Geist design; the translucent chrome is the
+    // top bar (and the phone tab bar).
+    const card = page.locator('header.hf-topbar');
     const glassBackground = await card.evaluate((el) => getComputedStyle(el).backgroundColor);
     expect(glassBackground).toMatch(/rgba\(/);
 
@@ -38,6 +40,9 @@ test.describe('settings, data management, account, and PWA surfaces', () => {
     await expect
       .poll(() => card.evaluate((el) => getComputedStyle(el).backgroundColor))
       .toMatch(/^rgb\(/);
+    await expect
+      .poll(() => card.evaluate((el) => getComputedStyle(el).backdropFilter))
+      .toBe('none');
 
     await page.reload();
     await expect(page.locator('html')).toHaveAttribute('data-transparency', 'reduced');

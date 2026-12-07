@@ -38,7 +38,7 @@
 </script>
 
 <div class="space-y-4">
-  <div class="rounded-[14px] border border-border/70 bg-background/60 p-3 shadow-inner-line">
+  <div class="rounded-xl border border-border/70 bg-background/60 p-3 shadow-inner-line">
     <div class="mb-2 flex items-center justify-between">
       <span class="hf-label text-xs">UUID v4</span>
       <div class="flex items-center gap-1">
@@ -57,7 +57,7 @@
     <code class="block break-all font-mono text-sm text-foreground">{uuid}</code>
   </div>
 
-  <div class="rounded-[14px] border border-border/70 bg-background/60 p-3 shadow-inner-line">
+  <div class="rounded-xl border border-border/70 bg-background/60 p-3 shadow-inner-line">
     <div class="flex flex-wrap items-end gap-3">
       <label class="flex flex-col gap-1">
         <span class="hf-label text-xs">Length (bytes)</span>
@@ -92,7 +92,7 @@
     <code class="mt-3 block break-all font-mono text-xs text-foreground">{token}</code>
   </div>
 
-  <p class="rounded-[12px] border border-border/60 bg-muted/10 px-3 py-2 text-xs text-muted-foreground">
+  <p class="rounded-xl border border-border/60 bg-muted/10 px-3 py-2 text-xs text-muted-foreground">
     Backed by <code class="font-mono">crypto.getRandomValues</code> — cryptographically random, generated locally. Nothing leaves the page.
   </p>
 </div>

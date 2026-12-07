@@ -104,7 +104,7 @@
 
   {#if rules.length === 0 && (selectedTarget || customScope.trim())}
     <p
-      class="rounded-[12px] border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200"
+      class="rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200"
     >
       No rules parsed from the active scope. Add at least one line.
     </p>
@@ -114,7 +114,7 @@
     <div class="space-y-2">
       {#each results as { url, match } (url)}
         <div
-          class="flex flex-col gap-2 rounded-[14px] border px-3 py-2 sm:flex-row sm:items-center sm:gap-4 {verdictClass(
+          class="flex flex-col gap-2 rounded-xl border px-3 py-2 sm:flex-row sm:items-center sm:gap-4 {verdictClass(
             match
           )}"
         >

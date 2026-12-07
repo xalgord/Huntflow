@@ -16,14 +16,13 @@
   }>();
 </script>
 
-<!-- Capsule controls in the spirit of Apple's Clock app: neutral cancel on
-     the left, tinted primary action on the right. -->
+<!-- Geist controls: shadow-bordered secondary actions, one flat primary. -->
 <div class="flex flex-wrap items-center justify-center gap-2.5">
   {#if status === 'idle'}
     <button
       type="button"
       disabled={!canStart}
-      class="inline-flex h-11 items-center gap-2 rounded-full bg-green-500/[0.16] px-6 text-[0.9375rem] font-semibold text-green-400 transition hover:bg-green-500/[0.24] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-40"
+      class="hf-button-primary h-11 gap-2 px-6 text-[0.9375rem]"
       on:click={() => dispatch('start')}
     >
       <Play size={15} fill="currentColor" aria-hidden="true" />
@@ -32,8 +31,7 @@
   {:else if status === 'running' || status === 'paused'}
     <button
       type="button"
-      class="inline-flex h-11 items-center gap-2 rounded-full px-5 text-[0.9375rem] font-medium text-zinc-200 transition active:scale-[0.97]"
-      style="background: var(--hf-fill)"
+      class="hf-button-secondary h-11 gap-2 px-5 text-[0.9375rem]"
       on:click={() => dispatch('abandon')}
     >
       <X size={15} aria-hidden="true" />
@@ -42,7 +40,7 @@
     {#if status === 'running'}
       <button
         type="button"
-        class="inline-flex h-11 items-center gap-2 rounded-full bg-orange-500/[0.16] px-5 text-[0.9375rem] font-semibold text-orange-400 transition hover:bg-orange-500/[0.24] active:scale-[0.97]"
+        class="hf-button-secondary h-11 gap-2 px-5 text-[0.9375rem]"
         on:click={() => dispatch('pause')}
       >
         <Pause size={15} fill="currentColor" aria-hidden="true" />
@@ -51,7 +49,7 @@
     {:else}
       <button
         type="button"
-        class="inline-flex h-11 items-center gap-2 rounded-full bg-green-500/[0.16] px-5 text-[0.9375rem] font-semibold text-green-400 transition hover:bg-green-500/[0.24] active:scale-[0.97]"
+        class="hf-button-primary h-11 gap-2 px-5 text-[0.9375rem]"
         on:click={() => dispatch('resume')}
       >
         <Play size={15} fill="currentColor" aria-hidden="true" />
@@ -60,7 +58,7 @@
     {/if}
     <button
       type="button"
-      class="inline-flex h-11 items-center gap-2 rounded-full bg-primary/[0.14] px-5 text-[0.9375rem] font-semibold text-primary transition hover:bg-primary/[0.2] active:scale-[0.97]"
+      class="hf-button-secondary h-11 gap-2 px-5 text-[0.9375rem]"
       on:click={() => dispatch('complete')}
     >
       <Check size={15} strokeWidth={2.6} aria-hidden="true" />
@@ -69,8 +67,7 @@
   {:else}
     <button
       type="button"
-      class="inline-flex h-11 items-center gap-2 rounded-full px-6 text-[0.9375rem] font-medium text-zinc-200 transition active:scale-[0.97]"
-      style="background: var(--hf-fill)"
+      class="hf-button-secondary h-11 gap-2 px-6 text-[0.9375rem]"
       on:click={() => dispatch('reset')}
     >
       <RotateCcw size={15} aria-hidden="true" />

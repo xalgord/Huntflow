@@ -364,12 +364,12 @@
   /* "danger zone" without overpowering primary actions on the same page.   */
   /* ----------------------------------------------------------------------- */
   .delete-card {
-    border-radius: 0.875rem;
-    border: 1px solid rgba(244, 63, 94, 0.28); /* rose-500 @ 28% */
-    background-color: rgba(76, 5, 25, 0.18); /* rose-950 @ 18% over zinc-950 */
+    border-radius: 12px;
+    border: 0;
+    box-shadow: 0 0 0 1px hsl(var(--hf-red-500) / 0.3), 0 2px 2px rgb(0 0 0 / 0.04);
+    background-color: var(--hf-surface);
     padding: 1.25rem;
     color: hsl(var(--foreground)); /* zinc-50 */
-    box-shadow: inset 0 1px 0 var(--hf-hairline);
     display: flex;
     flex-direction: column;
     gap: 1rem;
@@ -389,7 +389,7 @@
     width: 32px;
     height: 32px;
     border-radius: 9999px;
-    background-color: rgba(244, 63, 94, 0.14); /* rose-500 @ 14% */
+    background-color: hsl(var(--hf-red-500) / 0.1);
     color: var(--hf-text-red); /* rose-300 */
     margin-top: 0.125rem;
   }
@@ -438,9 +438,10 @@
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     gap: 0.75rem 0.875rem;
-    border-radius: 0.625rem;
-    border: 1px solid rgba(244, 63, 94, 0.32);
-    background-color: rgba(159, 18, 57, 0.18); /* rose-800 @ 18% */
+    border-radius: 8px;
+    border: 0;
+    box-shadow: 0 0 0 1px hsl(var(--hf-red-500) / 0.3);
+    background-color: hsl(var(--hf-red-500) / 0.06);
     padding: 0.875rem 1rem;
   }
 
@@ -451,7 +452,7 @@
     width: 28px;
     height: 28px;
     border-radius: 9999px;
-    background-color: rgba(244, 63, 94, 0.18);
+    background-color: hsl(var(--hf-red-500) / 0.12);
     color: var(--hf-text-red);
     margin-top: 0.125rem;
   }
@@ -501,8 +502,7 @@
   /* ----------------------------------------------------------------------- */
   /* Buttons.                                                                */
   /*                                                                         */
-  /* `danger-btn` is the destructive accent. Contrast of `#fff1f2` (rose-50) */
-  /* on `#e11d48` (rose-600) ≈ 5.1:1 which clears WCAG AA for normal text.   */
+  /* `danger-btn` is the destructive action: Geist red with a white label.  */
   /* `secondary-btn` matches AuthForm's neutral chrome so Cancel reads as a  */
   /* low-weight escape rather than a destructive companion.                  */
   /* ----------------------------------------------------------------------- */
@@ -513,21 +513,19 @@
     gap: 0.375rem;
     min-height: 36px;
     padding: 0.5rem 0.875rem;
-    border-radius: 0.5rem;
-    border: 1px solid #be123c; /* rose-700 */
-    background-color: #e11d48; /* rose-600 */
-    color: #fff1f2;
-    font-size: 0.8125rem;
-    font-weight: 600;
+    border-radius: 6px;
+    border: 0;
+    background-color: hsl(var(--hf-red-500));
+    color: #fff;
+    font-size: 0.875rem;
+    font-weight: 500;
     cursor: pointer;
-    box-shadow: 0 1px 0 var(--hf-hairline);
     transition: background-color 150ms ease, border-color 150ms ease,
       transform 150ms ease, box-shadow 150ms ease;
   }
 
   .danger-btn:hover:not(:disabled) {
-    background-color: #f43f5e; /* rose-500 */
-    border-color: #e11d48;
+    background-color: color-mix(in srgb, hsl(var(--hf-red-500)) 88%, #000);
   }
 
   .danger-btn:active:not(:disabled) {
@@ -535,9 +533,8 @@
   }
 
   .danger-btn:focus-visible {
-    outline: none;
-    border-color: var(--hf-text-red); /* rose-400 */
-    box-shadow: 0 0 0 2px rgba(251, 113, 133, 0.55);
+    outline: 2px solid hsl(var(--hf-red-500));
+    outline-offset: 2px;
   }
 
   .danger-btn:disabled {
@@ -553,9 +550,10 @@
     gap: 0.375rem;
     min-height: 36px;
     padding: 0.5rem 0.875rem;
-    border-radius: 0.5rem;
-    border: 1px solid var(--hf-hairline-strong); /* zinc-800 */
-    background-color: var(--hf-glass-thick);
+    border-radius: 6px;
+    border: 0;
+    box-shadow: var(--hf-ring);
+    background-color: var(--hf-surface);
     color: hsl(var(--foreground) / 0.85); /* zinc-300 */
     font-size: 0.8125rem;
     font-weight: 500;
@@ -565,8 +563,8 @@
   }
 
   .secondary-btn:hover:not(:disabled) {
-    border-color: var(--hf-hairline-strong);
-    background-color: var(--hf-surface-elevated);
+    box-shadow: var(--hf-ring-hover);
+    background-color: var(--hf-surface-hover);
     color: hsl(var(--foreground));
   }
 
@@ -575,9 +573,8 @@
   }
 
   .secondary-btn:focus-visible {
-    outline: none;
-    border-color: hsl(var(--primary));
-    box-shadow: 0 0 0 2px rgba(225, 29, 52, 0.35);
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
   }
 
   .secondary-btn:disabled {

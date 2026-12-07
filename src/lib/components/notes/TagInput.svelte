@@ -46,12 +46,12 @@
 
 <div class="space-y-2">
   <label class="hf-label" for="note-tags">Tags</label>
-  <div class="rounded-md border border-zinc-600 bg-[var(--hf-fill)] p-2 focus-within:border-primary-500 focus-within:ring-1 focus-within:ring-primary-500/50">
+  <div class="hf-field block p-2">
     <div class="flex flex-wrap gap-2">
       {#each tags as tag}
         <button
           type="button"
-          class="min-h-0 rounded-full border border-primary-500/30 bg-primary-500/10 px-2 py-1 text-xs font-medium text-primary-300"
+          class="hf-badge min-h-0 bg-[var(--hf-fill)] text-zinc-300 transition-colors hover:bg-[var(--hf-fill-strong)]"
           aria-label={`Remove ${tag}`}
           on:click={() => removeTag(tag)}
         >
@@ -61,7 +61,7 @@
       <input
         id="note-tags"
         bind:value
-        class="min-h-[32px] flex-1 bg-transparent px-1 text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-none"
+        class="min-h-[28px] flex-1 bg-transparent px-1 text-[0.875rem] text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus-visible:outline-none"
         placeholder={tags.length >= 10 ? 'Tag limit reached' : 'Add tags, comma-separated'}
         disabled={tags.length >= 10}
         on:keydown={handleKeydown}

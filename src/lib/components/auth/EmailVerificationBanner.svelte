@@ -134,11 +134,11 @@
     gap: 0.75rem;
     width: 100%;
     border-radius: 0.625rem;
-    border: 1px solid rgba(251, 191, 36, 0.28); /* amber-400 @ 28% */
-    background-color: rgba(120, 53, 15, 0.18); /* amber-900 @ 18% over zinc-950 */
+    border: 0;
+    box-shadow: 0 0 0 1px hsl(var(--hf-orange-500) / 0.35);
+    background-color: hsl(var(--hf-orange-500) / 0.06);
     padding: 0.75rem 1rem;
     color: var(--hf-text-amber); /* amber-50 */
-    box-shadow: inset 0 1px 0 var(--hf-hairline);
   }
 
   .ev-banner__icon {
@@ -199,8 +199,9 @@
     min-height: 32px;
     padding: 0.375rem 0.75rem;
     border-radius: 0.5rem;
-    border: 1px solid rgba(251, 191, 36, 0.45);
-    background-color: rgba(251, 191, 36, 0.12);
+    border: 0;
+    box-shadow: 0 0 0 1px hsl(var(--hf-orange-500) / 0.4);
+    background-color: hsl(var(--hf-orange-500) / 0.08);
     color: var(--hf-text-amber);
     font-size: 0.8125rem;
     font-weight: 500;
@@ -210,8 +211,8 @@
   }
 
   .ev-banner__resend:hover:not(:disabled) {
-    background-color: rgba(251, 191, 36, 0.2);
-    border-color: rgba(251, 191, 36, 0.6);
+    background-color: hsl(var(--hf-orange-500) / 0.14);
+    box-shadow: 0 0 0 1px hsl(var(--hf-orange-500) / 0.6);
   }
 
   .ev-banner__resend:active:not(:disabled) {
@@ -221,7 +222,8 @@
   .ev-banner__resend:focus-visible {
     outline: none;
     border-color: var(--hf-text-amber);
-    box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.45);
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
   }
 
   .ev-banner__resend:disabled {
@@ -236,8 +238,9 @@
     min-height: 32px;
     padding: 0.375rem 0.75rem;
     border-radius: 0.5rem;
-    border: 1px solid rgba(74, 222, 128, 0.35); /* green-400 @ 35% */
-    background-color: rgba(34, 197, 94, 0.12); /* green-500 @ 12% */
+    border: 0;
+    box-shadow: 0 0 0 1px hsl(var(--hf-green-500) / 0.3);
+    background-color: hsl(var(--hf-green-500) / 0.1);
     color: var(--hf-text-green); /* green-200 */
     font-size: 0.8125rem;
     font-weight: 500;

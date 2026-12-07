@@ -60,14 +60,14 @@
     ></textarea>
   </label>
 
-  <p class="rounded-[12px] border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
+  <p class="rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
     <ShieldAlert size={14} class="mr-1 inline" aria-hidden="true" />
     Decode-only. Never paste production tokens — copy them out of intercepted requests in your test environment.
   </p>
 
   {#if parsed && !isError && typeof parsed !== 'string'}
     <div class="grid gap-3 md:grid-cols-3">
-      <div class="rounded-[14px] border border-border/70 bg-background/60 p-3 shadow-inner-line">
+      <div class="rounded-xl border border-border/70 bg-background/60 p-3 shadow-inner-line">
         <div class="mb-2 flex items-center justify-between">
           <span class="hf-label text-xs">Header</span>
           <button
@@ -86,7 +86,7 @@
         <pre class="max-h-[200px] overflow-auto font-mono text-[11px] leading-relaxed text-foreground">{format(parsed.header)}</pre>
       </div>
 
-      <div class="rounded-[14px] border border-border/70 bg-background/60 p-3 shadow-inner-line">
+      <div class="rounded-xl border border-border/70 bg-background/60 p-3 shadow-inner-line">
         <div class="mb-2 flex items-center justify-between">
           <span class="hf-label text-xs">Payload</span>
           <button
@@ -105,7 +105,7 @@
         <pre class="max-h-[200px] overflow-auto font-mono text-[11px] leading-relaxed text-foreground">{format(parsed.payload)}</pre>
       </div>
 
-      <div class="rounded-[14px] border border-border/70 bg-background/60 p-3 shadow-inner-line">
+      <div class="rounded-xl border border-border/70 bg-background/60 p-3 shadow-inner-line">
         <div class="mb-2 flex items-center justify-between">
           <span class="hf-label text-xs">Signature</span>
           <button
@@ -126,18 +126,18 @@
     </div>
 
     <div class="grid gap-3 sm:grid-cols-3">
-      <div class="rounded-[12px] border border-border/70 bg-muted/20 px-3 py-2 text-xs">
+      <div class="rounded-xl border border-border/70 bg-muted/20 px-3 py-2 text-xs">
         <p class="text-muted-foreground">Algorithm</p>
         <p class="mt-1 font-mono text-sm text-foreground">{parsed.algorithm ?? 'unknown'}</p>
       </div>
-      <div class="rounded-[12px] border border-border/70 bg-muted/20 px-3 py-2 text-xs">
+      <div class="rounded-xl border border-border/70 bg-muted/20 px-3 py-2 text-xs">
         <p class="text-muted-foreground">Issued</p>
         <p class="mt-1 flex items-center gap-1 font-mono text-sm text-foreground">
           <Clock size={12} aria-hidden="true" />{formatDate(parsed.issuedAt)}
         </p>
       </div>
       <div
-        class="rounded-[12px] border px-3 py-2 text-xs {parsed.isExpired
+        class="rounded-xl border px-3 py-2 text-xs {parsed.isExpired
           ? 'border-red-500/40 bg-red-500/10'
           : 'border-border/70 bg-muted/20'}"
       >
@@ -157,11 +157,11 @@
       </div>
     </div>
   {:else if isError && typeof parsed === 'string'}
-    <p class="rounded-[12px] border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-300">
+    <p class="rounded-xl border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-300">
       {parsed.replace(/^Error:\s*/, '')}
     </p>
   {:else}
-    <p class="rounded-[12px] border border-dashed border-border/60 bg-muted/10 px-3 py-6 text-center text-sm text-muted-foreground">
+    <p class="rounded-xl border border-dashed border-border/60 bg-muted/10 px-3 py-6 text-center text-sm text-muted-foreground">
       Paste a token above to decode header, payload, and metadata.
     </p>
   {/if}

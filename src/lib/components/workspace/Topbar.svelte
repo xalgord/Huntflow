@@ -24,9 +24,9 @@
 </script>
 
 <header
-  class="hf-toolbar-material hf-hairline-b fixed left-0 right-0 top-0 z-30 h-[3.25rem] transition-[left] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] lg:left-[calc(var(--hf-sidebar-width)+0.5rem)]"
+  class="hf-topbar hf-toolbar-material hf-hairline-b fixed left-0 right-0 top-0 z-30 h-14 pt-[env(safe-area-inset-top)] lg:left-[var(--hf-sidebar-width)]"
 >
-  <div class="flex h-full w-full items-center gap-1.5 px-3 sm:px-4">
+  <div class="flex h-full w-full items-center gap-1.5 px-3 sm:px-5">
     <button
       type="button"
       class="hf-icon-button lg:hidden"
@@ -37,7 +37,7 @@
     </button>
 
     {#if title}
-      <p class="min-w-0 truncate text-[0.8125rem] font-semibold text-zinc-100 lg:hidden">{title}</p>
+      <p class="min-w-0 truncate text-[0.875rem] font-semibold tracking-[-0.01em] text-zinc-100 lg:hidden">{title}</p>
     {/if}
 
     <div class="flex-1"></div>
@@ -45,14 +45,13 @@
     {#if timerActive}
       <a
         href="/timer"
-        class="hidden h-8 max-w-[15rem] items-center gap-2 rounded-full px-3 text-xs text-zinc-200 transition sm:flex"
-        style="background: var(--hf-fill)"
+        class="hf-chip hidden h-8 max-w-[15rem] gap-2 px-3 text-xs sm:inline-flex"
         title="Open the running session"
       >
         <span
           class="h-2 w-2 shrink-0 rounded-full {$timerStore.status === 'running'
-            ? 'bg-green-500 animate-priority-pulse'
-            : 'bg-orange-500'}"
+            ? 'bg-blue-500 animate-priority-pulse'
+            : 'bg-amber-500'}"
           aria-hidden="true"
         ></span>
         <span class="font-mono font-medium tabular-nums text-zinc-50">{formatTimer($timerStore.remainingMs)}</span>
@@ -67,7 +66,7 @@
       title="Quick capture  ⇧⌘K"
       on:click={() => quickCaptureStore.open()}
     >
-      <PenSquare size={17} aria-hidden="true" />
+      <PenSquare size={16} aria-hidden="true" />
     </button>
 
     <QuickAddMenu />
@@ -75,15 +74,15 @@
     {#if !timerActive}
       <button
         type="button"
-        class="hf-button-primary hidden h-8 min-h-0 sm:inline-flex"
+        class="hf-button-primary ml-1 hidden h-8 min-h-0 px-3 sm:inline-flex"
         on:click={() => goto('/timer')}
       >
-        <Play size={13} fill="currentColor" aria-hidden="true" />
+        <Play size={12} fill="currentColor" aria-hidden="true" />
         Start Session
       </button>
     {/if}
 
-    <div class="ml-1 hidden w-56 md:block xl:w-64">
+    <div class="ml-2 hidden w-56 md:block xl:w-64">
       <GlobalSearch />
     </div>
     <div class="md:hidden">

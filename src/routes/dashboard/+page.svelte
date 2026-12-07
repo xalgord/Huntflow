@@ -80,14 +80,15 @@
     backup: HardDrive
   };
 
+  // Geist: a neutral tile with a tinted glyph; colour marks urgency only.
   const toneBg: Record<AttentionTone, string> = {
-    red: 'bg-red-500',
-    orange: 'bg-orange-500',
-    yellow: 'bg-yellow-500',
-    green: 'bg-green-500',
-    blue: 'bg-blue-500',
-    purple: 'bg-purple-500',
-    gray: 'bg-zinc-500'
+    red: 'text-red-500',
+    orange: 'text-orange-500',
+    yellow: 'text-amber-500',
+    green: 'text-green-500',
+    blue: 'text-blue-500',
+    purple: 'text-purple-500',
+    gray: 'text-zinc-500'
   };
 
   const activityIcon: Record<ActivityKind, ComponentType> = {
@@ -153,7 +154,7 @@
   <div class="hf-page-inner">
     <header class="hf-page-header">
       <div>
-        <p class="text-[0.8125rem] font-semibold text-primary">{today}</p>
+        <p class="mb-1.5 font-mono text-[0.75rem] font-medium uppercase tracking-[0.02em] text-zinc-500">{today}</p>
         <h1 class="hf-title">Today</h1>
         <p class="hf-description">Local programs, findings and payouts — ranked by what needs you next.</p>
       </div>
@@ -177,7 +178,7 @@
             <p class="mt-0.5 text-xs text-zinc-500">{setupDone} of {setupSteps.length} done · everything stays on this device</p>
           </div>
           <div class="h-1.5 w-28 overflow-hidden rounded-full" style="background: var(--hf-fill)" aria-hidden="true">
-            <div class="h-full rounded-full bg-primary transition-all" style={`width: ${(setupDone / setupSteps.length) * 100}%`}></div>
+            <div class="h-full w-full origin-left rounded-full bg-primary transition-transform duration-300 ease-out" style={`transform: scaleX(${setupDone / setupSteps.length})`}></div>
           </div>
         </div>
         <ol class="mt-4 grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
@@ -185,14 +186,13 @@
             <li>
               <a
                 href={step.href}
-                class="flex h-full gap-3 rounded-[10px] p-3 transition hover:opacity-90"
-                style="background: var(--hf-fill)"
+                class="flex h-full gap-3 rounded-lg p-3 shadow-border transition-[box-shadow,background-color] duration-150 hover:bg-[var(--hf-surface-hover)]"
               >
                 {#if step.done}
                   <CheckCircle2 size={20} class="shrink-0 text-green-500" aria-hidden="true" />
                 {:else}
                   <span
-                    class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-[1.5px] border-zinc-500 text-[0.625rem] font-bold text-zinc-400"
+                    class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full font-mono text-[0.6875rem] font-medium text-zinc-500 shadow-border"
                     aria-hidden="true">{index + 1}</span
                   >
                 {/if}
@@ -246,7 +246,7 @@
     <div class="grid gap-6 xl:grid-cols-[minmax(0,1.6fr)_minmax(20rem,1fr)]">
       <section class="min-w-0" aria-labelledby="attention-heading">
         <div class="mb-3 flex items-baseline justify-between px-1">
-          <h2 id="attention-heading" class="text-[1.25rem] font-bold tracking-[-0.015em] text-zinc-50">Needs Attention</h2>
+          <h2 id="attention-heading" class="text-[1.25rem] font-semibold tracking-[-0.02em] text-zinc-50">Needs Attention</h2>
           {#if attention.length > 0}
             <span class="text-xs font-medium text-zinc-500">{attention.length} item{attention.length === 1 ? '' : 's'}</span>
           {/if}
@@ -255,7 +255,7 @@
           {#if !loaded}
             <div class="space-y-px p-1">
               {#each Array(4) as _}
-                <div class="h-14 animate-pulse rounded-lg" style="background: var(--hf-fill)"></div>
+                <div class="hf-skeleton h-14 rounded-lg"></div>
               {/each}
             </div>
           {:else if attention.length === 0}
@@ -272,13 +272,13 @@
                 <li>
                   <a href={item.href} class="hf-list-row group">
                     <span
-                      class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-white {toneBg[item.tone]}"
+                      class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md shadow-border {toneBg[item.tone]}"
                       aria-hidden="true"
                     >
-                      <svelte:component this={kindIcon[item.kind]} size={14} strokeWidth={2.4} />
+                      <svelte:component this={kindIcon[item.kind]} size={15} strokeWidth={2} />
                     </span>
                     <span class="min-w-0 flex-1">
-                      <span class="block truncate text-[0.8125rem] font-medium text-zinc-100">{item.title}</span>
+                      <span class="block truncate text-[0.875rem] font-medium text-zinc-100">{item.title}</span>
                       <span class="block truncate text-xs text-zinc-500">{item.detail}</span>
                     </span>
                     <ChevronRight size={15} class="shrink-0 text-zinc-600 transition group-hover:text-zinc-400" aria-hidden="true" />
@@ -289,7 +289,8 @@
             {#if attention.length > 7}
               <button
                 type="button"
-                class="w-full border-t-[0.5px] border-zinc-900 px-4 py-2.5 text-left text-[0.8125rem] font-medium text-primary"
+                class="w-full px-5 py-3 text-left text-[0.875rem] font-medium text-zinc-500 transition-colors hover:text-zinc-100"
+                style="box-shadow: inset 0 1px 0 var(--hf-hairline)"
                 on:click={() => (showAllAttention = !showAllAttention)}
               >
                 {showAllAttention ? 'Show less' : `Show all ${attention.length}`}
@@ -301,7 +302,7 @@
 
       <div class="min-w-0 space-y-5">
         <section aria-labelledby="continue-heading">
-          <h2 id="continue-heading" class="mb-2 px-1 text-[1.25rem] font-bold tracking-[-0.015em] text-zinc-50">
+          <h2 id="continue-heading" class="mb-2 px-1 text-[1.25rem] font-semibold tracking-[-0.02em] text-zinc-50">
             {timerActive ? 'In Session' : 'Continue'}
           </h2>
           <div class="hf-card p-4">
@@ -311,7 +312,7 @@
                   <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-60"></span>
                   <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-green-500"></span>
                 </span>
-                <p class="min-w-0 flex-1 truncate text-[0.8125rem] font-semibold text-zinc-100">
+                <p class="min-w-0 flex-1 truncate text-[0.875rem] font-semibold text-zinc-100">
                   {continueProgram?.name ?? 'Focused session'}
                 </p>
                 <p class="font-mono text-[1.375rem] font-semibold tabular-nums text-zinc-50">
@@ -344,16 +345,16 @@
         {#if activePrograms.length > 0}
           <section aria-labelledby="programs-heading">
             <div class="mb-3 flex items-baseline justify-between px-1">
-              <h2 id="programs-heading" class="text-[1.25rem] font-bold tracking-[-0.015em] text-zinc-50">Programs</h2>
-              <a href="/programs" class="text-[0.8125rem] font-medium text-primary">See All</a>
+              <h2 id="programs-heading" class="text-[1.25rem] font-semibold tracking-[-0.02em] text-zinc-50">Programs</h2>
+              <a href="/programs" class="text-[0.875rem] font-medium text-zinc-500 transition-colors hover:text-zinc-100">See All</a>
             </div>
             <ul class="hf-card hf-list">
               {#each activePrograms.slice(0, 5) as program (program.id)}
                 <li>
                   <a href={`/programs/${program.id}`} class="hf-list-row group">
-                    <FolderKanban size={16} class="shrink-0 text-primary" aria-hidden="true" />
+                    <FolderKanban size={16} class="shrink-0 text-zinc-500" aria-hidden="true" />
                     <span class="min-w-0 flex-1">
-                      <span class="block truncate text-[0.8125rem] font-medium text-zinc-100">{program.name}</span>
+                      <span class="block truncate text-[0.875rem] font-medium text-zinc-100">{program.name}</span>
                       <span class="block truncate text-xs text-zinc-500">
                         {platformLabels[program.platform]} · {program.lastSessionAt
                           ? `hunted ${formatRelativeDate(program.lastSessionAt)}`
@@ -370,7 +371,7 @@
 
         {#if activity.length > 0}
           <section aria-labelledby="activity-heading">
-            <h2 id="activity-heading" class="mb-2 px-1 text-[1.25rem] font-bold tracking-[-0.015em] text-zinc-50">
+            <h2 id="activity-heading" class="mb-2 px-1 text-[1.25rem] font-semibold tracking-[-0.02em] text-zinc-50">
               Recent Activity
             </h2>
             <ul class="hf-card hf-list">
@@ -379,7 +380,7 @@
                   <a href={entry.href} class="hf-list-row">
                     <svelte:component this={activityIcon[entry.kind]} size={15} class="shrink-0 text-zinc-500" aria-hidden="true" />
                     <span class="min-w-0 flex-1">
-                      <span class="block truncate text-[0.8125rem] text-zinc-100">{entry.title}</span>
+                      <span class="block truncate text-[0.875rem] text-zinc-100">{entry.title}</span>
                       <span class="block truncate text-xs text-zinc-500">{entry.detail}</span>
                     </span>
                     <time class="shrink-0 text-xs text-zinc-500" datetime={new Date(entry.at).toISOString()}>

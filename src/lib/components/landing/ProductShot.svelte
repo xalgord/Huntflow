@@ -1,15 +1,15 @@
 <script lang="ts">
-  /** A screenshot from static/screenshots/v4, in the visitor's appearance. */
+  /** A screenshot from static/screenshots/v5, in the visitor's appearance. */
   export let name: string;
   export let alt: string;
   export let eager = false;
 </script>
 
-<figure class="overflow-hidden rounded-[12px] shadow-[var(--hf-shadow-xl)] ring-1 ring-black/[0.06] dark:ring-white/[0.08] sm:rounded-[16px]">
+<figure class="overflow-hidden rounded-xl shadow-[var(--hf-shadow-modal)]">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="/screenshots/v4/{name}-dark.webp" />
+    <source media="(prefers-color-scheme: dark)" srcset="/screenshots/v5/{name}-dark.webp" />
     <img
-      src="/screenshots/v4/{name}-light.webp"
+      src="/screenshots/v5/{name}-light.webp"
       {alt}
       width="1920"
       height="1200"

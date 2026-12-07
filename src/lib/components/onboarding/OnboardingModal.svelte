@@ -83,12 +83,12 @@
 
 <Modal {open} closeOnOverlay={false} on:close={() => finish()} labelledBy="welcome-title">
   <div class="px-1 pb-1 pt-2 text-center sm:px-4">
-    <h2 id="welcome-title" class="text-[1.75rem] font-bold leading-tight tracking-[-0.02em] text-foreground">Welcome to HuntFlow</h2>
-    <p class="mt-1.5 text-[0.9375rem] text-muted-foreground">Recon to report, in one calm workspace.</p>
+    <h2 id="welcome-title" class="text-[1.75rem] font-semibold leading-tight tracking-[-0.04em] text-foreground">Welcome to HuntFlow</h2>
+    <p class="mt-2 text-[0.9375rem] text-zinc-500">Recon to report, in one calm workspace.</p>
   </div>
 
   {#if isPro}
-    <p class="mt-4 flex items-start gap-2 rounded-[10px] bg-green-500/[0.12] px-3 py-2.5 text-[0.8125rem] text-green-600 dark:text-green-400" role="status">
+    <p class="mt-4 flex items-start gap-2 rounded-lg bg-green-500/[0.1] px-3 py-2.5 text-left text-[0.8125rem] text-[var(--hf-text-green)]" role="status">
       <Sparkles size={15} class="mt-0.5 shrink-0" aria-hidden="true" />
       <span><span class="font-semibold">Your Pro plan is active.</span> Cloud sync keeps this workspace up to date on every signed-in device.</span>
     </p>
@@ -97,17 +97,19 @@
   <ul class="mt-6 space-y-5 px-1 sm:px-4">
     {#each features as feature}
       <li class="flex items-start gap-4">
-        <svelte:component this={feature.icon} size={30} strokeWidth={1.7} class="mt-0.5 shrink-0 {feature.tint}" aria-hidden="true" />
+        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-zinc-100 shadow-border" aria-hidden="true">
+          <svelte:component this={feature.icon} size={17} strokeWidth={1.9} />
+        </span>
         <div>
-          <p class="text-[0.9375rem] font-semibold text-foreground">{feature.title}</p>
-          <p class="mt-0.5 text-[0.8125rem] leading-5 text-muted-foreground">{feature.body}</p>
+          <p class="text-[0.9375rem] font-medium text-foreground">{feature.title}</p>
+          <p class="mt-0.5 text-[0.875rem] leading-6 text-zinc-500">{feature.body}</p>
         </div>
       </li>
     {/each}
   </ul>
 
   {#if demoError}
-    <p class="mt-5 rounded-[10px] bg-red-500/[0.12] px-3 py-2 text-center text-xs text-red-500" role="alert">{demoError}</p>
+    <p class="mt-5 rounded-lg bg-red-500/[0.1] px-3 py-2 text-center text-xs text-[var(--hf-text-red)]" role="alert">{demoError}</p>
   {/if}
 
   <div class="mt-8 flex flex-col gap-2 sm:px-4">

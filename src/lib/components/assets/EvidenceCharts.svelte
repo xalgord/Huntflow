@@ -17,6 +17,7 @@
     Tooltip
   } from 'chart.js';
   import { onDestroy, onMount } from 'svelte';
+  import { chartScales, chartTheme, onAppearanceChange } from '$lib/utils/chartTheme';
 
   export let assets: EvidenceAsset[] = [];
   export let targets: Target[] = [];
@@ -42,7 +43,9 @@
     url: 'URLs'
   };
 
-  const palette = ['#4ade80', '#22d3ee', '#f59e0b', '#a78bfa', '#fb7185', '#38bdf8', '#94a3b8'];
+  // Colour follows the entity: each kind keeps its slot whatever its rank.
+  const kindOrder = Object.keys(kindLabels) as EvidenceAssetKind[];
+  const kindByLabel = Object.fromEntries(kindOrder.map((kind) => [kindLabels[kind], kind])) as Record<string, EvidenceAssetKind>;
 
   let mode: ChartMode = 'kind';
   let canvas: HTMLCanvasElement;
@@ -101,17 +104,24 @@
     if (!browser || !canvas || !hasData) return;
     chart?.destroy();
 
+    const theme = chartTheme();
+    const neutral = theme.dark ? '#737373' : '#8f8f8f';
+    const readinessColors: Record<string, string> = {
+      'Report-ready': theme.categorical[5],
+      'High signal': theme.severity.critical,
+      Untriaged: neutral
+    };
+    const colorFor = (label: string): string => {
+      if (mode === 'readiness') return readinessColors[label] ?? neutral;
+      const index = kindOrder.indexOf(kindByLabel[label]);
+      return index >= 0 && index < theme.categorical.length ? theme.categorical[index] : neutral;
+    };
     const commonOptions = {
       responsive: true,
       maintainAspectRatio: false,
+      animation: { duration: 400 },
       plugins: {
-        tooltip: {
-          backgroundColor: '#09090b',
-          borderColor: '#27272a',
-          borderWidth: 1,
-          titleColor: '#f8fafc',
-          bodyColor: '#cbd5e1'
-        }
+        tooltip: theme.tooltip
       }
     };
 
@@ -125,9 +135,14 @@
             {
               label: 'Evidence',
               data: entries.map(([, count]) => count),
-              borderColor: '#4ade80',
-              backgroundColor: 'rgba(74, 222, 128, 0.16)',
-              pointBackgroundColor: '#bbf7d0',
+              borderColor: theme.series,
+              backgroundColor: theme.seriesFill,
+              borderWidth: 2,
+              pointRadius: 4,
+              pointHoverRadius: 5,
+              pointBackgroundColor: theme.series,
+              pointBorderColor: theme.surface,
+              pointBorderWidth: 2,
               tension: 0.35,
               fill: true
             }
@@ -135,10 +150,7 @@
         },
         options: {
           ...commonOptions,
-          scales: {
-            x: { ticks: { color: '#94a3b8' }, grid: { display: false } },
-            y: { beginAtZero: true, ticks: { color: '#94a3b8', precision: 0 }, grid: { color: '#27272a' } }
-          },
+          scales: chartScales(theme, { precision: 0 }),
           plugins: { ...commonOptions.plugins, legend: { display: false } }
         }
       });
@@ -155,18 +167,16 @@
             {
               label: 'Assets',
               data: entries.map(([, count]) => count),
-              backgroundColor: '#22d3ee',
-              borderRadius: 8,
-              borderSkipped: false
+              backgroundColor: theme.series,
+              borderRadius: 4,
+              borderSkipped: 'start',
+              maxBarThickness: 40
             }
           ]
         },
         options: {
           ...commonOptions,
-          scales: {
-            x: { ticks: { color: '#94a3b8' }, grid: { display: false } },
-            y: { beginAtZero: true, ticks: { color: '#94a3b8', precision: 0 }, grid: { color: '#27272a' } }
-          },
+          scales: chartScales(theme, { precision: 0 }),
           plugins: { ...commonOptions.plugins, legend: { display: false } }
         }
       });
@@ -191,8 +201,8 @@
           {
             label: 'Assets',
             data: entries.map(([, count]) => count),
-            backgroundColor: entries.map((_, index) => palette[index % palette.length]),
-            borderColor: '#09090b',
+            backgroundColor: entries.map(([label]) => colorFor(label)),
+            borderColor: theme.surface,
             borderWidth: 2
           }
         ]
@@ -204,31 +214,46 @@
           ...commonOptions.plugins,
           legend: {
             position: 'bottom',
-            labels: { color: '#cbd5e1', boxWidth: 12, padding: 14 }
+            labels: {
+              color: theme.text,
+              font: theme.font,
+              boxWidth: 10,
+              boxHeight: 10,
+              usePointStyle: true,
+              pointStyle: 'rectRounded',
+              padding: 16
+            }
           }
         }
       }
     });
   }
 
-  onMount(render);
-  onDestroy(() => chart?.destroy());
+  let stopWatchingAppearance: (() => void) | null = null;
+  onMount(() => {
+    render();
+    stopWatchingAppearance = onAppearanceChange(render);
+  });
+  onDestroy(() => {
+    stopWatchingAppearance?.();
+    chart?.destroy();
+  });
 </script>
 
 <section class="hf-card p-4">
   <div class="space-y-3">
     <div>
       <p class="op-kicker">Evidence analytics</p>
-      <h2 class="mt-2 text-lg font-semibold text-foreground">Asset intelligence</h2>
-      <p class="mt-1 text-sm text-muted-foreground">Distribution by proof type, target, capture date, and readiness.</p>
+      <h2 class="mt-2 text-lg font-semibold tracking-[-0.02em] text-foreground">Asset intelligence</h2>
+      <p class="mt-1 text-sm text-zinc-500">Distribution by proof type, target, capture date, and readiness.</p>
     </div>
-    <div class="grid grid-cols-4 gap-1 rounded-[14px] border border-border bg-background/50 p-1 shadow-inner-line">
+    <div class="hf-segmented grid w-full grid-cols-4" role="radiogroup" aria-label="Chart breakdown">
       {#each modes as item}
         <button
           type="button"
-          class="flex items-center justify-center min-h-[34px] rounded-[10px] px-2 py-1.5 text-[11px] font-medium transition whitespace-nowrap {mode === item.value
-            ? 'bg-primary text-primary-foreground shadow-sm'
-            : 'text-muted-foreground hover:bg-muted hover:text-foreground'}"
+          role="radio"
+          aria-checked={mode === item.value}
+          class="hf-segment px-2 text-[0.75rem] {mode === item.value ? 'hf-segment-active' : ''}"
           on:click={() => (mode = item.value)}
         >
           {item.label}
@@ -241,7 +266,7 @@
     {#if hasData}
       <canvas bind:this={canvas}></canvas>
     {:else}
-      <div class="flex h-full items-center justify-center rounded-[14px] border border-dashed border-border bg-background/50 text-sm text-muted-foreground">
+      <div class="flex h-full items-center justify-center rounded-xl border border-dashed border-border bg-background/50 text-sm text-muted-foreground">
         Upload or capture evidence to chart coverage.
       </div>
     {/if}

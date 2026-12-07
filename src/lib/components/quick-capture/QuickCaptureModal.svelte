@@ -498,13 +498,13 @@
 
 {#if open}
   <div
-    class="fixed inset-0 z-[80] flex items-start justify-center bg-black/20 px-4 pb-4 pt-10 backdrop-blur-[1.5px] dark:bg-black/45 sm:pt-16"
+    class="hf-overlay fixed inset-0 z-[80] flex items-start justify-center px-4 pb-4 pt-10 sm:pt-16"
     role="presentation"
     on:click|self={close}
   >
     <div
       bind:this={containerEl}
-      class="hf-material hf-rim hf-floating-pane relative flex w-full max-w-3xl flex-col overflow-hidden rounded-[24px]"
+      class="hf-dialog relative flex w-full max-w-3xl flex-col overflow-hidden"
       role="dialog"
       aria-modal="true"
       aria-label="Quick capture"
@@ -520,7 +520,7 @@
             Paste anything — request, response, JWT, URL, screenshot — and HuntFlow files it correctly.
           </p>
         </div>
-        <kbd class="hidden rounded-md border border-border/70 bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground sm:inline-flex">
+        <kbd class="hidden rounded-md border border-border/70 bg-muted px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground sm:inline-flex">
           ⌘⇧K
         </kbd>
         <button
@@ -537,7 +537,7 @@
       <div class="flex gap-1 border-b border-border/70 bg-muted/20 px-3 pt-2">
         <button
           type="button"
-          class="border-b-2 px-3 pb-2 text-xs font-semibold uppercase tracking-[0.12em] transition {tab === 'paste'
+          class="border-b-2 px-3 pb-2 text-xs font-mono font-medium uppercase tracking-[0.02em] transition {tab === 'paste'
             ? 'border-primary text-primary'
             : 'border-transparent text-muted-foreground hover:text-foreground'}"
           on:click={() => (tab = 'paste')}
@@ -546,7 +546,7 @@
         </button>
         <button
           type="button"
-          class="border-b-2 px-3 pb-2 text-xs font-semibold uppercase tracking-[0.12em] transition {tab === 'image'
+          class="border-b-2 px-3 pb-2 text-xs font-mono font-medium uppercase tracking-[0.02em] transition {tab === 'image'
             ? 'border-primary text-primary'
             : 'border-transparent text-muted-foreground hover:text-foreground'}"
           on:click={() => (tab = 'image')}
@@ -563,7 +563,7 @@
               {#if classification}
                 <div class="flex items-center gap-2">
                   <span
-                    class="inline-flex items-center gap-1 rounded-md border border-primary/30 bg-primary/10 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-primary"
+                    class="inline-flex items-center gap-1 rounded-md border border-primary/30 bg-primary/10 px-2 py-0.5 text-[11px] font-mono font-medium uppercase tracking-[0.02em] text-primary"
                   >
                     <svelte:component this={kindIconMap[classification.kind]} size={12} aria-hidden="true" />
                     {capturedKindLabel(classification.kind)}
@@ -731,7 +731,7 @@
           <div class="mt-1.5 flex flex-wrap gap-1.5">
             <button
               type="button"
-              class="rounded-md border px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] transition {severity ===
+              class="rounded-md border px-2 py-1 text-[11px] font-mono font-medium uppercase tracking-[0.02em] transition {severity ===
               ''
                 ? 'border-primary/60 bg-primary/15 text-primary'
                 : 'border-border/60 bg-muted/30 text-muted-foreground hover:border-primary/40 hover:text-foreground'}"
@@ -742,7 +742,7 @@
             {#each severityChips as chip}
               <button
                 type="button"
-                class="rounded-md border px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] transition {severity ===
+                class="rounded-md border px-2 py-1 text-[11px] font-mono font-medium uppercase tracking-[0.02em] transition {severity ===
                 chip.value
                   ? 'border-primary/60 bg-primary/15 text-primary'
                   : 'border-border/60 bg-muted/30 text-muted-foreground hover:border-primary/40 hover:text-foreground'}"
@@ -755,7 +755,7 @@
         </div>
 
         <fieldset class="rounded-lg border border-border/60 bg-muted/20 p-3">
-          <legend class="px-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+          <legend class="px-1 text-[11px] font-mono font-medium uppercase tracking-[0.02em] text-muted-foreground">
             Save as
           </legend>
           <div class="mt-1 flex flex-wrap gap-1.5">

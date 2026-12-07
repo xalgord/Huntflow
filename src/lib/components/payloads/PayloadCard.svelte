@@ -38,11 +38,11 @@
   <header class="flex items-start justify-between gap-3">
     <div class="min-w-0 flex-1">
       <div class="flex flex-wrap items-center gap-2">
-        <span class="rounded-md border border-primary/30 bg-primary/10 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">
+        <span class="rounded-md border border-primary/30 bg-primary/10 px-2 py-0.5 text-[11px] font-mono font-medium uppercase tracking-[0.02em] text-primary">
           {payloadCategoryLabel(payload.category)}
         </span>
         {#if !payload.isBuiltIn}
-          <span class="rounded-md border border-border/60 bg-muted/40 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+          <span class="rounded-md border border-border/60 bg-muted/40 px-2 py-0.5 text-[11px] font-mono font-medium uppercase tracking-[0.02em] text-muted-foreground">
             Custom
           </span>
         {/if}

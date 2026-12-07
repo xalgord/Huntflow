@@ -56,12 +56,12 @@
     {/each}
   </div>
 
-  <ul class="hf-list mt-2 max-h-[50vh] overflow-y-auto rounded-[10px]" style="background: var(--hf-fill)">
+  <ul class="hf-list mt-2 max-h-[50vh] overflow-y-auto rounded-lg" style="background: var(--hf-fill)">
     {#each results as template (template.id)}
       <li>
         <button type="button" class="hf-list-row w-full text-left" on:click={() => dispatch('pick', template)}>
           <span class="min-w-0 flex-1">
-            <span class="block truncate text-[0.8125rem] font-medium text-zinc-100">{template.name}</span>
+            <span class="block truncate text-[0.875rem] font-medium text-zinc-100">{template.name}</span>
             <span class="block truncate text-xs text-zinc-500">
               {template.cweId ?? 'No CWE'} · {template.category}{template.vrt ? ` · ${template.vrt.split(' > ').slice(-1)[0]}` : ''}
             </span>

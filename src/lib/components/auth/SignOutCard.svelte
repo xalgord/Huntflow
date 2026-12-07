@@ -91,14 +91,11 @@
 
 <style>
   .signout-card {
-    border-radius: 16px;
+    border-radius: 12px;
     background-color: var(--hf-glass);
     padding: 1.25rem;
     color: hsl(var(--foreground));
-    box-shadow:
-      inset 0 1px 0 var(--hf-glass-sheen),
-      0 0 0 0.5px var(--hf-glass-edge),
-      var(--hf-glass-shadow);
+    box-shadow: var(--hf-shadow-sm);
     display: flex;
     flex-direction: column;
     gap: 1rem;
@@ -144,8 +141,9 @@
     gap: 0.5rem;
     min-height: 40px;
     padding: 0.5rem 1rem;
-    border-radius: 0.5rem;
-    border: 1px solid var(--hf-hairline-strong);
+    border-radius: 6px;
+    border: 0;
+    box-shadow: var(--hf-ring);
     background-color: transparent;
     color: hsl(var(--foreground) / 0.85);
     font-size: 0.875rem;
@@ -156,8 +154,8 @@
   }
 
   .signout-btn:hover:not(:disabled) {
-    border-color: var(--hf-hairline-strong);
-    background-color: var(--hf-surface-elevated);
+    box-shadow: var(--hf-ring-hover);
+    background-color: var(--hf-surface-hover);
     color: hsl(var(--foreground));
   }
 
@@ -166,9 +164,8 @@
   }
 
   .signout-btn:focus-visible {
-    outline: none;
-    border-color: hsl(var(--primary));
-    box-shadow: 0 0 0 2px rgba(225, 29, 52, 0.35);
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
   }
 
   .signout-btn:disabled {

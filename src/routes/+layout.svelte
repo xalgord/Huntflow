@@ -19,7 +19,10 @@
   import { installGlobalShortcuts } from '$lib/utils/shortcuts';
   import { startDataSafety } from '$lib/db/autoBackup';
   import InboxWatcher from '$lib/components/imports/InboxWatcher.svelte';
+  import { onNavigate } from '$app/navigation';
   import { onMount } from 'svelte';
+  import '@fontsource-variable/geist';
+  import '@fontsource-variable/geist-mono';
   import '../app.css';
 
   let navCollapsed = false;
@@ -196,6 +199,26 @@
     return () => {
       for (const cleanup of cleanups) cleanup();
     };
+  });
+
+  // Route transitions: cross-fade the page area with the View Transitions
+  // API while the sidebar, top bar and tab bar stay in place (see the
+  // ::view-transition rules in app.css). Skipped for query-only changes,
+  // reduced motion, and browsers without the API.
+  onNavigate((navigation) => {
+    if (typeof document === 'undefined' || !('startViewTransition' in document)) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!navigation.to || navigation.from?.url.pathname === navigation.to.url.pathname) return;
+    const root = document.documentElement;
+    return new Promise<void>((resolve) => {
+      root.classList.add('hf-vt');
+      const transition = document.startViewTransition(async () => {
+        resolve();
+        await navigation.complete;
+      });
+      const done = () => root.classList.remove('hf-vt');
+      transition.finished.then(done, done);
+    });
   });
 
   const AUTH_ROUTES = new Set([

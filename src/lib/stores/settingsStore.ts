@@ -39,13 +39,28 @@ function applyTheme(theme: Settings['theme']): void {
   document.documentElement.classList.toggle('dark', dark);
   document.documentElement.classList.toggle('light', !dark);
   const meta = document.querySelector('meta[name="theme-color"]:not([media])');
-  meta?.setAttribute('content', dark ? '#050507' : '#f1f2f7');
+  meta?.setAttribute('content', dark ? '#000000' : '#fafafa');
 }
 
-/** Normalise legacy values written by earlier versions. */
+/** Current appearance generation (see `Settings.designVersion`). */
+export const DESIGN_VERSION = 2;
+
+/**
+ * Normalise legacy values written by earlier versions. Settings saved
+ * before the Geist redesign move once from the old default accent
+ * (crimson, or the legacy `green` that rendered as crimson) to `mono`;
+ * any accent picked after that is left alone.
+ */
 export function normalizeSettings(settings: Settings): Settings {
-  if (settings.accentColor === 'green') return { ...settings, accentColor: 'crimson' };
-  return settings;
+  if ((settings.designVersion ?? 0) >= DESIGN_VERSION) {
+    return settings.accentColor === 'green' ? { ...settings, accentColor: 'mono' } : settings;
+  }
+  const legacyDefault = settings.accentColor === 'crimson' || settings.accentColor === 'green';
+  return {
+    ...settings,
+    accentColor: legacyDefault ? 'mono' : settings.accentColor,
+    designVersion: DESIGN_VERSION
+  };
 }
 
 /**
@@ -59,7 +74,7 @@ function applyAppearance(settings: Settings): void {
   if (!browser) return;
   applyTheme(settings.theme);
 
-  const accent = settings.accentColor === 'green' ? 'crimson' : settings.accentColor;
+  const accent = settings.accentColor === 'green' ? 'mono' : settings.accentColor;
   document.documentElement.dataset.accent = accent;
   document.documentElement.dataset.fontSize = settings.fontSize;
   const transparency = settings.reduceTransparency ? 'reduced' : 'glass';
@@ -113,6 +128,8 @@ async function load(): Promise<Settings> {
     loaded = true;
     source.set(settings);
     applyAppearance(settings);
+    // Persist a one-time migration so it doesn't run again.
+    if (settings.designVersion !== stored.designVersion) scheduleSave();
     return settings;
   });
 

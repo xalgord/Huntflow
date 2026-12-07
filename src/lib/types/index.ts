@@ -595,6 +595,7 @@ export interface AppSettings {
 }
 
 export type AccentColor =
+  | 'mono'
   | 'crimson'
   | 'blue'
   | 'indigo'
@@ -606,6 +607,7 @@ export type AccentColor =
 
 /** Every accent value accepted on import (includes the legacy `green`). */
 export const ACCENT_COLORS: AccentColor[] = [
+  'mono',
   'crimson',
   'blue',
   'indigo',
@@ -626,18 +628,24 @@ export interface Settings {
   vibrationEnabled: boolean;
   theme: 'light' | 'dark' | 'system';
   /**
-   * Tint colour. `green` is a legacy value from before the Apple-style
-   * appearance; it always rendered as the brand crimson and is normalised
-   * to `crimson` on load.
+   * Tint colour. `mono` (Geist black and white) is the default. `green` is
+   * a legacy value from before the Apple-style appearance; it always
+   * rendered as the brand crimson and is normalised on load.
    */
   accentColor: AccentColor;
   fontSize: 'small' | 'medium' | 'large';
   /**
-   * Solid surfaces instead of glass (no translucency, blur or ambient
-   * backdrop). The OS "Reduce transparency" setting applies on top.
+   * Solid chrome instead of the translucent top bar and tab bar (no
+   * blur). The OS "Reduce transparency" setting applies on top.
    * Optional so older backups still import.
    */
   reduceTransparency?: boolean;
+  /**
+   * Appearance generation the settings were last normalised for. 2 is the
+   * Geist redesign, which moved the old default accent (crimson) to mono
+   * once. Optional so older backups still import.
+   */
+  designVersion?: number;
   onboardingCompleted: boolean;
   lastExportAt?: number;
 }
@@ -651,7 +659,7 @@ export const DEFAULT_SETTINGS: Settings = {
   soundEnabled: true,
   vibrationEnabled: true,
   theme: 'system',
-  accentColor: 'crimson',
+  accentColor: 'mono',
   fontSize: 'medium',
   reduceTransparency: false,
   onboardingCompleted: false

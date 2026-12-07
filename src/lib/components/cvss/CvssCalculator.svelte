@@ -95,14 +95,14 @@
 
 <div class="space-y-4">
   <header
-    class="flex flex-col gap-3 rounded-[14px] border border-border/60 bg-background/60 p-4 sm:flex-row sm:items-center sm:justify-between"
+    class="flex flex-col gap-3 rounded-xl border border-border/60 bg-background/60 p-4 sm:flex-row sm:items-center sm:justify-between"
   >
     <div>
       <p class="hf-eyebrow">CVSS 3.1 Base Score</p>
       <div class="mt-1 flex items-baseline gap-3">
         <span class="op-mono text-4xl font-semibold text-foreground">{cvss.baseScore.toFixed(1)}</span>
         <span
-          class="inline-flex rounded-md border px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.12em] {severityColorClass(cvss.baseSeverity)}"
+          class="inline-flex rounded-md border px-2 py-0.5 text-[11px] font-mono font-medium uppercase tracking-[0.02em] {severityColorClass(cvss.baseSeverity)}"
         >
           {cvss.baseSeverity}
         </span>
@@ -112,7 +112,7 @@
       <label class="block">
         <span class="hf-label">Vector String</span>
         <div
-          class="mt-1.5 flex items-center gap-2 rounded-[14px] border border-input bg-background/70 px-3 shadow-inner-line"
+          class="mt-1.5 flex items-center gap-2 rounded-xl border border-input bg-background/70 px-3 shadow-inner-line"
         >
           <input
             value={vectorString}
@@ -143,8 +143,8 @@
 
   <div class="grid gap-3 {compact ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-4'}">
     {#each metricKeys as key}
-      <fieldset class="rounded-[14px] border border-border/60 bg-background/40 p-3">
-        <legend class="px-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+      <fieldset class="rounded-xl border border-border/60 bg-background/40 p-3">
+        <legend class="px-1 text-[11px] font-mono font-medium uppercase tracking-[0.02em] text-muted-foreground">
           {CVSS_METRIC_LABELS[key]} ({key})
         </legend>
         <div class="mt-1 flex flex-wrap gap-1.5">
@@ -152,7 +152,7 @@
             <button
               type="button"
               title={option.description}
-              class="rounded-md border px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] transition {metrics[key] === option.value ? 'border-primary/60 bg-primary/15 text-primary' : 'border-border/60 bg-muted/30 text-muted-foreground hover:border-primary/40 hover:text-foreground'}"
+              class="rounded-md border px-2 py-1 text-[11px] font-mono font-medium uppercase tracking-[0.02em] transition {metrics[key] === option.value ? 'border-primary/60 bg-primary/15 text-primary' : 'border-border/60 bg-muted/30 text-muted-foreground hover:border-primary/40 hover:text-foreground'}"
               aria-pressed={metrics[key] === option.value}
               on:click={() => setMetric(key, option.value)}
             >

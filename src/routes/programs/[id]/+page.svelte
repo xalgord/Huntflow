@@ -279,9 +279,7 @@
               {#each statusPipeline as status}
                 <button
                   type="button"
-                  class="min-h-[36px] rounded-full border px-3 text-xs font-medium transition {program.status === status
-                    ? 'border-zinc-500 bg-zinc-800 text-zinc-50'
-                    : 'border-zinc-800 bg-zinc-950 text-zinc-500 hover:border-zinc-700 hover:text-zinc-200'}"
+                  class="hf-chip {program.status === status ? 'hf-chip-active' : ''}"
                   on:click={() => setStatus(status)}
                 >
                   {targetStatusLabels[status]}
@@ -332,7 +330,7 @@
             <input bind:value={scopeProbe} class="hf-input mt-3 font-mono text-xs" placeholder="https://admin.example.com/login" aria-label="URL to check against scope" />
             {#if probeResult}
               <p
-                class="mt-2 rounded-[10px] px-3 py-2 text-[0.8125rem] {probeResult.verdict === 'in-scope'
+                class="mt-2 rounded-lg px-3 py-2 text-[0.8125rem] {probeResult.verdict === 'in-scope'
                   ? 'bg-green-500/[0.12] text-green-600 dark:text-green-400'
                   : probeResult.verdict === 'out-of-scope'
                     ? 'bg-red-500/[0.12] text-red-600 dark:text-red-400'
@@ -347,7 +345,7 @@
               {#each [{ title: 'In scope', rules: includeRules, dot: 'bg-green-500' }, { title: 'Out of scope', rules: excludeRules, dot: 'bg-red-500' }] as group}
                 {#if group.rules.length}
                   <h3 class="mt-5 text-xs font-semibold text-zinc-400">{group.title} · {group.rules.length}</h3>
-                  <ul class="hf-list mt-2 overflow-hidden rounded-[10px]" style="background: var(--hf-fill)">
+                  <ul class="hf-list mt-2 overflow-hidden rounded-lg" style="background: var(--hf-fill)">
                     {#each group.rules.slice(0, 30) as rule}
                       <li class="flex items-center gap-2.5 px-3 py-2">
                         <span class="h-1.5 w-1.5 shrink-0 rounded-full {group.dot}" aria-hidden="true"></span>
@@ -361,7 +359,7 @@
                 {/if}
               {/each}
             {:else}
-              <p class="mt-5 rounded-[10px] px-3 py-3 text-[0.8125rem] text-zinc-500" style="background: var(--hf-fill)">
+              <p class="mt-5 rounded-lg px-3 py-3 text-[0.8125rem] text-zinc-500" style="background: var(--hf-fill)">
                 No rules yet. Import the program's scope to flag out-of-scope hosts automatically.
               </p>
             {/if}

@@ -164,7 +164,7 @@
     <h2 id="backup-heading" class="hf-section-title">Full Backup</h2>
     <p class="mt-0.5 text-xs text-zinc-500">Everything, including evidence files. Optionally encrypted with AES-GCM and a passphrase only you know.</p>
   </div>
-  <ul class="hf-list border-t-[0.5px] border-zinc-900">
+  <ul class="hf-list border-t border-zinc-900">
     <li class="hf-list-row flex-wrap justify-between gap-y-2">
       <span class="flex items-center gap-2.5">
         <Archive size={17} class="text-blue-500" aria-hidden="true" />
@@ -190,12 +190,12 @@
     </li>
   </ul>
   {#if exportSuccess}
-    <p class="border-t-[0.5px] border-zinc-900 px-4 py-2.5 text-xs text-green-600 dark:text-green-400" role="status">{exportSuccess}</p>
+    <p class="border-t border-zinc-900 px-4 py-2.5 text-xs text-green-600 dark:text-green-400" role="status">{exportSuccess}</p>
   {/if}
 </section>
 
 <Modal open={showBackup} title="Back Up Everything" description="Downloads one file with your whole workspace, including evidence." on:close={() => (showBackup = false)}>
-  <div class="hf-list overflow-hidden rounded-[12px]" style="background: var(--hf-fill)">
+  <div class="hf-list overflow-hidden rounded-xl" style="background: var(--hf-fill)">
     <Toggle bind:checked={useEncryption} label="Encrypt with passphrase" description="Nobody can read the file without it — including us." />
   </div>
   {#if useEncryption}
@@ -208,7 +208,7 @@
         <span class="hf-label">Confirm passphrase</span>
         <input type="password" bind:value={exportPassphraseConfirm} class="hf-input mt-1.5" autocomplete="new-password" spellcheck="false" />
       </label>
-      <p class="flex items-start gap-2 rounded-[10px] bg-orange-500/[0.12] p-2.5 text-xs leading-5 text-orange-600 dark:text-orange-400">
+      <p class="flex items-start gap-2 rounded-lg bg-orange-500/[0.12] p-2.5 text-xs leading-5 text-orange-600 dark:text-orange-400">
         <AlertTriangle size={14} class="mt-0.5 shrink-0" aria-hidden="true" />
         If you lose the passphrase, the backup can't be opened. There is no recovery.
       </p>
@@ -233,7 +233,7 @@
   on:close={restoreStage === 'done' ? reload : closeRestore}
 >
   {#if restoreStage === 'confirm'}
-    <p class="rounded-[10px] px-3 py-2 text-xs text-zinc-500" style="background: var(--hf-fill)">
+    <p class="rounded-lg px-3 py-2 text-xs text-zinc-500" style="background: var(--hf-fill)">
       Selected: <span class="font-mono text-zinc-200">{importFile?.name ?? ''}</span>
     </p>
     <div class="mt-4 space-y-3">
@@ -258,7 +258,7 @@
   {:else if restoreStage === 'done' && restoreSummary}
     <p class="text-[0.8125rem] text-zinc-400">{formatTotals(restoreSummary.totals) || 'Nothing to restore.'}</p>
     {#if restoreSummary.warnings.length > 0}
-      <div class="mt-3 rounded-[10px] bg-orange-500/[0.12] px-3 py-2 text-xs text-orange-600 dark:text-orange-400">
+      <div class="mt-3 rounded-lg bg-orange-500/[0.12] px-3 py-2 text-xs text-orange-600 dark:text-orange-400">
         <p class="font-medium">Some data reported warnings:</p>
         <ul class="mt-1 list-disc space-y-0.5 pl-4">
           {#each restoreSummary.warnings as warning}<li>{warning}</li>{/each}

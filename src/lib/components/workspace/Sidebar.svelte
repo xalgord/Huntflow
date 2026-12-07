@@ -3,7 +3,7 @@
   import { navItems, navSections } from '$lib/components/layout/navItems';
   import { navTargets } from '$lib/utils/shortcuts';
   import { PanelLeftClose, PanelLeftOpen, X } from 'lucide-svelte';
-  import { createEventDispatcher } from 'svelte';
+  import { createEventDispatcher, onMount, tick } from 'svelte';
 
   export let pathname: string;
   export let collapsed = false;
@@ -21,41 +21,95 @@
     .map((section) => ({ ...section, items: navItems.filter((item) => item.section === section.id) }))
     .filter((group) => group.items.length > 0);
   $: systemItems = navItems.filter((item) => item.section === 'system');
-  // On phones the sheet always shows labels, even if the desktop rail is collapsed.
+  // On phones the drawer always shows labels, even if the desktop rail is collapsed.
   $: rail = collapsed && !mobileOpen;
 
   function tooltip(label: string, href: string): string {
     const keys = shortcutFor(href);
     return keys ? `${label}  ${keys}` : label;
   }
+
+  // ── Sliding selection ─────────────────────────────────────────────────
+  // One highlight slides to the active item instead of each item painting
+  // its own background, so changing sections reads as movement.
+  let aside: HTMLElement;
+  let indicator = { y: 0, x: 0, w: 0, h: 0, visible: false, animate: false };
+
+  async function placeIndicator(animate: boolean): Promise<void> {
+    await tick();
+    if (!aside) return;
+    const active = aside.querySelector<HTMLElement>('[data-nav-item][aria-current="page"]');
+    if (!active) {
+      indicator = { ...indicator, visible: false };
+      return;
+    }
+    const box = aside.getBoundingClientRect();
+    const rect = active.getBoundingClientRect();
+    // Items in the scrolling list hide the highlight once scrolled away.
+    const nav = active.closest('nav');
+    const bounds = nav?.getBoundingClientRect();
+    const inView = !bounds || (rect.bottom > bounds.top + 4 && rect.top < bounds.bottom - 4);
+    indicator = {
+      x: rect.left - box.left,
+      y: rect.top - box.top,
+      w: rect.width,
+      h: rect.height,
+      visible: inView,
+      animate: animate && indicator.visible && inView
+    };
+  }
+
+  // Re-measure whenever the route or the rail changes.
+  $: indicatorKey = `${pathname}|${rail}`;
+  $: if (indicatorKey) void placeIndicator(true);
+
+  onMount(() => {
+    void placeIndicator(false);
+    const nav = aside?.querySelector('nav');
+    const onScroll = () => void placeIndicator(false);
+    nav?.addEventListener('scroll', onScroll, { passive: true });
+    const observer = new ResizeObserver(() => void placeIndicator(false));
+    observer.observe(aside);
+    return () => {
+      nav?.removeEventListener('scroll', onScroll);
+      observer.disconnect();
+    };
+  });
 </script>
 
 {#if mobileOpen}
   <button
     type="button"
-    class="fixed inset-0 z-40 bg-black/25 animate-fade-in backdrop-blur-[1.5px] lg:hidden"
+    class="hf-overlay fixed inset-0 z-40 lg:hidden"
     aria-label="Close navigation overlay"
     on:click={() => dispatch('closeMobile')}
   ></button>
 {/if}
 
 <aside
-  class="hf-sidebar-material hf-rim hf-floating-pane fixed bottom-2 left-2 top-[max(0.5rem,env(safe-area-inset-top))] z-50 flex w-[17rem] flex-col rounded-[22px] transition-[transform,width] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] lg:w-[var(--hf-sidebar-width)] {mobileOpen
-    ? 'translate-x-0'
-    : '-translate-x-[calc(100%+1rem)] lg:translate-x-0'}"
+  bind:this={aside}
+  class="hf-sidebar fixed bottom-0 left-0 top-0 z-50 flex w-[17rem] flex-col pt-[env(safe-area-inset-top)] transition-transform duration-300 ease-out lg:w-[var(--hf-sidebar-width)] {mobileOpen
+    ? 'hf-sidebar--drawer translate-x-0'
+    : '-translate-x-full lg:translate-x-0'}"
   aria-label="Primary"
 >
-  <div class="flex h-[3.25rem] shrink-0 items-center gap-2.5 {rail ? 'justify-center px-2' : 'px-4'}">
+  <span
+    class="hf-nav-indicator {indicator.animate ? 'hf-nav-indicator--animate' : ''}"
+    style={`transform: translate(${indicator.x}px, ${indicator.y}px); width: ${indicator.w}px; height: ${indicator.h}px; opacity: ${indicator.visible ? 1 : 0};`}
+    aria-hidden="true"
+  ></span>
+
+  <div class="flex h-14 shrink-0 items-center gap-2.5 {rail ? 'justify-center px-2' : 'pl-5 pr-3'}">
     <a href="/dashboard" class="flex min-w-0 items-center gap-2.5" aria-label="HuntFlow home">
-      <BrandMark size={rail ? 24 : 22} />
+      <BrandMark size={22} />
       {#if !rail}
-        <span class="truncate text-[0.9375rem] font-semibold tracking-[-0.01em] text-zinc-50">HuntFlow</span>
+        <span class="truncate text-[0.9375rem] font-semibold tracking-[-0.02em] text-zinc-50">HuntFlow</span>
       {/if}
     </a>
     {#if !rail}
       <button
         type="button"
-        class="hf-icon-button ml-auto hidden lg:inline-flex"
+        class="hf-icon-button ml-auto hidden h-8 w-8 lg:inline-flex"
         aria-label="Collapse sidebar"
         title="Collapse sidebar"
         on:click={() => (collapsed = true)}
@@ -65,7 +119,7 @@
     {/if}
     <button
       type="button"
-      class="hf-icon-button ml-auto lg:hidden"
+      class="hf-icon-button ml-auto h-8 w-8 lg:hidden"
       aria-label="Close navigation"
       on:click={() => dispatch('closeMobile')}
     >
@@ -73,26 +127,27 @@
     </button>
   </div>
 
-  <nav class="flex-1 overflow-y-auto px-3 pb-4" aria-label="Sections">
+  <nav class="relative flex-1 overflow-y-auto overscroll-contain px-3 pb-4 pt-2" aria-label="Sections">
     {#each groups as group}
       <div class="mb-5">
         {#if group.label && !rail}
-          <p class="px-2.5 pb-1.5 pt-1 text-[0.6875rem] font-semibold text-zinc-500">{group.label}</p>
+          <p class="px-2.5 pb-1.5 text-[0.75rem] font-medium text-zinc-600">{group.label}</p>
         {:else if group.label}
-          <div class="mx-2 my-2 h-px bg-zinc-800/60" aria-hidden="true"></div>
+          <div class="mx-2.5 mb-2 h-px" style="background: var(--hf-hairline)" aria-hidden="true"></div>
         {/if}
-        <ul class="space-y-0.5">
+        <ul class="space-y-px">
           {#each group.items as item}
             {@const active = item.match(pathname)}
             <li>
               <a
                 href={item.href}
-                class="hf-source-item {active ? 'hf-source-item--active' : ''} {rail ? 'justify-center' : ''}"
+                data-nav-item
+                class="hf-nav-item {active ? 'hf-nav-item--active' : ''} {rail ? 'justify-center' : ''}"
                 aria-current={active ? 'page' : undefined}
                 title={rail ? tooltip(item.label, item.href) : undefined}
                 on:click={() => dispatch('closeMobile')}
               >
-                <svelte:component this={item.icon} size={16} strokeWidth={2} class="hf-source-icon shrink-0" aria-hidden="true" />
+                <svelte:component this={item.icon} size={16} strokeWidth={1.9} class="shrink-0" aria-hidden="true" />
                 {#if !rail}
                   <span class="truncate">{item.label}</span>
                 {/if}
@@ -104,17 +159,18 @@
     {/each}
   </nav>
 
-  <div class="shrink-0 px-3 pb-4 pt-1">
+  <div class="relative shrink-0 px-3 pb-4 pt-2">
     {#each systemItems as item}
       {@const active = item.match(pathname)}
       <a
         href={item.href}
-        class="hf-source-item {active ? 'hf-source-item--active' : ''} {rail ? 'justify-center' : ''}"
+        data-nav-item
+        class="hf-nav-item {active ? 'hf-nav-item--active' : ''} {rail ? 'justify-center' : ''}"
         aria-current={active ? 'page' : undefined}
         title={rail ? tooltip(item.label, item.href) : undefined}
         on:click={() => dispatch('closeMobile')}
       >
-        <svelte:component this={item.icon} size={16} strokeWidth={2} class="hf-source-icon shrink-0" aria-hidden="true" />
+        <svelte:component this={item.icon} size={16} strokeWidth={1.9} class="shrink-0" aria-hidden="true" />
         {#if !rail}
           <span class="truncate">{item.label}</span>
         {/if}
@@ -123,54 +179,91 @@
     {#if rail}
       <button
         type="button"
-        class="hf-source-item mt-1 hidden justify-center lg:flex"
+        class="hf-nav-item mt-1 hidden justify-center lg:flex"
         aria-label="Expand sidebar"
         title="Expand sidebar"
         on:click={() => (collapsed = false)}
       >
-        <PanelLeftOpen size={16} class="hf-source-icon" aria-hidden="true" />
+        <PanelLeftOpen size={16} aria-hidden="true" />
       </button>
     {/if}
   </div>
 </aside>
 
 <style>
-  .hf-source-item {
+  .hf-sidebar {
+    background: var(--hf-sidebar);
+    box-shadow: inset -1px 0 0 var(--hf-hairline);
+  }
+
+  /* On phones the sidebar is a drawer over the page. */
+  .hf-sidebar--drawer {
+    background: var(--hf-surface);
+    box-shadow: var(--hf-shadow-modal);
+  }
+
+  @media (min-width: 1024px) {
+    .hf-sidebar--drawer {
+      background: var(--hf-sidebar);
+      box-shadow: inset -1px 0 0 var(--hf-hairline);
+    }
+  }
+
+  .hf-nav-indicator {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    border-radius: 6px;
+    background: var(--hf-fill-hover);
+    pointer-events: none;
+  }
+
+  .hf-nav-indicator--animate {
+    transition:
+      transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 120ms ease;
+  }
+
+  .hf-nav-item {
+    position: relative;
+    z-index: 1;
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.625rem;
     width: 100%;
     min-height: 2.25rem;
     padding: 0.375rem 0.625rem;
-    border-radius: 9px;
-    font-size: 0.8125rem;
+    border-radius: 6px;
+    font-size: 0.875rem;
     font-weight: 500;
-    color: hsl(var(--hf-gray-text-200));
-    transition: background-color 120ms ease;
+    color: hsl(var(--hf-gray-text-500));
+    transition:
+      background-color 120ms ease,
+      color 120ms ease;
   }
 
-  .hf-source-item:hover {
+  .hf-nav-item:hover {
+    color: hsl(var(--foreground));
     background: var(--hf-fill);
   }
 
-  .hf-source-item--active,
-  .hf-source-item--active:hover {
-    background: var(--hf-glass-selected);
-    color: hsl(var(--hf-gray-text-50));
-    box-shadow:
-      inset 0 1px 0 var(--hf-glass-sheen),
-      0 0 0 0.5px var(--hf-glass-edge),
-      0 2px 6px -2px rgb(0 0 0 / 0.12);
-  }
-
-  .hf-source-item :global(.hf-source-icon) {
-    color: hsl(var(--primary));
+  .hf-nav-item--active,
+  .hf-nav-item--active:hover {
+    color: hsl(var(--foreground));
+    background: transparent;
   }
 
   @media (pointer: coarse) {
-    .hf-source-item {
+    .hf-nav-item {
       min-height: 2.75rem;
       font-size: 0.9375rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hf-nav-indicator--animate {
+      transition: none;
     }
   }
 </style>

@@ -92,7 +92,7 @@
     <p class="mt-0.5 text-xs text-zinc-500">Your workspace lives in this browser. These keep it safe.</p>
   </div>
 
-  <ul class="hf-list border-t-[0.5px] border-zinc-900">
+  <ul class="hf-list border-t border-zinc-900">
     <li class="hf-list-row flex-wrap justify-between gap-y-2">
       <span class="flex items-center gap-2.5">
         {#if $storageHealth.state === 'ok'}
@@ -214,7 +214,7 @@
   </ul>
 
   {#if message || errorMessage}
-    <p class="border-t-[0.5px] border-zinc-900 px-4 py-2.5 text-xs {errorMessage ? 'text-red-400' : 'text-green-400'}" role="status">
+    <p class="border-t border-zinc-900 px-4 py-2.5 text-xs {errorMessage ? 'text-red-400' : 'text-green-400'}" role="status">
       {errorMessage || message}
     </p>
   {/if}

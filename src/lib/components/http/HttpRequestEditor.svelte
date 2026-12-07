@@ -87,7 +87,7 @@
         type="button"
         role="tab"
         aria-selected={format === 'raw'}
-        class="rounded px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] transition {format === 'raw' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'}"
+        class="rounded px-3 py-1.5 text-xs font-mono font-medium uppercase tracking-[0.02em] transition {format === 'raw' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'}"
         on:click={() => (format = 'raw')}
       >
         Raw HTTP
@@ -96,7 +96,7 @@
         type="button"
         role="tab"
         aria-selected={format === 'curl'}
-        class="rounded px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] transition {format === 'curl' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'}"
+        class="rounded px-3 py-1.5 text-xs font-mono font-medium uppercase tracking-[0.02em] transition {format === 'curl' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'}"
         on:click={() => (format = 'curl')}
       >
         cURL

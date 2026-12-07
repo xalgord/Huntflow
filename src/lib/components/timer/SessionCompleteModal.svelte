@@ -34,16 +34,16 @@
 </script>
 
 {#if open}
-  <div class="fixed inset-0 z-50 flex items-end justify-center bg-black/20 p-4 backdrop-blur-[1.5px] dark:bg-black/45 sm:items-center">
+  <div class="hf-overlay fixed inset-0 z-50 flex items-end justify-center p-4 sm:items-center">
     <section
-      class="hf-material hf-rim hf-floating-pane w-full max-w-md rounded-[24px] p-6 text-zinc-100 animate-scale-in"
+      class="hf-dialog w-full max-w-md p-6 text-zinc-100"
       role="dialog"
       aria-modal="true"
       aria-labelledby="session-complete-title"
     >
       <div class="flex items-start justify-between gap-4">
         <div class="flex items-center gap-3">
-          <span class="flex h-10 w-10 items-center justify-center rounded-full bg-primary-500/20 text-primary-400">
+          <span class="flex h-10 w-10 items-center justify-center rounded-full text-zinc-100 shadow-border">
             <CheckCircle2 size={22} aria-hidden="true" />
           </span>
           <div>
@@ -58,7 +58,7 @@
 
         <button
           type="button"
-          class="inline-flex h-10 w-10 items-center justify-center rounded-lg text-zinc-400 transition hover:bg-zinc-700 hover:text-zinc-100"
+          class="hf-icon-button h-10 w-10"
           aria-label="Close modal"
           on:click={dismiss}
         >
@@ -70,7 +70,7 @@
         <span class="hf-label">Quick note</span>
         <textarea
           bind:value={quickNote}
-          class="mt-2 min-h-[100px] w-full resize-y rounded-md border border-zinc-600 bg-[var(--hf-fill)] px-3 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500/50"
+          class="hf-input mt-2 min-h-[100px] resize-y"
           placeholder="What did you find?"
         />
       </label>
@@ -81,9 +81,7 @@
           {#each availableTags as tag}
             <button
               type="button"
-              class="rounded-full border px-2 py-1 text-xs font-medium transition {tags.includes(tag)
-                ? 'border-primary-500/30 bg-primary-500/20 text-primary-400'
-                : 'border-zinc-600 bg-zinc-700 text-zinc-300 hover:bg-zinc-600'}"
+              class="hf-chip min-h-[1.75rem] px-2.5 text-xs {tags.includes(tag) ? 'hf-chip-active' : ''}"
               on:click={() => toggleTag(tag)}
             >
               #{tag}
@@ -95,14 +93,14 @@
       <div class="mt-6 flex justify-end gap-3">
         <button
           type="button"
-          class="min-h-[44px] rounded-md border border-zinc-600 bg-zinc-700 px-4 py-2.5 text-sm font-medium text-zinc-100 transition hover:bg-zinc-600"
+          class="hf-button-secondary min-h-[44px]"
           on:click={dismiss}
         >
           Cancel
         </button>
         <button
           type="button"
-          class="min-h-[44px] rounded-md bg-primary-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-primary-700 active:scale-[0.98]"
+          class="hf-button-primary min-h-[44px]"
           on:click={save}
         >
           Save Session

@@ -35,8 +35,8 @@
         on:click={() => settingsStore.setTheme(theme.id)}
       >
         <span
-          class="hf-theme-thumb hf-theme-thumb--{theme.id} relative block h-[54px] w-[84px] overflow-hidden rounded-[8px] transition {active
-            ? 'ring-[2.5px] ring-primary ring-offset-2 ring-offset-[var(--hf-surface)]'
+          class="hf-theme-thumb hf-theme-thumb--{theme.id} relative block h-[54px] w-[84px] overflow-hidden rounded-lg transition {active
+            ? 'hf-theme-thumb--active'
             : 'group-hover:opacity-90'}"
           aria-hidden="true"
         >
@@ -56,7 +56,7 @@
       <span class="min-w-0">
         <span id="transparency-label" class="block text-zinc-100">Reduce transparency</span>
         <span class="mt-0.5 block text-xs leading-5 text-zinc-500">
-          Solid surfaces instead of glass. Helps contrast and battery on older devices.
+          A solid top bar and tab bar instead of frosted ones. Helps contrast on older devices.
         </span>
       </span>
       <button
@@ -98,7 +98,12 @@
 
 <style>
   .hf-theme-thumb {
-    box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.2);
+    box-shadow: 0 0 0 1px var(--hf-hairline-strong);
+  }
+
+  .hf-theme-thumb--active {
+    outline: 2px solid hsl(var(--foreground));
+    outline-offset: 3px;
   }
 
   .hf-theme-thumb__sidebar {
@@ -133,41 +138,41 @@
   }
 
   .hf-theme-thumb--light {
-    background: #e9e9ee;
+    background: #fafafa;
   }
   .hf-theme-thumb--light .hf-theme-thumb__sidebar {
-    background: #dcdce2;
+    background: #f2f2f2;
   }
   .hf-theme-thumb--light .hf-theme-thumb__window {
     background: #ffffff;
   }
   .hf-theme-thumb--light .hf-theme-thumb__bar {
-    background: #d1d1d6;
+    background: #e5e5e5;
   }
 
   .hf-theme-thumb--dark {
     background: #000000;
   }
   .hf-theme-thumb--dark .hf-theme-thumb__sidebar {
-    background: #1c1c1e;
+    background: #0a0a0a;
   }
   .hf-theme-thumb--dark .hf-theme-thumb__window {
-    background: #2c2c2e;
+    background: #1a1a1a;
   }
   .hf-theme-thumb--dark .hf-theme-thumb__bar {
-    background: #48484a;
+    background: #333333;
   }
 
   .hf-theme-thumb--system {
-    background: linear-gradient(135deg, #e9e9ee 50%, #000000 50%);
+    background: linear-gradient(135deg, #fafafa 50%, #000000 50%);
   }
   .hf-theme-thumb--system .hf-theme-thumb__sidebar {
-    background: linear-gradient(135deg, #dcdce2 50%, #1c1c1e 50%);
+    background: linear-gradient(135deg, #f2f2f2 50%, #0a0a0a 50%);
   }
   .hf-theme-thumb--system .hf-theme-thumb__window {
-    background: linear-gradient(135deg, #ffffff 50%, #2c2c2e 50%);
+    background: linear-gradient(135deg, #ffffff 50%, #1a1a1a 50%);
   }
   .hf-theme-thumb--system .hf-theme-thumb__bar {
-    background: linear-gradient(135deg, #d1d1d6 50%, #48484a 50%);
+    background: linear-gradient(135deg, #e5e5e5 50%, #333333 50%);
   }
 </style>

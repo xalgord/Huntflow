@@ -257,9 +257,7 @@
       <div class="flex flex-wrap gap-1.5">
         <button
           type="button"
-          class="rounded-full border px-3 py-1.5 text-xs font-medium transition {categoryFilter === 'all'
-            ? 'border-primary/40 bg-primary/10 text-primary'
-            : 'border-zinc-700 bg-zinc-800 text-zinc-300 hover:border-zinc-600'}"
+          class="hf-chip {categoryFilter === 'all' ? 'hf-chip-active' : ''}"
           on:click={() => (categoryFilter = 'all')}
         >
           All ({counts.all ?? 0})
@@ -267,9 +265,7 @@
         {#each categoryOptions as option}
           <button
             type="button"
-            class="rounded-full border px-3 py-1.5 text-xs font-medium transition {categoryFilter === option.value
-              ? 'border-primary/40 bg-primary/10 text-primary'
-              : 'border-zinc-700 bg-zinc-800 text-zinc-300 hover:border-zinc-600'}"
+            class="hf-chip {categoryFilter === option.value ? 'hf-chip-active' : ''}"
             on:click={() => (categoryFilter = option.value)}
           >
             {option.label} ({counts[option.value] ?? 0})
@@ -334,7 +330,7 @@
             <textarea
               bind:value={formDescription}
               rows={2}
-              class="mt-2 min-h-[80px] w-full resize-y rounded-md border border-zinc-600 bg-[var(--hf-fill)] px-3 py-2.5 text-sm text-zinc-100 focus:border-primary-500 focus:outline-none"
+              class="hf-input mt-2 min-h-[80px] resize-y"
             ></textarea>
           </label>
 
@@ -355,7 +351,7 @@
         {#each filtered as bookmark (bookmark.id)}
           <article class="hf-card flex flex-col gap-3 p-4">
             <div class="flex items-start justify-between gap-2">
-              <span class="inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide {categoryBadge(bookmark.category)}">
+              <span class="inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-mono font-medium uppercase tracking-[0.02em] {categoryBadge(bookmark.category)}">
                 {bookmark.category}
               </span>
               <div class="flex items-center gap-1">

@@ -143,7 +143,7 @@
       {#if workingNote && !isNew}
         <button
           type="button"
-          class="inline-flex min-h-[44px] w-fit items-center gap-2 rounded-md bg-red-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-red-700"
+          class="hf-button-danger min-h-[44px] w-fit"
           on:click={deleteNote}
         >
           <Trash2 size={18} aria-hidden="true" />
@@ -189,7 +189,7 @@
           {#if noteAssets.length > 0}
             <div class="mt-4 grid gap-4 sm:grid-cols-2">
               {#each noteAssets.slice(0, 4) as asset (asset.id)}
-                <a href={`/assets?target=${workingNote.targetId}&note=${workingNote.id}`} class="rounded-[14px] border border-border/70 bg-background/40 p-3 transition hover:border-primary/40 hover:bg-muted/40">
+                <a href={`/assets?target=${workingNote.targetId}&note=${workingNote.id}`} class="rounded-xl border border-border/70 bg-background/40 p-3 transition hover:border-primary/40 hover:bg-muted/40">
                   <p class="truncate text-sm font-semibold text-foreground">{asset.title}</p>
                   <p class="mt-1 text-xs text-muted-foreground">{asset.kind} · {asset.syncState}</p>
                 </a>
@@ -209,7 +209,7 @@
         <p class="mt-2 text-sm text-zinc-500">The note may have been deleted elsewhere.</p>
         <a
           href="/notes"
-          class="mt-5 inline-flex min-h-[44px] items-center justify-center rounded-md bg-primary-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-primary-700"
+          class="hf-button-primary mt-5 min-h-[44px]"
         >
           Back to notes
         </a>

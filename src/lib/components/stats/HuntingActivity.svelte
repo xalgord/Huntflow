@@ -149,7 +149,7 @@
 </section>
 
 <section>
-  <h2 class="mb-2 px-1 text-[1.25rem] font-bold tracking-[-0.015em] text-zinc-50">Insights</h2>
+  <h2 class="mb-2 px-1 text-[1.25rem] font-semibold tracking-[-0.02em] text-zinc-50">Insights</h2>
   <div class="grid gap-4 lg:grid-cols-3">
     {#if $streakStore > 2}
       <InsightCard icon={Flame} title={`${$streakStore} days in a row`} detail="Your current consistency is compounding. Keep one session per day on the board." tone="amber" />

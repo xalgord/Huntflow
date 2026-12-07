@@ -10,6 +10,7 @@
     Tooltip
   } from 'chart.js';
   import { onDestroy, onMount } from 'svelte';
+  import { chartScales, chartTheme, onAppearanceChange } from '$lib/utils/chartTheme';
 
   export let dailyStats: DailyStat[] = [];
 
@@ -27,6 +28,7 @@
 
     const days = dailyStats.slice(-7);
     chart?.destroy();
+    const theme = chartTheme();
     chart = new Chart(canvas, {
       type: 'bar',
       data: {
@@ -35,48 +37,47 @@
           {
             label: 'Minutes',
             data: days.map((day) => day.totalMinutes),
-            backgroundColor: '#4ade80',
-            borderRadius: 6,
-            borderSkipped: false
+            backgroundColor: theme.series,
+            borderRadius: 4,
+            borderSkipped: 'start',
+            maxBarThickness: 40
           }
         ]
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        scales: {
-          x: { ticks: { color: '#94a3b8' }, grid: { display: false } },
-          y: { beginAtZero: true, ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } }
-        },
+        scales: chartScales(theme),
         plugins: {
           legend: { display: false },
-          tooltip: {
-            backgroundColor: '#020617',
-            borderColor: '#334155',
-            borderWidth: 1,
-            titleColor: '#f1f5f9',
-            bodyColor: '#cbd5e1'
-          }
+          tooltip: theme.tooltip
         }
       }
     });
   }
 
-  onMount(render);
-  onDestroy(() => chart?.destroy());
+  let stopWatchingAppearance: (() => void) | null = null;
+  onMount(() => {
+    render();
+    stopWatchingAppearance = onAppearanceChange(render);
+  });
+  onDestroy(() => {
+    stopWatchingAppearance?.();
+    chart?.destroy();
+  });
 
   $: chartKey = JSON.stringify(dailyStats);
   $: if (canvas && chartKey) render();
 </script>
 
 <section class="hf-card p-4">
-  <h2 class="text-lg font-semibold text-zinc-100">Weekly Activity</h2>
-  <p class="mt-1 text-sm text-zinc-400">Completed hunting minutes over the last 7 days.</p>
+  <h2 class="text-lg font-semibold tracking-[-0.02em] text-zinc-100">Weekly Activity</h2>
+  <p class="mt-1 text-sm text-zinc-500">Completed hunting minutes over the last 7 days.</p>
   <div class="mt-4 h-72">
     {#if dailyStats.some((day) => day.totalMinutes > 0)}
       <canvas bind:this={canvas}></canvas>
     {:else}
-      <div class="flex h-full items-center justify-center rounded-lg border border-dashed border-zinc-700 bg-zinc-900 text-sm text-zinc-500">
+      <div class="flex h-full items-center justify-center rounded-lg text-sm text-zinc-500" style="background: var(--hf-fill)">
         Complete a session to start charting activity.
       </div>
     {/if}

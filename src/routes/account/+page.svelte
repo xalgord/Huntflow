@@ -177,7 +177,7 @@
               You&apos;re running HuntFlow privately on this device. Everything you create lives in
               <span class="text-foreground">IndexedDB</span> in this browser. App preferences,
               backups, import &amp; reset live in
-              <a href="/settings" class="text-primary-300 underline-offset-4 hover:underline">Settings</a>.
+              <a href="/settings" class="hf-link">Settings</a>.
             </p>
           </div>
         </div>
@@ -185,14 +185,10 @@
 
       <section class="hf-card overflow-hidden p-0">
         <div class="relative isolate p-6 sm:p-8">
-          <div
-            class="absolute inset-x-0 top-0 -z-10 h-32 bg-[radial-gradient(ellipse_at_top_left,_hsl(var(--primary)/0.18),_transparent_60%)]"
-            aria-hidden="true"
-          ></div>
 
           <div class="flex flex-col gap-5 sm:flex-row sm:items-center">
             <span
-              class="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl border border-primary/30 bg-primary/10 text-primary shadow-dark-sm"
+              class="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl text-zinc-400 shadow-border"
               aria-hidden="true"
             >
               <UserRound size={36} />
@@ -200,9 +196,9 @@
 
             <div class="min-w-0 flex-1">
               <div class="flex flex-wrap items-center gap-2">
-                <h2 class="truncate text-2xl font-bold text-foreground">Local hunter</h2>
+                <h2 class="truncate text-2xl font-semibold tracking-[-0.04em] text-foreground">Local hunter</h2>
                 <span
-                  class="inline-flex items-center gap-1 rounded-full border border-primary/40 bg-primary/10 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-primary"
+                  class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium uppercase tracking-[0.02em] text-zinc-400 shadow-border"
                 >
                   <Database size={12} aria-hidden="true" />
                   Local install
@@ -280,7 +276,7 @@
               All targets, sessions, notes, evidence, and submissions stay in this browser&apos;s
               IndexedDB. To take a portable encrypted backup, restore one, or wipe and start over,
               open the data section in
-              <a href="/settings" class="text-primary-300 underline-offset-4 hover:underline">Settings</a>.
+              <a href="/settings" class="hf-link">Settings</a>.
             </p>
             <div class="mt-4">
               <a
@@ -320,21 +316,17 @@
 
       <section class="hf-card overflow-hidden p-0">
         <div class="relative isolate p-6 sm:p-8">
-          <div
-            class="absolute inset-x-0 top-0 -z-10 h-32 bg-[radial-gradient(ellipse_at_top_left,_hsl(var(--primary)/0.18),_transparent_60%)]"
-            aria-hidden="true"
-          ></div>
 
           <div class="flex flex-col items-center gap-6 py-6 text-center">
             <span
-              class="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl border border-primary/30 bg-primary/10 text-primary shadow-dark-sm"
+              class="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl text-zinc-400 shadow-border"
               aria-hidden="true"
             >
               <LogIn size={36} />
             </span>
 
             <div class="max-w-md">
-              <h2 class="text-2xl font-bold text-foreground">Sign in to your account</h2>
+              <h2 class="text-2xl font-semibold text-foreground">Sign in to your account</h2>
               <p class="mt-2 text-sm text-muted-foreground">
                 Access your profile, manage email verification, and control your HuntFlow Pro
                 subscription.
@@ -476,7 +468,7 @@
             <p class="hf-description">
               Manage your profile, email verification, and HuntFlow Pro subscription. App-level
               preferences (timer, theme, backups) live in
-              <a href="/settings" class="text-primary-300 underline-offset-4 hover:underline">Settings</a>.
+              <a href="/settings" class="hf-link">Settings</a>.
             </p>
           </div>
         </div>

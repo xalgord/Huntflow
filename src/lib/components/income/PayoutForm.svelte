@@ -109,9 +109,8 @@
       <input
         bind:value={program}
         list="income-programs"
-        class="mt-2 w-full rounded-md border bg-[var(--hf-fill)] px-3 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500/50 {errors.program
-          ? 'border-red-500 ring-1 ring-red-500/50'
-          : 'border-zinc-600'}"
+        class="hf-input mt-2"
+        aria-invalid={errors.program ? 'true' : undefined}
         placeholder="Example Corp"
       />
       <datalist id="income-programs">
@@ -124,14 +123,14 @@
 
     <label class="block">
       <span class="hf-label">Amount</span>
-      <div class="mt-2 flex rounded-md border bg-[var(--hf-fill)] focus-within:border-primary-500 focus-within:ring-1 focus-within:ring-primary-500/50 {errors.amount ? 'border-red-500 ring-1 ring-red-500/50' : 'border-zinc-600'}">
-        <span class="inline-flex min-h-[44px] items-center border-r border-zinc-700 px-3 text-sm text-zinc-500">$</span>
+      <div class="hf-field mt-2 gap-0 px-0" aria-invalid={errors.amount ? 'true' : undefined} style={errors.amount ? 'box-shadow: 0 0 0 1px hsl(var(--hf-red-500)), 0 0 0 4px hsl(var(--hf-red-500) / 0.16)' : ''}>
+        <span class="inline-flex h-10 items-center px-3 text-sm text-zinc-500" style="box-shadow: inset -1px 0 0 var(--hf-hairline)">$</span>
         <input
           bind:value={amount}
           min="0"
           step="0.01"
           type="number"
-          class="w-full rounded-r-md bg-transparent px-3 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-none"
+          class="h-10 w-full rounded-r-md bg-transparent px-3 text-[0.875rem] text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus-visible:outline-none"
           placeholder="0.00"
         />
       </div>
@@ -169,9 +168,8 @@
       <input
         bind:value={date}
         type="date"
-        class="mt-2 w-full rounded-md border bg-[var(--hf-fill)] px-3 py-2.5 text-sm text-zinc-100 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500/50 {errors.date
-          ? 'border-red-500 ring-1 ring-red-500/50'
-          : 'border-zinc-600'}"
+        class="hf-input mt-2"
+        aria-invalid={errors.date ? 'true' : undefined}
       />
       {#if errors.date}<span class="mt-1 block text-xs text-red-400">{errors.date}</span>{/if}
     </label>
@@ -183,9 +181,9 @@
       {#each statuses as item, index}
         <button
           type="button"
-          class="flex min-h-[44px] items-center justify-between rounded-md border px-3 py-2 text-left text-sm transition {status === item.value
-            ? 'border-primary-500/60 bg-primary-500/10 text-primary-300'
-            : 'border-zinc-600 bg-[var(--hf-fill)] text-zinc-300 hover:bg-zinc-700'}"
+          class="flex min-h-[44px] items-center justify-between rounded-md px-3 py-2 text-left text-sm transition-[box-shadow,background-color] duration-150 {status === item.value
+            ? 'bg-[var(--hf-surface)] text-zinc-50 shadow-[0_0_0_1.5px_hsl(var(--foreground))]'
+            : 'bg-[var(--hf-surface)] text-zinc-400 shadow-border hover:text-zinc-100'}"
           on:click={() => (status = item.value)}
         >
           <span>{item.label}</span>
@@ -198,14 +196,14 @@
   <div class="flex flex-wrap justify-end gap-3">
     <button
       type="button"
-      class="min-h-[44px] rounded-md border border-zinc-600 bg-zinc-700 px-4 py-2.5 text-sm font-medium text-zinc-100 transition hover:bg-zinc-600"
+      class="hf-button-secondary min-h-[44px]"
       on:click={() => dispatch('cancel')}
     >
       Cancel
     </button>
     <button
       type="submit"
-      class="min-h-[44px] rounded-md bg-primary-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-primary-700 active:scale-[0.98]"
+      class="hf-button-primary min-h-[44px]"
     >
       {submitLabel}
     </button>

@@ -30,10 +30,10 @@
 
   const icons = { session: Timer, note: FileText, evidence: Paperclip, finding: ShieldAlert };
   const tints: Record<ActivityKind, string> = {
-    session: 'bg-blue-500',
-    note: 'bg-orange-500',
-    evidence: 'bg-green-500',
-    finding: 'bg-red-500'
+    session: 'text-blue-500',
+    note: 'text-amber-500',
+    evidence: 'text-green-500',
+    finding: 'text-red-500'
   };
   const time = (at: number) => new Date(at).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
 </script>
@@ -63,8 +63,8 @@
           {#each day.entries as entry (entry.id)}
             <li>
               <a href={entry.href} class="hf-list-row">
-                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-[7px] text-white {tints[entry.kind]}" aria-hidden="true">
-                  <svelte:component this={icons[entry.kind]} size={15} strokeWidth={2.2} />
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md shadow-border {tints[entry.kind]}" aria-hidden="true">
+                  <svelte:component this={icons[entry.kind]} size={15} strokeWidth={2} />
                 </span>
                 <span class="min-w-0 flex-1">
                   <span class="block truncate font-medium text-zinc-100">{entry.title}</span>

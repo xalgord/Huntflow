@@ -47,12 +47,12 @@
   }
 
   function intensity(minutes: number): string {
-    if (minutes <= 0) return 'bg-zinc-800';
-    if (minutes <= 15) return 'bg-primary-900/50';
-    if (minutes <= 45) return 'bg-primary-800';
-    if (minutes <= 90) return 'bg-primary-600';
-    if (minutes <= 150) return 'bg-primary-400';
-    return 'bg-primary-300';
+    if (minutes <= 0) return 'bg-[var(--hf-fill)]';
+    if (minutes <= 15) return 'bg-primary/20';
+    if (minutes <= 45) return 'bg-primary/40';
+    if (minutes <= 90) return 'bg-primary/60';
+    if (minutes <= 150) return 'bg-primary/80';
+    return 'bg-primary';
   }
 
   function formatDay(date: string): string {
@@ -81,12 +81,12 @@
     </div>
     <div class="flex items-center gap-2 text-xs text-zinc-500">
       <span>Less</span>
-      <span class="h-3 w-3 rounded-sm bg-zinc-800"></span>
-      <span class="h-3 w-3 rounded-sm bg-primary-900/50"></span>
-      <span class="h-3 w-3 rounded-sm bg-primary-800"></span>
-      <span class="h-3 w-3 rounded-sm bg-primary-600"></span>
-      <span class="h-3 w-3 rounded-sm bg-primary-400"></span>
-      <span class="h-3 w-3 rounded-sm bg-primary-300"></span>
+      <span class="h-3 w-3 rounded-sm bg-[var(--hf-fill)]"></span>
+      <span class="h-3 w-3 rounded-sm bg-primary/20"></span>
+      <span class="h-3 w-3 rounded-sm bg-primary/40"></span>
+      <span class="h-3 w-3 rounded-sm bg-primary/60"></span>
+      <span class="h-3 w-3 rounded-sm bg-primary/80"></span>
+      <span class="h-3 w-3 rounded-sm bg-primary"></span>
       <span>More</span>
     </div>
   </div>
@@ -113,7 +113,7 @@
   </div>
 
   {#if selectedDate}
-    <div class="mt-4 rounded-lg border border-zinc-700 bg-zinc-900 p-3">
+    <div class="mt-4 rounded-lg p-3 shadow-border">
       <h3 class="text-sm font-semibold text-zinc-100">{formatDay(selectedDate)}</h3>
       {#if selectedSessions.length > 0}
         <div class="mt-3 divide-y divide-zinc-800">

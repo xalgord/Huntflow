@@ -10,6 +10,7 @@
     Timer
   } from 'lucide-svelte';
   import { onMount, tick } from 'svelte';
+  import { fade } from 'svelte/transition';
 
   let open = false;
   let menu: HTMLDivElement | undefined;
@@ -76,24 +77,25 @@
     title="Create new"
     on:click={toggle}
   >
-    <Plus size={19} aria-hidden="true" />
+    <Plus size={18} aria-hidden="true" />
   </button>
 
   {#if open}
     <div class="fixed inset-0 z-40" role="presentation" on:click={() => close()}></div>
     <div
       bind:this={menu}
-      class="hf-material hf-floating-pane absolute right-0 top-[calc(100%+0.375rem)] z-50 w-52 animate-scale-in rounded-[14px] p-[5px]"
+      class="hf-popover absolute right-0 top-[calc(100%+0.5rem)] z-50 w-60 p-1.5"
       style="transform-origin: top right"
       role="menu"
+      out:fade={{ duration: 100 }}
     >
       {#each groups as group, groupIndex}
         {#if groupIndex > 0}
-          <div class="mx-2 my-[5px] h-px bg-zinc-800" role="separator"></div>
+          <div class="-mx-1.5 my-1.5 h-px" style="background: var(--hf-hairline)" role="separator"></div>
         {/if}
         {#each group as item}
           <a href={item.href} class="hf-menu-item" role="menuitem" on:click={() => close()}>
-            <svelte:component this={item.icon} size={15} aria-hidden="true" />
+            <svelte:component this={item.icon} size={16} class="text-zinc-500" aria-hidden="true" />
             {item.label}
           </a>
         {/each}
@@ -101,23 +103,3 @@
     </div>
   {/if}
 </div>
-
-<style>
-  .hf-menu-item {
-    display: flex;
-    align-items: center;
-    gap: 0.625rem;
-    min-height: 1.75rem;
-    padding: 0.25rem 0.625rem;
-    border-radius: 6px;
-    font-size: 0.8125rem;
-    color: hsl(var(--hf-gray-text-100));
-    outline: none;
-  }
-
-  .hf-menu-item:hover,
-  .hf-menu-item:focus-visible {
-    background: hsl(var(--primary));
-    color: hsl(var(--primary-foreground));
-  }
-</style>

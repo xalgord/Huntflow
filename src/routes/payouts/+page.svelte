@@ -256,7 +256,7 @@
     {#if filteredPayouts.length > 0}
       <section class="hf-card overflow-hidden">
         <div
-          class="hidden grid-cols-[minmax(12rem,1fr)_7rem_6.5rem_7rem_7.5rem_minmax(14rem,auto)] gap-x-4 border-b-[0.5px] border-zinc-800 px-5 py-2.5 text-[0.6875rem] font-semibold text-zinc-500 xl:grid"
+          class="hidden grid-cols-[minmax(12rem,1fr)_7rem_6.5rem_7rem_7.5rem_minmax(14rem,auto)] gap-x-4 border-b border-zinc-800 px-5 py-2.5 text-[0.6875rem] font-semibold text-zinc-500 xl:grid"
         >
           <span>Program</span>
           <span>Severity</span>
@@ -272,7 +272,7 @@
               class="grid gap-x-4 gap-y-2 px-5 py-3.5 xl:grid-cols-[minmax(12rem,1fr)_7rem_6.5rem_7rem_7.5rem_minmax(14rem,auto)] xl:items-center"
             >
               <div class="min-w-0">
-                <p class="truncate text-[0.8125rem] font-semibold text-zinc-100">{payout.program}</p>
+                <p class="truncate text-[0.875rem] font-semibold text-zinc-100">{payout.program}</p>
                 <p class="text-xs text-zinc-500">{platformLabels[payout.platform]}<span class="xl:hidden"> · {formatDate(payout.date)}</span></p>
               </div>
               <div><SeverityBadge severity={payout.severity} variant="dot" /></div>

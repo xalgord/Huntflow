@@ -116,8 +116,8 @@
       </p>
       <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted/50">
         <div
-          class="h-full bg-primary transition-[width]"
-          style="width: {progress.percent}%"
+          class="h-full w-full origin-left bg-primary transition-transform duration-300 ease-out"
+          style="transform: scaleX({progress.percent / 100})"
         ></div>
       </div>
     </div>
@@ -185,7 +185,7 @@
                               href={ref}
                               target="_blank"
                               rel="noreferrer"
-                              class="inline-flex items-center gap-1 rounded border border-border/60 bg-muted/30 px-2 py-0.5 text-[10.5px] text-muted-foreground hover:border-primary/40 hover:text-primary"
+                              class="inline-flex items-center gap-1 rounded border border-border/60 bg-muted/30 px-2 py-0.5 text-[11px] text-muted-foreground hover:border-primary/40 hover:text-primary"
                             >
                               <FileText size={10} aria-hidden="true" />
                               {(() => {
@@ -199,7 +199,7 @@
                         {#each statusOptions as option}
                           <button
                             type="button"
-                            class="rounded-md border px-2 py-1 text-[10.5px] font-semibold uppercase tracking-[0.1em] transition {status === option.value ? 'border-primary/50 bg-primary/15 text-primary' : 'border-border/60 bg-muted/30 text-muted-foreground hover:border-primary/40 hover:text-foreground'}"
+                            class="rounded-md border px-2 py-1 text-[11px] font-mono font-medium uppercase tracking-[0.02em] transition {status === option.value ? 'border-primary/50 bg-primary/15 text-primary' : 'border-border/60 bg-muted/30 text-muted-foreground hover:border-primary/40 hover:text-foreground'}"
                             aria-pressed={status === option.value}
                             on:click={() => updateItem(item.id, option.value)}
                           >

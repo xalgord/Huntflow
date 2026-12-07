@@ -64,36 +64,37 @@
   }
 </script>
 
-<section id="faq" class="px-5 py-24 sm:py-32">
-  <div class="mx-auto grid max-w-[1024px] gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+<section id="faq" class="hf-rail-section px-5 py-20 sm:px-12 sm:py-28">
+  <div class="mx-auto grid max-w-[1040px] gap-10 lg:grid-cols-[0.8fr_1.2fr]">
     <div>
-      <h2 class="text-[2rem] font-semibold leading-tight tracking-[-0.02em] text-foreground sm:text-[2.5rem]">Questions</h2>
-      <p class="mt-3 text-[0.9375rem] leading-7 text-muted-foreground">
+      <p class="font-mono text-[0.75rem] font-medium uppercase tracking-[0.02em] text-zinc-500">FAQ</p>
+      <h2 class="mt-3 text-[2rem] font-semibold leading-tight tracking-[-0.04em] text-foreground sm:text-[2.5rem]">Questions</h2>
+      <p class="mt-3 text-[1rem] leading-7 text-zinc-500">
         Anything else? Email
-        <a href="mailto:huntflow@xalgorix.com" class="text-primary underline-offset-4 hover:underline">huntflow@xalgorix.com</a>.
+        <a href="mailto:huntflow@xalgorix.com" class="hf-link">huntflow@xalgorix.com</a>.
       </p>
     </div>
 
-    <ul class="hf-list overflow-hidden rounded-[14px]" style="background: var(--hf-surface); box-shadow: var(--hf-shadow-sm)">
+    <ul class="hf-list" style="box-shadow: inset 0 1px 0 var(--hf-hairline), inset 0 -1px 0 var(--hf-hairline)">
       {#each faqs as faq, index}
         {@const isOpen = openIndex === index}
         <li>
           <button
             type="button"
-            class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
+            class="group flex w-full items-center justify-between gap-4 py-5 text-left"
             aria-expanded={isOpen}
             aria-controls="faq-panel-{index}"
             on:click={() => toggle(index)}
           >
-            <span class="text-[0.9375rem] font-medium text-foreground">{faq.question}</span>
+            <span class="text-[1rem] font-medium tracking-[-0.01em] text-foreground">{faq.question}</span>
             <ChevronDown
               size={18}
-              class="shrink-0 text-zinc-500 transition-transform duration-200 {isOpen ? 'rotate-180' : ''}"
+              class="shrink-0 text-zinc-500 transition-[transform,color] duration-200 ease-out group-hover:text-zinc-100 {isOpen ? 'rotate-180' : ''}"
               aria-hidden="true"
             />
           </button>
           {#if isOpen}
-            <div id="faq-panel-{index}" class="hf-faq-answer px-5 pb-5 text-[0.875rem] leading-6 text-muted-foreground">
+            <div id="faq-panel-{index}" class="hf-faq-answer animate-slide-down pb-5 pr-8 text-[0.9375rem] leading-7 text-zinc-500">
               <!-- Answers are author-controlled (no user input) so HTML is safe to render. -->
               {@html faq.answer}
             </div>
@@ -106,10 +107,10 @@
 
 <style>
   .hf-faq-answer :global(code) {
-    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-family: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 0.8125rem;
     background: var(--hf-fill);
-    border-radius: 5px;
+    border-radius: 4px;
     padding: 1px 5px;
   }
 </style>

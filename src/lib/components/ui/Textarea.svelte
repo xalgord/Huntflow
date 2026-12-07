@@ -66,19 +66,16 @@
     {rows}
     aria-invalid={error ? 'true' : 'false'}
     aria-describedby={error || helper ? `${textareaId}-message` : undefined}
-    class={cn(
-      'hf-input mt-2 min-h-[100px] resize-y',
-      error && 'border-destructive ring-2 ring-destructive/20'
-    )}
+    class={cn('hf-input mt-2 min-h-[100px] resize-y')}
     on:input={handleInput}
     on:change={() => dispatch('change', value)}
   ></textarea>
   {#if error}
-    <span id={`${textareaId}-message`} class="mt-1 inline-flex items-center gap-1 text-xs text-destructive">
-      <AlertCircle size={16} aria-hidden="true" />
+    <span id={`${textareaId}-message`} class="mt-1.5 inline-flex items-center gap-1.5 text-[0.8125rem] text-[var(--hf-text-red)]">
+      <AlertCircle size={14} aria-hidden="true" />
       {error}
     </span>
   {:else if helper}
-    <span id={`${textareaId}-message`} class="mt-1 block text-xs text-muted-foreground">{helper}</span>
+    <span id={`${textareaId}-message`} class="mt-1.5 block text-[0.8125rem] text-zinc-500">{helper}</span>
   {/if}
 </label>

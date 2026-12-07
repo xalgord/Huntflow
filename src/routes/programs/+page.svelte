@@ -137,9 +137,9 @@
       <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_180px_160px_170px]">
         <label class="block">
           <span class="hf-label">Search</span>
-          <div class="mt-2 flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-950 px-3 focus-within:border-zinc-500 focus-within:ring-2 focus-within:ring-zinc-500/20">
-            <Search size={16} class="text-zinc-600" aria-hidden="true" />
-            <input bind:value={query} class="min-h-[44px] w-full bg-transparent text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none" placeholder="Program, URL, scope, notes" />
+          <div class="hf-field mt-2">
+            <Search size={16} class="shrink-0 text-zinc-500" aria-hidden="true" />
+            <input bind:value={query} class="h-10 w-full bg-transparent text-[0.875rem] text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus-visible:outline-none" placeholder="Program, URL, scope, notes" />
           </div>
         </label>
         <label class="block">

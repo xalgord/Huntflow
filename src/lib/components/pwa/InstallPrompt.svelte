@@ -63,10 +63,10 @@
 
 {#if visible}
   <section
-    class="hf-material hf-rim hf-floating-pane fixed inset-x-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-40 mx-auto max-w-xl rounded-[22px] p-4 lg:bottom-4"
+    class="hf-popover fixed inset-x-4 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-40 mx-auto max-w-xl animate-slide-up p-4 lg:bottom-6"
   >
     <div class="flex gap-3">
-      <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-500/10 text-primary-400">
+      <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-zinc-100 shadow-border">
         <Download size={20} aria-hidden="true" />
       </div>
       <div class="min-w-0 flex-1">

@@ -69,7 +69,7 @@
 >
   <div class="flex max-w-md flex-col items-center gap-4 text-center">
     <span
-      class="flex h-12 w-12 items-center justify-center rounded-xl border border-primary-500/30 bg-primary-500/10 text-primary-400"
+      class="flex h-12 w-12 items-center justify-center rounded-xl text-zinc-100 shadow-border"
     >
       <Crosshair size={22} aria-hidden="true" />
     </span>

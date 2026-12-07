@@ -69,22 +69,21 @@
 
 {#if enabled && next && !open}
   <div
-    class="fixed inset-x-3 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-40 mx-auto flex max-w-md animate-scale-in items-center gap-3 rounded-[14px] px-3.5 py-2.5 shadow-sheet lg:bottom-5 lg:left-auto lg:right-5 lg:mx-0"
-    style="background: var(--hf-surface-elevated)"
+    class="hf-popover fixed inset-x-3 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-40 mx-auto flex max-w-md animate-slide-up items-center gap-3 px-3.5 py-2.5 lg:bottom-6 lg:left-auto lg:right-6 lg:mx-0"
     role="status"
     data-print="hide"
     aria-label="Output from your terminal"
   >
-    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-primary/[0.12] text-primary">
+    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-zinc-100 shadow-border">
       <TerminalSquare size={17} aria-hidden="true" />
     </span>
     <div class="min-w-0 flex-1">
-      <p class="truncate text-[0.8125rem] font-semibold text-zinc-100">
+      <p class="truncate text-[0.875rem] font-semibold text-zinc-100">
         From your terminal{waiting > 1 ? ` · ${waiting} waiting` : ''}
       </p>
       <p class="truncate text-xs text-zinc-500">{describe(next)}</p>
     </div>
-    <button type="button" class="hf-button-tinted h-8 min-h-0 shrink-0 px-3 text-xs" disabled={loading} on:click={review}>Review</button>
+    <button type="button" class="hf-button-primary h-8 min-h-0 shrink-0 px-3 text-[0.8125rem]" disabled={loading} on:click={review}>Review</button>
     <button type="button" class="hf-icon-button h-8 w-8 shrink-0" title="Discard" aria-label="Discard terminal import" on:click={discard}>
       <X size={15} aria-hidden="true" />
     </button>

@@ -58,9 +58,9 @@
   <div class="space-y-2">
     {#each algorithms as algo}
       <div
-        class="flex flex-col gap-2 rounded-[14px] border border-border/70 bg-background/60 px-3 py-2 shadow-inner-line sm:flex-row sm:items-center"
+        class="flex flex-col gap-2 rounded-xl border border-border/70 bg-background/60 px-3 py-2 shadow-inner-line sm:flex-row sm:items-center"
       >
-        <span class="w-20 font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+        <span class="w-20 font-mono text-xs font-mono font-medium uppercase tracking-[0.02em] text-muted-foreground">
           {algo}
         </span>
         <code class="min-w-0 flex-1 break-all font-mono text-xs text-foreground">

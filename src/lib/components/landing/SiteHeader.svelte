@@ -21,28 +21,30 @@
   ];
 </script>
 
-<header class="hf-toolbar-material sticky top-0 z-50 border-b-[0.5px] border-zinc-800">
-  <nav class="mx-auto flex h-12 max-w-[1024px] items-center justify-between px-5" aria-label="Main">
-    <a href="/" class="flex items-center gap-2 text-[0.9375rem] font-semibold">
-      <BrandMark size={24} />
+<header class="hf-toolbar-material hf-hairline-b sticky top-0 z-50">
+  <nav class="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-5 sm:px-6" aria-label="Main">
+    <a href="/" class="flex items-center gap-2.5 text-[1rem] font-semibold tracking-[-0.02em]">
+      <BrandMark size={22} />
       HuntFlow
     </a>
-    <div class="hidden items-center gap-7 text-[0.8125rem] text-muted-foreground md:flex">
+    <div class="hidden items-center gap-1 text-[0.875rem] md:flex">
       {#each links as link}
+        {@const active = current !== '' && link.key === current}
         <a
-          class="transition hover:text-foreground"
-          class:text-foreground={current !== '' && link.key === current}
-          aria-current={current !== '' && link.key === current ? 'page' : undefined}
+          class="rounded-full px-3 py-1.5 transition-colors duration-150 {active
+            ? 'text-zinc-50'
+            : 'text-zinc-500 hover:bg-[var(--hf-fill)] hover:text-zinc-50'}"
+          aria-current={active ? 'page' : undefined}
           href={link.href}>{link.label}</a
         >
       {/each}
     </div>
-    <div class="flex items-center gap-1.5">
+    <div class="flex items-center gap-2">
       <slot name="actions">
-        <a href={REPO} class="hf-icon-button" target="_blank" rel="noreferrer" aria-label="HuntFlow on GitHub">
-          <Github size={17} aria-hidden="true" />
+        <a href={REPO} class="hf-icon-button h-8 w-8" target="_blank" rel="noreferrer" aria-label="HuntFlow on GitHub">
+          <Github size={16} aria-hidden="true" />
         </a>
-        <a href="/dashboard" class="hf-button-primary h-8 min-h-0 px-3.5 text-[0.8125rem]">Open App</a>
+        <a href="/dashboard" class="hf-button-primary h-8 min-h-0 px-3 text-[0.875rem]">Open App</a>
       </slot>
     </div>
   </nav>

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { fade } from 'svelte/transition';
   import { browser } from '$app/environment';
   import { goto } from '$app/navigation';
   import {
@@ -37,6 +38,7 @@
     Search
   } from 'lucide-svelte';
   import { onMount, tick } from 'svelte';
+  import { get } from 'svelte/store';
 
   type IconComponent = typeof Search;
 
@@ -90,11 +92,19 @@
     }
   });
 
-  // When the palette opens, focus the input and seed the query
-  $: if (open && browser) {
-    query = $commandPaletteStore.initialQuery;
-    activeIndex = 0;
-    void tick().then(() => inputEl?.focus());
+  // When the palette opens, focus the input and seed the query. This runs
+  // only on the closed → open transition: a reactive block that assigned
+  // `query` directly re-ran on every keystroke and wiped what was typed.
+  let wasOpen = false;
+  $: handleOpenChange(open);
+
+  function handleOpenChange(isOpen: boolean): void {
+    if (isOpen && !wasOpen && browser) {
+      query = get(commandPaletteStore).initialQuery;
+      activeIndex = 0;
+      void tick().then(() => inputEl?.focus());
+    }
+    wasOpen = isOpen;
   }
 
   function rememberRecent(id: string): void {
@@ -504,47 +514,46 @@
 
 {#if open}
   <div
-    class="fixed inset-0 z-[70] flex items-start justify-center bg-black/20 px-4 pb-4 pt-16 backdrop-blur-[1.5px] dark:bg-black/45 sm:pt-24"
+    class="hf-overlay fixed inset-0 z-[70] flex items-start justify-center px-4 pb-4 pt-[10vh] sm:pt-[14vh]"
     role="presentation"
     on:click|self={close}
+    out:fade={{ duration: 100 }}
   >
     <div
       bind:this={containerEl}
-      class="hf-material hf-rim hf-floating-pane relative w-full max-w-2xl overflow-hidden rounded-[24px]"
+      class="hf-dialog relative w-full max-w-[640px] overflow-hidden"
       role="dialog"
       aria-modal="true"
       aria-label="Command palette"
     >
-      <div class="flex items-center gap-3 border-b border-border/70 px-4">
-        <Search size={18} class="text-muted-foreground" aria-hidden="true" />
+      <div class="flex items-center gap-3 px-4" style="box-shadow: inset 0 -1px 0 var(--hf-hairline)">
+        <Search size={18} class="shrink-0 text-zinc-500" aria-hidden="true" />
         <input
           bind:this={inputEl}
           bind:value={query}
           on:input={() => (activeIndex = 0)}
           type="text"
           placeholder="Search programs, targets, notes, findings and actions…"
-          class="flex-1 bg-transparent py-4 text-sm text-foreground placeholder:text-muted-foreground/70 focus:outline-none"
+          class="h-14 min-h-0 flex-1 bg-transparent text-[0.9375rem] text-foreground placeholder:text-zinc-600 focus:outline-none focus-visible:outline-none"
           autocomplete="off"
           spellcheck="false"
           aria-label="Command palette query"
         />
-        <kbd class="hidden rounded-md border border-border/70 bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground sm:inline-flex">
-          ESC
-        </kbd>
+        <kbd class="hf-kbd hidden px-1.5 sm:inline-flex">Esc</kbd>
       </div>
 
-      <div bind:this={listEl} class="max-h-[60vh] overflow-y-auto py-2">
+      <div bind:this={listEl} class="max-h-[min(60vh,28rem)] overflow-y-auto overscroll-contain p-2">
         {#if flat.length === 0}
-          <div class="px-6 py-10 text-center text-sm text-muted-foreground">
+          <div class="px-6 py-12 text-center text-sm text-zinc-500">
             No matches for <span class="font-medium text-foreground">{query}</span>
           </div>
         {:else}
           {#each groups as group}
-            <div class="px-2 py-1">
-              <div class="px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground/70">
+            <div class="pb-1">
+              <div class="px-3 pb-1.5 pt-2 text-[0.75rem] font-medium text-zinc-500">
                 {group.label}
               </div>
-              <ul class="space-y-0.5">
+              <ul>
                 {#each group.items as item}
                   {@const flatIdx = flat.indexOf(item)}
                   {@const active = flatIdx === activeIndex}
@@ -552,37 +561,33 @@
                     <button
                       type="button"
                       data-cmdk-index={flatIdx}
-                      class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm transition {active
-                        ? 'bg-primary/15 text-foreground ring-1 ring-primary/40'
-                        : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground'}"
+                      data-active={active}
+                      class="hf-cmdk-item flex min-h-[2.75rem] w-full items-center gap-3 rounded-md px-3 py-2 text-left"
                       on:click={() => execute(item)}
                       on:mousemove={() => (activeIndex = flatIdx)}
                     >
-                      <span
-                        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-border/60 {active
-                          ? 'bg-primary/10 text-primary'
-                          : 'bg-muted/40 text-muted-foreground'}"
-                      >
-                        <svelte:component this={item.icon} size={16} aria-hidden="true" />
-                      </span>
+                      <svelte:component
+                        this={item.icon}
+                        size={16}
+                        class="shrink-0 {active ? 'text-zinc-100' : 'text-zinc-500'}"
+                        aria-hidden="true"
+                      />
                       <span class="min-w-0 flex-1">
-                        <span class="block truncate text-sm font-medium {active ? 'text-foreground' : 'text-foreground/90'}">
+                        <span class="block truncate text-[0.875rem] {active ? 'text-zinc-50' : 'text-zinc-200'}">
                           {#each highlight(item.title, item.matchIndexes) as part}
                             {#if part.on}
-                              <span class="text-primary">{part.char}</span>
+                              <span class="font-semibold text-zinc-50">{part.char}</span>
                             {:else}
                               {part.char}
                             {/if}
                           {/each}
                         </span>
                         {#if item.subtitle}
-                          <span class="block truncate text-xs text-muted-foreground/80">{item.subtitle}</span>
+                          <span class="block truncate text-[0.75rem] text-zinc-500">{item.subtitle}</span>
                         {/if}
                       </span>
                       {#if active}
-                        <kbd class="hidden rounded-md border border-primary/40 bg-primary/10 px-1.5 py-0.5 text-[10px] font-medium text-primary sm:inline-flex">
-                          ↵
-                        </kbd>
+                        <kbd class="hf-kbd hidden sm:inline-flex">↵</kbd>
                       {/if}
                     </button>
                   </li>
@@ -593,25 +598,38 @@
         {/if}
       </div>
 
-      <div class="flex items-center justify-between border-t border-border/70 px-4 py-2 text-[11px] text-muted-foreground/80">
+      <div
+        class="flex items-center justify-between px-4 py-2.5 text-[0.75rem] text-zinc-500"
+        style="box-shadow: inset 0 1px 0 var(--hf-hairline)"
+      >
         <span class="flex items-center gap-3">
-          <span class="flex items-center gap-1">
-            <kbd class="rounded border border-border/60 bg-muted px-1.5 py-0.5">↑↓</kbd>
-            navigate
+          <span class="flex items-center gap-1.5">
+            <kbd class="hf-kbd">↑↓</kbd>
+            Navigate
           </span>
-          <span class="flex items-center gap-1">
-            <kbd class="rounded border border-border/60 bg-muted px-1.5 py-0.5">↵</kbd>
-            open
+          <span class="flex items-center gap-1.5">
+            <kbd class="hf-kbd">↵</kbd>
+            Open
           </span>
-          <span class="hidden items-center gap-1 sm:flex">
-            <kbd class="rounded border border-border/60 bg-muted px-1.5 py-0.5">esc</kbd>
-            close
+          <span class="hidden items-center gap-1.5 sm:flex">
+            <kbd class="hf-kbd px-1.5">Esc</kbd>
+            Close
           </span>
         </span>
-        <span class="hidden items-center gap-1 sm:flex">
+        <span class="hidden tabular-nums sm:inline">
           {flat.length} result{flat.length === 1 ? '' : 's'}
         </span>
       </div>
     </div>
   </div>
 {/if}
+
+<style>
+  .hf-cmdk-item {
+    transition: background-color 80ms ease;
+  }
+
+  .hf-cmdk-item[data-active='true'] {
+    background: var(--hf-fill-hover);
+  }
+</style>

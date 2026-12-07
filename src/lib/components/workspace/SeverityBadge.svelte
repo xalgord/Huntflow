@@ -8,9 +8,9 @@
 
   const capsule: Record<PayoutSeverity, string> = {
     critical: 'bg-red-500 text-white',
-    high: 'bg-orange-500/[0.16] text-orange-400',
-    medium: 'bg-yellow-500/[0.18] text-yellow-400',
-    low: 'bg-blue-500/[0.14] text-blue-400',
+    high: 'bg-orange-500/[0.14] text-orange-400',
+    medium: 'bg-yellow-500/[0.2] text-yellow-400',
+    low: 'bg-blue-500/[0.12] text-blue-400',
     informational: 'text-zinc-400'
   };
 
@@ -30,7 +30,7 @@
   </span>
 {:else}
   <span
-    class="inline-flex h-[1.375rem] w-fit shrink-0 items-center whitespace-nowrap rounded-full px-2 text-[0.6875rem] font-semibold leading-none {capsule[severity]}"
+    class="inline-flex h-[1.375rem] w-fit shrink-0 items-center whitespace-nowrap rounded-full px-2.5 text-[0.75rem] font-medium leading-none {capsule[severity]}"
     style={severity === 'informational' ? 'background: var(--hf-fill)' : ''}
   >
     {severityLabels[severity]}

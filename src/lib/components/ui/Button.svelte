@@ -31,30 +31,26 @@
 
   const dispatch = createEventDispatcher<{ click: MouseEvent }>();
 
+  // Geist buttons: flat fills, shadow-border secondaries, 6px radius.
   const variantClass = {
-    primary:
-      'bg-primary text-primary-foreground shadow-dark-sm hover:bg-primary/90 active:bg-primary/80',
-    secondary:
-      'border border-border bg-muted/70 text-foreground shadow-inner-line hover:bg-muted active:bg-muted/80',
-    outline:
-      'border border-border bg-background/50 text-foreground shadow-inner-line hover:bg-muted hover:text-foreground',
-    danger: 'bg-destructive text-destructive-foreground shadow-dark-sm hover:bg-destructive/90 active:bg-destructive/80',
-    icon:
-      'bg-transparent text-muted-foreground hover:bg-muted/80 hover:text-foreground',
-    ghost:
-      'bg-transparent text-muted-foreground hover:bg-muted/80 hover:text-foreground'
+    primary: 'hf-button-primary',
+    secondary: 'hf-button-secondary',
+    outline: 'hf-button-secondary',
+    danger: 'hf-button-danger',
+    icon: 'hf-icon-button',
+    ghost: 'hf-button-ghost'
   };
 
+  // Geist sizes: small 32px, medium 40px, large 48px.
   const sizeClass = {
-    sm: 'px-3 py-1.5 text-xs',
-    md: 'px-4 py-2.5 text-sm',
-    lg: 'px-6 py-3 text-base'
+    sm: 'min-h-8 px-3 text-[0.8125rem]',
+    md: 'min-h-10 px-4',
+    lg: 'min-h-12 px-5 text-[1rem]'
   };
 
   $: classes = cn(
-    'inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md font-medium tracking-normal transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50',
-    variant === 'icon' ? 'h-11 w-11 rounded-lg p-0' : sizeClass[size ?? 'md'],
     variantClass[variant ?? 'primary'],
+    variant === 'icon' ? 'h-10 w-10 p-0' : sizeClass[size ?? 'md'],
     fullWidth && 'w-full',
     loading && 'cursor-wait opacity-70'
   );
@@ -73,7 +69,7 @@
     {#if loading}
       <Loader2 size={16} class="animate-spin" aria-hidden="true" />
     {:else if icon}
-      <svelte:component this={icon} size={variant === 'icon' ? 20 : 18} aria-hidden="true" />
+      <svelte:component this={icon} size={16} aria-hidden="true" />
     {/if}
     {#if variant !== 'icon'}
       <slot>{label}</slot>
@@ -91,7 +87,7 @@
     {#if loading}
       <Loader2 size={16} class="animate-spin" aria-hidden="true" />
     {:else if icon}
-      <svelte:component this={icon} size={variant === 'icon' ? 20 : 18} aria-hidden="true" />
+      <svelte:component this={icon} size={16} aria-hidden="true" />
     {/if}
     {#if variant !== 'icon'}
       <slot>{label}</slot>

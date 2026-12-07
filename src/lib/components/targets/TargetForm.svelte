@@ -92,9 +92,8 @@
       <span class="hf-label">Name</span>
       <input
         bind:value={name}
-        class="mt-2 w-full rounded-md border bg-[var(--hf-fill)] px-3 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500/50 {errors.name
-          ? 'border-red-500 ring-1 ring-red-500/50'
-          : 'border-zinc-600'}"
+        class="hf-input mt-2"
+        aria-invalid={errors.name ? 'true' : undefined}
         placeholder="Example Corp"
       />
       {#if errors.name}<span class="mt-1 block text-xs text-red-400">{errors.name}</span>{/if}
@@ -118,9 +117,8 @@
       <span class="hf-label">Program URL</span>
       <input
         bind:value={programUrl}
-        class="mt-2 w-full rounded-md border bg-[var(--hf-fill)] px-3 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500/50 {errors.programUrl
-          ? 'border-red-500 ring-1 ring-red-500/50'
-          : 'border-zinc-600'}"
+        class="hf-input mt-2"
+        aria-invalid={errors.programUrl ? 'true' : undefined}
         placeholder="https://hackerone.com/example"
       />
       {#if errors.programUrl}<span class="mt-1 block text-xs text-red-400">{errors.programUrl}</span>{/if}
@@ -144,9 +142,8 @@
     <span class="hf-label">Scope</span>
     <textarea
       bind:value={scope}
-      class="mt-2 min-h-[120px] w-full resize-y rounded-md border bg-[var(--hf-fill)] px-3 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500/50 {errors.scope
-        ? 'border-red-500 ring-1 ring-red-500/50'
-        : 'border-zinc-600'}"
+      class="hf-input mt-2 min-h-[120px] resize-y"
+        aria-invalid={errors.scope ? 'true' : undefined}
       placeholder="*.example.com&#10;api.example.com"
     />
     {#if errors.scope}<span class="mt-1 block text-xs text-red-400">{errors.scope}</span>{/if}
@@ -156,9 +153,8 @@
     <span class="hf-label">Notes</span>
     <textarea
       bind:value={notes}
-      class="mt-2 min-h-[120px] w-full resize-y rounded-md border bg-[var(--hf-fill)] px-3 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500/50 {errors.notes
-        ? 'border-red-500 ring-1 ring-red-500/50'
-        : 'border-zinc-600'}"
+      class="hf-input mt-2 min-h-[120px] resize-y"
+        aria-invalid={errors.notes ? 'true' : undefined}
       placeholder="Program notes"
     />
     {#if errors.notes}<span class="mt-1 block text-xs text-red-400">{errors.notes}</span>{/if}
@@ -167,14 +163,14 @@
   <div class="flex flex-wrap justify-end gap-3">
     <button
       type="button"
-      class="min-h-[44px] rounded-md border border-zinc-600 bg-zinc-700 px-4 py-2.5 text-sm font-medium text-zinc-100 transition hover:bg-zinc-600"
+      class="hf-button-secondary min-h-[44px]"
       on:click={() => dispatch('cancel')}
     >
       Cancel
     </button>
     <button
       type="submit"
-      class="min-h-[44px] rounded-md bg-primary-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-primary-700 active:scale-[0.98]"
+      class="hf-button-primary min-h-[44px]"
     >
       {submitLabel}
     </button>

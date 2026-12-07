@@ -97,7 +97,7 @@
           aria-selected={activeId === tab.id}
           aria-controls="tool-panel-{tab.id}"
           id="tool-tab-{tab.id}"
-          class="flex flex-1 min-w-[140px] items-center justify-center gap-2 rounded-[12px] px-3 py-2 text-sm font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 {activeId ===
+          class="flex flex-1 min-w-[140px] items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 {activeId ===
           tab.id
             ? 'bg-primary/15 text-foreground shadow-inner-line'
             : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'}"
