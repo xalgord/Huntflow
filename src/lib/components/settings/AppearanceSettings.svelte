@@ -133,7 +133,7 @@
     top: 16px;
     width: 18px;
     height: 6px;
-    border-radius: 3px;
+    border-radius: 2px;
     background: hsl(var(--primary));
   }
 

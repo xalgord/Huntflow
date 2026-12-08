@@ -359,15 +359,17 @@
 
 <style>
   .hf-report-paper {
-    --ink: #1d1d1f;
-    --ink-2: #515154;
-    --ink-3: #86868b;
-    --rule: #d2d2d7;
-    --fill: #f5f5f7;
+    /* Geist light inks: always light, so the paper prints the same in both themes. */
+    --ink: #171717;
+    --ink-2: #4d4d4d;
+    --ink-3: #666666;
+    --rule: #ebebeb;
+    --fill: #fafafa;
+    --mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     color-scheme: light;
     background: #fff;
     color: var(--ink);
-    border-radius: 14px;
+    border-radius: 12px;
     box-shadow: var(--hf-shadow-lg);
     padding: 56px 64px;
     font-size: 13.5px;
@@ -379,12 +381,11 @@
   }
   @media (max-width: 640px) {
     .hf-report-paper {
-      padding: 28px 22px;
-      border-radius: 12px;
+      padding: 28px 20px;
     }
   }
   .hf-report-paper :global(a) {
-    color: #0066cc;
+    color: #0068d6;
     text-decoration: none;
   }
   .hf-report-cover {
@@ -392,35 +393,36 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 18px;
+    gap: 16px;
   }
   .hf-report-eyebrow {
+    font-family: var(--mono);
     font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
+    font-weight: 500;
     text-transform: uppercase;
     color: var(--ink-3);
   }
   .hf-report-title {
     font-size: 40px;
     line-height: 1.1;
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    font-weight: 600;
+    letter-spacing: -0.05em;
     margin: 0;
   }
   .hf-report-meta {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px 28px;
-    margin-top: 18px;
-    padding-top: 22px;
+    margin-top: 16px;
+    padding-top: 24px;
     border-top: 1px solid var(--rule);
   }
   .hf-report-meta dt {
+    font-family: var(--mono);
     font-size: 11px;
+    font-weight: 500;
     color: var(--ink-3);
     text-transform: uppercase;
-    letter-spacing: 0.06em;
   }
   .hf-report-meta dd {
     margin: 2px 0 0;
@@ -432,10 +434,10 @@
     margin-top: 12px;
     border: 1px solid var(--rule);
     border-radius: 999px;
-    padding: 3px 12px;
+    padding: 4px 12px;
+    font-family: var(--mono);
     font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
+    font-weight: 500;
     text-transform: uppercase;
     color: var(--ink-2);
   }
@@ -443,10 +445,10 @@
     margin-top: 40px;
   }
   .hf-report-section h2 {
-    font-size: 22px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    margin: 0 0 14px;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    margin: 0 0 16px;
   }
   .hf-report-section h3 {
     font-size: 13px;
@@ -456,7 +458,7 @@
   .hf-report-section h4 {
     font-size: 14px;
     font-weight: 600;
-    margin: 22px 0 6px;
+    margin: 24px 0 6px;
   }
   .hf-report-section p {
     margin: 0 0 10px;
@@ -468,7 +470,7 @@
     margin: 20px 0 14px;
   }
   .hf-report-tile {
-    border-radius: 10px;
+    border-radius: 8px;
     padding: 12px 12px 10px;
     background: color-mix(in srgb, var(--tile) 9%, white);
     color: var(--tile);
@@ -476,8 +478,10 @@
   .hf-report-tile-count {
     display: block;
     font-size: 26px;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
   }
   .hf-report-tile-label {
     display: block;
@@ -494,7 +498,7 @@
   .hf-report-mono,
   .hf-report-paper code,
   .hf-report-paper pre {
-    font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+    font-family: var(--mono);
     font-size: 12px;
   }
   .hf-report-scope {
@@ -520,9 +524,10 @@
     text-align: left;
     font-size: 11px;
     font-weight: 600;
+    font-family: var(--mono);
+    font-weight: 500;
     color: var(--ink-3);
     text-transform: uppercase;
-    letter-spacing: 0.05em;
     padding: 6px 8px;
     border-bottom: 1px solid var(--rule);
   }
@@ -531,8 +536,8 @@
   }
   .hf-report-table td {
     overflow-wrap: anywhere;
-    padding: 9px 8px;
-    border-bottom: 1px solid #ececf0;
+    padding: 8px;
+    border-bottom: 1px solid var(--rule);
     vertical-align: top;
   }
   .hf-report-table tr,
@@ -546,7 +551,7 @@
   .hf-report-chip {
     display: inline-block;
     border-radius: 999px;
-    padding: 1px 9px;
+    padding: 2px 8px;
     font-size: 11.5px;
     font-weight: 600;
     color: var(--chip);
@@ -554,9 +559,9 @@
     white-space: nowrap;
   }
   .hf-report-finding-title {
-    font-size: 19px !important;
-    font-weight: 700 !important;
-    letter-spacing: -0.01em;
+    font-size: 20px !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.03em;
     margin: 0 0 14px !important;
     display: flex;
     gap: 10px;
@@ -564,7 +569,8 @@
   }
   .hf-report-facts {
     background: var(--fill);
-    border-radius: 10px;
+    border-radius: 8px;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
     overflow: hidden;
   }
   .hf-report-facts th {
@@ -581,7 +587,7 @@
   }
   .hf-report-facts tr + tr th,
   .hf-report-facts tr + tr td {
-    border-top: 1px solid #e5e5ea;
+    border-top: 1px solid var(--rule);
   }
   .hf-report-prose :global(p) {
     margin: 0 0 8px;
@@ -589,7 +595,7 @@
   .hf-report-prose :global(ul),
   .hf-report-prose :global(ol) {
     margin: 0 0 8px;
-    padding-left: 22px;
+    padding-left: 24px;
   }
   .hf-report-prose :global(ul) {
     list-style: disc;
@@ -606,6 +612,7 @@
   .hf-report-prose :global(pre) {
     background: var(--fill);
     border-radius: 8px;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
     padding: 12px 14px;
     white-space: pre-wrap;
     word-break: break-all;

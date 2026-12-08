@@ -63,7 +63,7 @@
 </svelte:head>
 
 <main
-  class="flex min-h-screen items-center justify-center bg-zinc-950 px-4 text-zinc-300"
+  class="flex min-h-dvh items-center justify-center bg-zinc-950 px-4 text-zinc-300"
   aria-busy={status === 'loading' || status === 'redirecting'}
   aria-live="polite"
 >

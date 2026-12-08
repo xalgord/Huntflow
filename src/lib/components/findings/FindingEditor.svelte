@@ -262,7 +262,7 @@
       <textarea
         id="finding-title"
         rows="1"
-        class="block w-full resize-none bg-transparent text-[1.375rem] font-semibold leading-tight tracking-[-0.03em] text-zinc-50 placeholder:text-zinc-600 focus:outline-none"
+        class="-mx-2 block w-[calc(100%+1rem)] resize-none rounded-md bg-transparent px-2 py-1 text-[1.375rem] font-semibold leading-tight tracking-[-0.03em] text-zinc-50 placeholder:text-zinc-600 focus:outline-none focus-visible:[box-shadow:var(--hf-input-focus)]"
         placeholder="Untitled finding"
         maxlength="200"
         value={draft.title}
@@ -365,7 +365,7 @@
               </span>
             {/each}
             <input
-              class="min-w-[12rem] flex-1 bg-transparent py-1 font-mono text-xs text-zinc-100 placeholder:text-zinc-600 focus:outline-none"
+              class="min-w-[12rem] flex-1 rounded-md bg-transparent px-1.5 py-1 font-mono text-xs text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus-visible:[box-shadow:var(--hf-input-focus)]"
               placeholder="https://api.example.com/v1/orders/{'{id}'}"
               list="finding-asset-suggestions"
               bind:value={assetInput}

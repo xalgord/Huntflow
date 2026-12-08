@@ -133,7 +133,7 @@
     align-items: flex-start;
     gap: 0.75rem;
     width: 100%;
-    border-radius: 0.625rem;
+    border-radius: 0.75rem;
     border: 0;
     box-shadow: 0 0 0 1px hsl(var(--hf-orange-500) / 0.35);
     background-color: hsl(var(--hf-orange-500) / 0.06);
@@ -161,7 +161,7 @@
   .ev-banner__title {
     font-size: 0.8125rem;
     font-weight: 600;
-    letter-spacing: 0.005em;
+    letter-spacing: -0.01em;
     color: var(--hf-text-amber); /* amber-200 */
     margin: 0;
   }
@@ -174,7 +174,7 @@
   }
 
   .ev-banner__email {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+    font-family: 'Geist Mono Variable', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 0.78125rem;
     color: var(--hf-text-amber);
     word-break: break-all;

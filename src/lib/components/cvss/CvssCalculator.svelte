@@ -112,7 +112,7 @@
       <label class="block">
         <span class="hf-label">Vector String</span>
         <div
-          class="mt-1.5 flex items-center gap-2 rounded-xl border border-input bg-background/70 px-3 shadow-inner-line"
+          class="hf-field mt-1.5"
         >
           <input
             value={vectorString}

@@ -333,7 +333,7 @@
   {#if isLanding}
     <!-- Marketing and auth pages follow the visitor's appearance, like the
          app. Each page renders its own <main>. -->
-    <div class="relative min-h-screen text-foreground">
+    <div class="relative min-h-dvh text-foreground">
       <PageTransition name={pathname}>
         <slot />
       </PageTransition>

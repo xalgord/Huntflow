@@ -305,10 +305,6 @@
     color: hsl(var(--muted-foreground));
   }
 
-  :global(.markdown-preview .code-block__lang) {
-    letter-spacing: 0.02em;
-  }
-
   :global(.markdown-preview .code-block__copy) {
     cursor: pointer;
     border-radius: 6px;
