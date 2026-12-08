@@ -39,6 +39,7 @@
   } from 'lucide-svelte';
   import { onMount, tick } from 'svelte';
   import { get } from 'svelte/store';
+  import { setTheme } from '$lib/utils/theme';
 
   type IconComponent = typeof Search;
 
@@ -228,7 +229,7 @@
               : $settingsStore.theme === 'light'
                 ? 'system'
                 : 'dark';
-          void settingsStore.update((s) => ({ ...s, theme: next }));
+          void setTheme(next);
         }
       },
       {

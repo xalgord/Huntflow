@@ -1,5 +1,6 @@
 <script lang="ts">
   import BrandMark from '$lib/components/brand/BrandMark.svelte';
+  import ThemeSwitcher from '$lib/components/ui/ThemeSwitcher.svelte';
   import { navItems, navSections } from '$lib/components/layout/navItems';
   import { navTargets } from '$lib/utils/shortcuts';
   import { PanelLeftClose, PanelLeftOpen, X } from 'lucide-svelte';
@@ -176,6 +177,16 @@
         {/if}
       </a>
     {/each}
+    {#if rail}
+      <div class="mt-1 flex justify-center">
+        <ThemeSwitcher variant="toggle" class="h-9 w-9" />
+      </div>
+    {:else}
+      <div class="mt-2 flex items-center justify-between gap-3 px-2.5 pt-3" style="box-shadow: inset 0 1px 0 var(--hf-hairline)">
+        <span class="text-[0.8125rem] text-zinc-500">Theme</span>
+        <ThemeSwitcher />
+      </div>
+    {/if}
     {#if rail}
       <button
         type="button"

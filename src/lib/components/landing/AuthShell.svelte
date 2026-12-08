@@ -1,5 +1,6 @@
 <script lang="ts">
   import BrandMark from '$lib/components/brand/BrandMark.svelte';
+  import ThemeSwitcher from '$lib/components/ui/ThemeSwitcher.svelte';
   import { ArrowLeft } from 'lucide-svelte';
 
   export let title: string;
@@ -15,10 +16,13 @@
         <BrandMark size={22} />
         HuntFlow
       </a>
-      <a href="/" class="inline-flex items-center gap-1.5 text-[0.875rem] text-zinc-500 transition-colors hover:text-foreground">
-        <ArrowLeft size={14} aria-hidden="true" />
-        Back to home
-      </a>
+      <div class="flex items-center gap-3">
+        <ThemeSwitcher variant="toggle" class="h-8 w-8" />
+        <a href="/" class="inline-flex items-center gap-1.5 text-[0.875rem] text-zinc-500 transition-colors hover:text-foreground">
+          <ArrowLeft size={14} aria-hidden="true" />
+          Back to home
+        </a>
+      </div>
     </div>
   </header>
 
