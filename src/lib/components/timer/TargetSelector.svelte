@@ -95,7 +95,7 @@
       column with explicit w-full controls — bulletproof against any parent
       grid-template propagation.
     -->
-    <div class="flex flex-col gap-3 rounded-[10px] p-3" style="background: var(--hf-fill)">
+    <div class="flex flex-col gap-3 rounded-lg p-3" style="background: var(--hf-fill)">
       <label class="flex w-full flex-col gap-1">
         <span class="text-xs font-medium text-muted-foreground">Name</span>
         <input

@@ -103,12 +103,12 @@
         <label class="block">
           <span class="hf-label">Search</span>
           <div
-            class="mt-2 flex items-center gap-2 rounded-[14px] border border-input bg-background/70 px-3 shadow-inner-line focus-within:border-primary/60 focus-within:ring-2 focus-within:ring-primary/20"
+            class="hf-field mt-2"
           >
-            <Search size={18} class="text-muted-foreground" aria-hidden="true" />
+            <Search size={16} class="shrink-0 text-zinc-500" aria-hidden="true" />
             <input
               bind:value={query}
-              class="min-h-[44px] w-full bg-transparent text-sm text-foreground placeholder:text-muted-foreground/70 focus:outline-none"
+              class="h-10 w-full bg-transparent text-[0.875rem] text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus-visible:outline-none"
               placeholder="Search by name, payload, tag, description"
             />
           </div>
@@ -130,7 +130,7 @@
           type="button"
           role="tab"
           aria-selected={selected === 'all'}
-          class="rounded-full border px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] transition {selected === 'all' ? 'border-primary/60 bg-primary/15 text-primary' : 'border-border/60 bg-muted/30 text-muted-foreground hover:border-primary/40 hover:text-foreground'}"
+          class="hf-chip {selected === 'all' ? 'hf-chip-active' : ''}"
           on:click={() => (selected = 'all')}
         >
           All ({$payloadStore.length})
@@ -139,7 +139,7 @@
           type="button"
           role="tab"
           aria-selected={selected === 'favorites'}
-          class="rounded-full border px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] transition {selected === 'favorites' ? 'border-primary/60 bg-primary/15 text-primary' : 'border-border/60 bg-muted/30 text-muted-foreground hover:border-primary/40 hover:text-foreground'}"
+          class="hf-chip {selected === 'favorites' ? 'hf-chip-active' : ''}"
           on:click={() => (selected = 'favorites')}
         >
           Favorites ({favoriteCount})
@@ -151,7 +151,7 @@
               type="button"
               role="tab"
               aria-selected={selected === category.value}
-              class="rounded-full border px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] transition {selected === category.value ? 'border-primary/60 bg-primary/15 text-primary' : 'border-border/60 bg-muted/30 text-muted-foreground hover:border-primary/40 hover:text-foreground'}"
+              class="hf-chip {selected === category.value ? 'hf-chip-active' : ''}"
               on:click={() => (selected = category.value)}
             >
               {category.label} ({count})

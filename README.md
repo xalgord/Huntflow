@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/xalgord/huntflow/main/static/screenshots/v4/today-light.webp" alt="HuntFlow Today view" width="900" />
+  <img src="https://raw.githubusercontent.com/xalgord/huntflow/main/static/screenshots/v5/today-light.webp" alt="HuntFlow Today view" width="900" />
 </p>
 
 ## Quick start
@@ -41,7 +41,7 @@ Prefer not to install anything? [Open the web app](https://huntflow.xalgorix.com
 
 | Import scope and recon | Findings | Engagement report |
 | --- | --- | --- |
-| ![Import](https://raw.githubusercontent.com/xalgord/huntflow/main/static/screenshots/v4/import-light.webp) | ![Findings](https://raw.githubusercontent.com/xalgord/huntflow/main/static/screenshots/v4/findings-light.webp) | ![Report](https://raw.githubusercontent.com/xalgord/huntflow/main/static/screenshots/v4/report-light.webp) |
+| ![Import](https://raw.githubusercontent.com/xalgord/huntflow/main/static/screenshots/v5/import-light.webp) | ![Findings](https://raw.githubusercontent.com/xalgord/huntflow/main/static/screenshots/v5/findings-light.webp) | ![Report](https://raw.githubusercontent.com/xalgord/huntflow/main/static/screenshots/v5/report-light.webp) |
 
 ## Pipe your tools in
 

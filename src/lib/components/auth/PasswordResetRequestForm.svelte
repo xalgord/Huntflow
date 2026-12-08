@@ -120,7 +120,7 @@
 <style>
   /* Primary submit button — matches the AuthForm accent so the visual
      language stays consistent across every auth surface. Contrast of
-     `#070d0a` text on `hsl(var(--primary))` clears WCAG AAA. */
+     label colour is `--primary-foreground`, chosen per accent for AA. */
   .primary-btn {
     display: inline-flex;
     align-items: center;
@@ -128,25 +128,25 @@
     gap: 0.5rem;
     min-height: 44px;
     width: 100%;
-    border-radius: 0.5rem;
+    border-radius: 6px;
     background-color: hsl(var(--primary));
     padding: 0.625rem 1rem;
     font-size: 0.875rem;
     font-weight: 600;
-    color: #ffffff;
+    color: hsl(var(--primary-foreground));
     box-shadow: none;
     transition: background-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
     cursor: pointer;
   }
   .primary-btn:hover:not(:disabled) {
-    background-color: #c81530;
+    background-color: color-mix(in srgb, hsl(var(--primary)) 86%, hsl(var(--background)));
   }
   .primary-btn:active:not(:disabled) {
     transform: scale(0.985);
   }
   .primary-btn:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 3px hsl(var(--primary) / 0.4);
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
   }
   .primary-btn:disabled {
     cursor: not-allowed;

@@ -42,6 +42,7 @@
   import SubscriptionCard from '$lib/components/auth/SubscriptionCard.svelte';
   import SiteFooter from '$lib/components/landing/SiteFooter.svelte';
   import SiteHeader from '$lib/components/landing/SiteHeader.svelte';
+  import { reveal } from '$lib/actions/reveal';
   import { ArrowRight, Cloud, Crosshair, Github, Lock, Smartphone } from 'lucide-svelte';
   import { onMount } from 'svelte';
 
@@ -142,26 +143,29 @@
     aria-live="polite"
   >
     <span
-      class="flex h-12 w-12 items-center justify-center rounded-xl border border-primary-500/30 bg-primary-500/10 text-primary-400"
+      class="flex h-12 w-12 items-center justify-center rounded-xl text-zinc-100 shadow-border"
     >
       <Crosshair size={22} aria-hidden="true" />
     </span>
     <p class="text-sm font-medium text-zinc-200">Opening your local workspace&hellip;</p>
   </main>
 {:else}
-<div class="min-h-screen text-foreground" style="background: var(--hf-window)">
+<div class="min-h-dvh overflow-x-clip text-foreground" style="background: var(--hf-window)">
   <SiteHeader current="pricing" />
 
-  <main>
+  <main class="hf-rails">
     <!-- Hero -->
-    <section class="px-5 pb-12 pt-16 text-center sm:pb-16 sm:pt-24">
-      <p class="text-[0.9375rem] font-semibold text-primary">Pricing</p>
-      <h1 class="mx-auto mt-3 max-w-[820px] text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.03em] sm:text-[3.5rem] lg:text-[4rem]">
-        Free forever.<br />Pro when you need sync.
-      </h1>
-      <p class="mx-auto mt-6 max-w-[620px] text-[1.0625rem] leading-7 text-muted-foreground sm:text-[1.1875rem] sm:leading-8">
-        Every feature works without an account. Pro adds cloud sync and evidence backup across the devices you hunt from.
-      </p>
+    <section class="relative overflow-hidden px-5 pb-12 pt-20 text-center sm:px-12 sm:pb-16 sm:pt-28">
+      <div class="hf-grid-bg pointer-events-none absolute inset-0" aria-hidden="true"></div>
+      <div class="hf-hero-in relative">
+        <p class="font-mono text-[0.75rem] font-medium uppercase tracking-[0.02em] text-zinc-500">Pricing</p>
+        <h1 class="mx-auto mt-4 max-w-[820px] text-[2.5rem] font-semibold leading-[1.04] tracking-[-0.05em] sm:text-[3.5rem] lg:text-[4rem]">
+          Free forever.<br />Pro when you need sync.
+        </h1>
+        <p class="mx-auto mt-6 max-w-[600px] text-[1.0625rem] leading-7 text-zinc-500 sm:text-[1.25rem] sm:leading-8">
+          Every feature works without an account. Pro adds cloud sync and evidence backup across the devices you hunt from.
+        </p>
+      </div>
     </section>
 
     <!--
@@ -172,8 +176,8 @@
           an authenticated identity). `redirect=/pricing` brings them back
           here afterwards.
     -->
-    <section class="px-5 pb-20 sm:pb-28" aria-label="Plans">
-      <div class="mx-auto grid max-w-[880px] gap-5 md:grid-cols-2">
+    <section class="relative px-5 pb-20 sm:px-12 sm:pb-28" aria-label="Plans">
+      <div class="hf-hero-in mx-auto grid max-w-[880px] gap-5 md:grid-cols-2">
         <PlanCard
           name="Free"
           tagline="The whole workspace on one device. No account needed."
@@ -185,7 +189,7 @@
             <a href="/dashboard" class="hf-button-secondary h-11 w-full text-[0.9375rem]" data-testid="pricing-free-cta">
               Open HuntFlow
             </a>
-            <p class="text-center text-[0.8125rem] text-muted-foreground">Or run it locally with <code class="font-mono text-[0.9em]">npx huntflow</code></p>
+            <p class="text-center text-[0.8125rem] text-zinc-500">Or run it locally with <code class="font-mono text-[0.9em]">npx huntflow</code></p>
           </svelte:fragment>
         </PlanCard>
 
@@ -209,7 +213,7 @@
               >
                 Sign in to upgrade
               </a>
-              <p class="text-center text-[0.8125rem] text-muted-foreground">
+              <p class="text-center text-[0.8125rem] text-zinc-500">
                 New to HuntFlow? <a href="/sign-up?redirect=/pricing" class="hf-link">Create an account</a>
               </p>
             {/if}
@@ -219,35 +223,38 @@
     </section>
 
     <!-- What Pro adds -->
-    <section class="px-5 py-20 sm:py-28" style="background: var(--hf-surface)">
-      <div class="mx-auto max-w-[1024px]">
-        <h2 class="text-center text-[2.25rem] font-semibold leading-tight tracking-[-0.025em] sm:text-[3rem]">What Pro adds.</h2>
-        <p class="mx-auto mt-4 max-w-[620px] text-center text-[1.0625rem] leading-7 text-muted-foreground">
+    <section class="hf-rail-section py-20 sm:py-28">
+      <div class="mx-auto max-w-[760px] px-5 text-center sm:px-12" use:reveal>
+        <p class="font-mono text-[0.75rem] font-medium uppercase tracking-[0.02em] text-zinc-500">Pro</p>
+        <h2 class="mt-3 text-[2.25rem] font-semibold leading-[1.1] tracking-[-0.045em] sm:text-[3rem]">What Pro adds.</h2>
+        <p class="mx-auto mt-4 max-w-[600px] text-[1.0625rem] leading-7 text-zinc-500">
           Three things, no fluff. Everything else is already free.
         </p>
-        <div class="mt-12 grid gap-4 sm:grid-cols-3">
-          {#each proValues as value}
-            <article class="rounded-[18px] p-6" style="background: var(--hf-window)">
-              <svelte:component this={value.icon} size={24} strokeWidth={1.8} class="text-primary" aria-hidden="true" />
-              <h3 class="mt-4 text-[1.0625rem] font-semibold">{value.title}</h3>
-              <p class="mt-1.5 text-[0.9375rem] leading-6 text-muted-foreground">{value.body}</p>
-            </article>
-          {/each}
-        </div>
+      </div>
+      <div class="hf-value-grid mt-14 grid sm:grid-cols-3">
+        {#each proValues as value, index}
+          <article class="hf-value px-6 py-8 sm:px-10 sm:py-10" use:reveal={{ delay: index * 60 }}>
+            <span class="flex h-9 w-9 items-center justify-center rounded-lg text-zinc-100 shadow-border" style="background: var(--hf-surface)" aria-hidden="true">
+              <svelte:component this={value.icon} size={17} strokeWidth={1.9} />
+            </span>
+            <h3 class="mt-5 text-[1rem] font-semibold tracking-[-0.02em]">{value.title}</h3>
+            <p class="mt-1.5 text-[0.9375rem] leading-6 text-zinc-500">{value.body}</p>
+          </article>
+        {/each}
       </div>
     </section>
 
     <!-- Final CTA -->
-    <section class="px-5 py-24 text-center sm:py-32">
-      <div class="mx-auto max-w-[760px]">
-        <h2 class="text-[2.25rem] font-semibold leading-tight tracking-[-0.025em] sm:text-[3rem]">Start free. Upgrade any time.</h2>
-        <p class="mt-4 text-[1.0625rem] leading-7 text-muted-foreground">Open it in your browser, or run it locally with one command.</p>
-        <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <a href="/dashboard" class="hf-button-primary h-11 px-6 text-[0.9375rem]">
+    <section class="hf-rail-section px-5 py-24 text-center sm:px-12 sm:py-32">
+      <div class="mx-auto max-w-[760px]" use:reveal>
+        <h2 class="text-[2.25rem] font-semibold leading-[1.1] tracking-[-0.045em] sm:text-[3.5rem]">Start free. Upgrade any time.</h2>
+        <p class="mt-4 text-[1.0625rem] leading-7 text-zinc-500">Open it in your browser, or run it locally with one command.</p>
+        <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <a href="/dashboard" class="hf-button-primary group h-12 px-6 text-[1rem]">
             Open HuntFlow
-            <ArrowRight size={16} aria-hidden="true" />
+            <ArrowRight size={16} class="transition-transform duration-150 ease-out group-hover:translate-x-0.5" aria-hidden="true" />
           </a>
-          <a href={REPO} target="_blank" rel="noreferrer" class="hf-button-secondary h-11 px-5 text-[0.9375rem]">
+          <a href={REPO} target="_blank" rel="noreferrer" class="hf-button-secondary h-12 px-5 text-[1rem]">
             <Github size={16} aria-hidden="true" />
             View on GitHub
           </a>
@@ -259,3 +266,21 @@
   <SiteFooter />
 </div>
 {/if}
+
+<style>
+  .hf-value-grid {
+    box-shadow:
+      inset 0 1px 0 var(--hf-hairline),
+      inset 0 -1px 0 var(--hf-hairline);
+  }
+
+  .hf-value {
+    box-shadow: inset -1px 0 0 var(--hf-hairline);
+  }
+
+  @media (max-width: 639px) {
+    .hf-value {
+      box-shadow: inset 0 -1px 0 var(--hf-hairline);
+    }
+  }
+</style>

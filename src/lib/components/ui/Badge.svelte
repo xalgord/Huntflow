@@ -9,16 +9,17 @@
 
   export let variant: BadgeProps['variant'] = 'default';
 
+  // Geist badges: pill, 12px/500, tinted fill with a darker label.
   const variantClass = {
-    default: 'border border-border bg-muted text-muted-foreground',
-    success: 'border border-emerald-500/30 bg-emerald-500/10 text-emerald-300',
-    warning: 'border border-amber-500/30 bg-amber-500/10 text-amber-300',
-    danger: 'border border-destructive/30 bg-destructive/10 text-red-300',
-    info: 'border border-sky-500/30 bg-sky-500/10 text-sky-300',
-    primary: 'border border-primary/30 bg-primary/10 text-primary'
+    default: 'bg-[var(--hf-fill)] text-zinc-400',
+    success: 'bg-green-500/[0.14] text-green-400',
+    warning: 'bg-amber-500/[0.16] text-amber-400',
+    danger: 'bg-red-500/[0.14] text-red-400',
+    info: 'bg-blue-500/[0.12] text-blue-400',
+    primary: 'bg-primary/10 text-primary'
   };
 </script>
 
-<span class={cn('inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium shadow-inner-line', variantClass[variant ?? 'default'])}>
+<span class={cn('hf-badge', variantClass[variant ?? 'default'])}>
   <slot />
 </span>

@@ -62,6 +62,8 @@
     "deploy:cf": "npm run build:cf && wrangler pages deploy build --project-name=huntflow --branch main"
   },
   "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
     "@sveltejs/kit": "^2.60.1",
     "ae-cvss-calculator": "^1.0.13",
     "chart.js": "^4.4.0",

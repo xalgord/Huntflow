@@ -3,6 +3,7 @@
   import type { EvidenceGraph, EvidenceGraphEdge, EvidenceGraphNode } from '$lib/utils/evidence';
   import { forceCenter, forceCollide, forceLink, forceManyBody, forceSimulation } from 'd3-force';
   import { createEventDispatcher, onDestroy, onMount } from 'svelte';
+  import { chartTheme, onAppearanceChange } from '$lib/utils/chartTheme';
 
   export let graph: EvidenceGraph = { nodes: [], edges: [] };
   export let selectedNodeId = '';
@@ -27,13 +28,32 @@
     target: string | CanvasNode;
   }
 
-  const nodeColors: Record<string, string> = {
-    green: '#4ade80',
-    amber: '#f59e0b',
-    blue: '#38bdf8',
-    cyan: '#22d3ee',
-    violet: '#a78bfa'
-  };
+  /** Colours for the current appearance, read when the graph draws. */
+  function graphPalette() {
+    const theme = chartTheme();
+    const ink = theme.dark ? '255, 255, 255' : '0, 0, 0';
+    return {
+      nodes: {
+        green: theme.categorical[5],
+        amber: theme.categorical[3],
+        blue: theme.categorical[0],
+        cyan: theme.categorical[2],
+        violet: theme.categorical[6]
+      } as Record<string, string>,
+      neutral: theme.dark ? '#737373' : '#8f8f8f',
+      grid: theme.grid,
+      edgeProves: `rgba(${ink}, 0.55)`,
+      edge: `rgba(${ink}, 0.22)`,
+      edgeFolder: `rgba(${ink}, 0.12)`,
+      surface: theme.surface,
+      ring: `rgba(${ink}, ${theme.dark ? 0.16 : 0.1})`,
+      selectedFill: `rgba(${ink}, 0.08)`,
+      selectedStroke: theme.dark ? '#ededed' : '#171717',
+      text: theme.dark ? '#ededed' : '#171717',
+      muted: theme.text,
+      font: theme.font.family
+    };
+  }
 
   let canvas: HTMLCanvasElement;
   let context: CanvasRenderingContext2D | null = null;
@@ -276,12 +296,13 @@
 
   function draw(): void {
     if (!context) return;
+    const palette = graphPalette();
     context.clearRect(0, 0, width, height);
     context.save();
     context.translate(panX, panY);
     context.scale(zoom, zoom);
 
-    context.strokeStyle = 'rgba(74, 222, 128, 0.08)';
+    context.strokeStyle = palette.grid;
     context.lineWidth = 1 / zoom;
     for (let x = -panX / zoom - 80; x < (width - panX) / zoom + 80; x += 80) {
       context.beginPath();
@@ -305,11 +326,7 @@
       context.beginPath();
       context.moveTo(source.x, source.y);
       context.lineTo(target.x, target.y);
-      context.strokeStyle = proves
-        ? 'rgba(74, 222, 128, 0.72)'
-        : folderEdge
-          ? 'rgba(125, 211, 252, 0.34)'
-          : 'rgba(125, 211, 252, 0.48)';
+      context.strokeStyle = proves ? palette.edgeProves : folderEdge ? palette.edgeFolder : palette.edge;
       context.lineWidth = scaled(proves ? 1.15 : folderEdge ? 0.65 : 0.85);
       context.stroke();
 
@@ -326,23 +343,23 @@
       const labelX = midX + (-dy / length) * labelOffset;
       const labelY = midY + (dx / length) * labelOffset;
 
-      context.font = `650 ${labelFontSize}px Inter, ui-sans-serif, system-ui`;
+      context.font = `500 ${labelFontSize}px ${palette.font}`;
       context.textAlign = 'center';
       const edgeLabelWidth = context.measureText(label).width + scaled(11);
       const edgeLabelHeight = scaled(16);
       roundedRectPath(labelX - edgeLabelWidth / 2, labelY - edgeLabelHeight / 2, edgeLabelWidth, edgeLabelHeight, scaled(999));
-      context.fillStyle = proves ? 'rgba(20, 83, 45, 0.72)' : 'rgba(8, 47, 73, 0.68)';
+      context.fillStyle = palette.surface;
       context.fill();
-      context.strokeStyle = proves ? 'rgba(134, 239, 172, 0.42)' : 'rgba(125, 211, 252, 0.32)';
+      context.strokeStyle = palette.ring;
       context.lineWidth = 1 / zoom;
       context.stroke();
-      context.fillStyle = '#ecfeff';
+      context.fillStyle = proves ? palette.text : palette.muted;
       context.fillText(label, labelX, labelY + scaled(3));
     }
 
     for (const node of nodes) {
       const selected = node.id === selectedNodeId;
-      const color = nodeColors[node.tone] ?? '#94a3b8';
+      const color = palette.nodes[node.tone] ?? palette.neutral;
       const radius = nodeRadius(node);
       const haloRadius = radius + scaled(selected ? 6 : 3);
       const coreRadius = scaled(Math.max(5, node.size * 0.28));
@@ -355,9 +372,9 @@
 
       context.beginPath();
       context.arc(node.x, node.y, haloRadius, 0, Math.PI * 2);
-      context.fillStyle = selected ? 'rgba(74, 222, 128, 0.2)' : 'rgba(15, 23, 42, 0.92)';
+      context.fillStyle = selected ? palette.selectedFill : palette.surface;
       context.fill();
-      context.strokeStyle = selected ? '#bbf7d0' : color;
+      context.strokeStyle = selected ? palette.selectedStroke : color;
       context.lineWidth = (selected ? 2.5 : 1.5) / zoom;
       context.stroke();
 
@@ -366,21 +383,21 @@
       context.fillStyle = color;
       context.fill();
 
-      context.font = `650 ${labelFontSize}px Inter, ui-sans-serif, system-ui`;
+      context.font = `500 ${labelFontSize}px ${palette.font}`;
       context.textAlign = 'center';
       const labelWidth = Math.max(context.measureText(label).width, context.measureText(subtitle).width) + scaled(14);
       const labelHeight = scaled(28);
       roundedRectPath(node.x - labelWidth / 2, labelY - scaled(11), labelWidth, labelHeight, scaled(8));
-      context.fillStyle = 'rgba(2, 6, 23, 0.78)';
+      context.fillStyle = palette.surface;
       context.fill();
-      context.strokeStyle = 'rgba(74, 222, 128, 0.16)';
+      context.strokeStyle = palette.ring;
       context.lineWidth = 1 / zoom;
       context.stroke();
 
-      context.fillStyle = '#f8fafc';
+      context.fillStyle = palette.text;
       context.fillText(label, node.x, labelY);
-      context.font = `500 ${subtitleFontSize}px Inter, ui-sans-serif, system-ui`;
-      context.fillStyle = '#cbd5e1';
+      context.font = `400 ${subtitleFontSize}px ${palette.font}`;
+      context.fillStyle = palette.muted;
       context.fillText(subtitle, node.x, labelY + scaled(11));
     }
 
@@ -473,12 +490,15 @@
     draw();
   }
 
+  let stopWatchingAppearance: (() => void) | null = null;
   onMount(() => {
     setupCanvas();
     rebuildGraph();
+    stopWatchingAppearance = onAppearanceChange(draw);
   });
 
   onDestroy(() => {
+    stopWatchingAppearance?.();
     simulation?.stop();
     if (resizeTimer) clearTimeout(resizeTimer);
     resizeObserver?.disconnect();
@@ -497,7 +517,7 @@
     </div>
   </div>
 
-  <div class="relative h-[520px] min-h-[420px] bg-black/40">
+  <div class="relative h-[520px] min-h-[420px]" style="background: var(--hf-window); box-shadow: inset 0 1px 0 var(--hf-hairline)">
     {#if graph.nodes.length > 0}
       <canvas
         bind:this={canvas}

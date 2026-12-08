@@ -3,82 +3,96 @@
 @tailwind utilities;
 
 /*
- * HuntFlow appearance — Apple Human Interface Guidelines flavoured.
+ * HuntFlow appearance — Geist (Vercel) flavoured.
  *
  * Colour scales (`--hf-*`) are generated from tailwind.tokens.js. The
- * semantic variables below follow Apple's naming: grouped background,
- * secondary grouped background, label hierarchy, separators and fills.
+ * semantic variables below describe surfaces, labels, fills and hairlines.
+ *
+ * Principles: achromatic chrome (#171717 on white, #EDEDED on black),
+ * shadow-as-border (a 1px zero-blur ring instead of CSS borders),
+ * whisper-level elevation, Geist Sans with tight tracking on headings,
+ * and colour only where it carries meaning (status, severity, charts).
  */
 
 :root {
   color-scheme: light;
-  --radius: 0.625rem;
+  --radius: 0.5rem;
 
   /* Semantic surfaces (HSL triples) */
-  --background: 240 11% 96%; /* #F5F5F7 grouped background */
-  --foreground: 240 3% 12%; /* #1D1D1F label */
+  --background: 0 0% 98%; /* #FAFAFA page */
+  --foreground: 0 0% 9%; /* #171717 */
   --card: 0 0% 100%;
-  --card-foreground: 240 3% 12%;
+  --card-foreground: 0 0% 9%;
   --popover: 0 0% 100%;
-  --popover-foreground: 240 3% 12%;
-  --primary-foreground: 0 0% 100%;
-  --secondary: 240 6% 94%;
-  --secondary-foreground: 240 3% 12%;
-  --muted: 240 6% 94%;
-  --muted-foreground: 240 2% 44%;
-  --accent: 240 6% 93%;
-  --accent-foreground: 240 3% 12%;
-  --destructive: 3 100% 59%;
+  --popover-foreground: 0 0% 9%;
+  --secondary: 0 0% 95%;
+  --secondary-foreground: 0 0% 9%;
+  --muted: 0 0% 95%;
+  --muted-foreground: 0 0% 40%;
+  --accent: 0 0% 95%;
+  --accent-foreground: 0 0% 9%;
+  --destructive: 358 75% 59%;
   --destructive-foreground: 0 0% 100%;
-  --border: 240 6% 90%;
-  --input: 240 5% 85%;
+  --border: 0 0% 92%;
+  --input: 0 0% 92%;
 
-  /* Materials, fills, hairlines */
-  --hf-window: #f5f5f7;
-  /* Tinted text for banners and callouts (readable on light surfaces). */
-  --hf-text-red: #b4232a;
-  --hf-text-amber: #8a5300;
-  --hf-text-green: #1a7f37;
+  /* Surfaces, fills, hairlines */
+  --hf-window: #fafafa;
   --hf-surface: #ffffff;
+  --hf-surface-hover: #f7f7f7;
   --hf-surface-elevated: #ffffff;
-  --hf-sidebar: rgb(248 248 251 / 0.8);
-  --hf-toolbar: rgb(245 245 248 / 0.78);
-  --hf-material: rgb(255 255 255 / 0.88);
-  --hf-fill: rgb(118 118 128 / 0.12);
-  --hf-fill-strong: rgb(118 118 128 / 0.2);
-  --hf-fill-hover: rgb(118 118 128 / 0.16);
+  --hf-sidebar: #fafafa;
+  --hf-toolbar: rgb(250 250 250 / 0.8);
+  --hf-material: #ffffff;
+  --hf-overlay: rgb(0 0 0 / 0.14);
+  /* Tinted text for banners and callouts (readable on light surfaces). */
+  --hf-text-red: #ca2a30;
+  --hf-text-amber: #a35200;
+  --hf-text-green: #297a3a;
+  --hf-text-blue: #005ac2;
+  --hf-fill: rgb(0 0 0 / 0.05);
+  --hf-fill-hover: rgb(0 0 0 / 0.08);
+  --hf-fill-strong: rgb(0 0 0 / 0.1);
   --hf-hairline: rgb(0 0 0 / 0.08);
   --hf-hairline-strong: rgb(0 0 0 / 0.14);
-  --hf-selection: hsl(var(--primary) / 0.12);
-  --hf-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.04), 0 0 0 0.5px rgb(0 0 0 / 0.05);
-  --hf-shadow-md: 0 4px 16px rgb(0 0 0 / 0.06), 0 0 0 0.5px rgb(0 0 0 / 0.06);
-  --hf-shadow-lg: 0 12px 32px rgb(0 0 0 / 0.1), 0 0 0 0.5px rgb(0 0 0 / 0.08);
-  --hf-shadow-xl: 0 24px 64px rgb(0 0 0 / 0.18), 0 0 0 0.5px rgb(0 0 0 / 0.1);
+  --hf-selection: hsl(var(--primary) / 0.08);
 
-  /* Subtle glass. Surfaces are lightly translucent over a faint ambient
-     backdrop;
-     a specular rim (brightest top-left) and a hairline edge give each
-     pane its shape. Chrome that floats over content (toolbar, sidebar,
-     tab bar, sheets, menus) also blurs what is behind it. */
-  --hf-ambient-base: #f1f2f7;
-  --hf-ambient-a: hsl(var(--primary) / 0.07);
-  --hf-ambient-b: rgb(52 132 255 / 0.08);
-  --hf-ambient-c: rgb(160 110 255 / 0.06);
-  --hf-ambient-d: rgb(20 190 180 / 0.04);
-  --hf-glass: rgb(255 255 255 / 0.84);
-  --hf-glass-hover: rgb(255 255 255 / 0.94);
-  --hf-glass-thick: rgb(255 255 255 / 0.9);
-  --hf-glass-selected: rgb(255 255 255 / 0.92);
-  --hf-glass-rim: rgb(255 255 255 / 0.7);
-  --hf-glass-rim-soft: rgb(255 255 255 / 0.15);
-  --hf-glass-edge: rgb(20 20 60 / 0.07);
-  --hf-glass-sheen: rgb(255 255 255 / 0.5);
-  --hf-glass-shadow: 0 1px 2px rgb(20 20 60 / 0.04), 0 6px 20px -12px rgb(30 30 80 / 0.14);
-  --hf-glass-shadow-lg: 0 2px 8px rgb(20 20 60 / 0.06), 0 24px 56px -24px rgb(30 30 80 / 0.28);
-  /* Frost: how much floating chrome blurs what is behind it. */
-  --hf-glass-blur: 14px;
-  --hf-glass-blur-thin: 10px;
-  --hf-glass-saturate: 150%;
+  /* Shadow-as-border and Geist elevation */
+  --hf-ring: 0 0 0 1px rgb(0 0 0 / 0.08);
+  --hf-ring-hover: 0 0 0 1px rgb(0 0 0 / 0.16);
+  --hf-input-focus: 0 0 0 1px rgb(0 0 0 / 0.4), 0 0 0 4px rgb(0 0 0 / 0.08);
+  --hf-shadow-sm: var(--hf-ring), 0 2px 2px rgb(0 0 0 / 0.04);
+  --hf-shadow-md: var(--hf-ring), 0 2px 2px rgb(0 0 0 / 0.04), 0 8px 8px -8px rgb(0 0 0 / 0.04);
+  --hf-shadow-lg: var(--hf-ring), 0 2px 2px rgb(0 0 0 / 0.04), 0 8px 16px -4px rgb(0 0 0 / 0.04);
+  --hf-shadow-menu: var(--hf-ring), 0 1px 1px rgb(0 0 0 / 0.02), 0 4px 8px -4px rgb(0 0 0 / 0.04),
+    0 16px 24px -8px rgb(0 0 0 / 0.06);
+  --hf-shadow-modal: var(--hf-ring), 0 1px 1px rgb(0 0 0 / 0.02), 0 8px 16px -4px rgb(0 0 0 / 0.06),
+    0 24px 32px -8px rgb(0 0 0 / 0.1);
+  --hf-shadow-xl: var(--hf-shadow-modal);
+  --hf-switch-knob: #ffffff;
+
+  /* Motion */
+  --hf-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --hf-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --hf-ease-swift: cubic-bezier(0.2, 0, 0, 1);
+  --hf-duration-fast: 120ms;
+  --hf-duration: 160ms;
+  --hf-duration-slow: 240ms;
+
+  /* Former glass tokens, kept as solid aliases for older components. */
+  --hf-glass: var(--hf-surface);
+  --hf-glass-hover: var(--hf-surface-hover);
+  --hf-glass-thick: var(--hf-surface-elevated);
+  --hf-glass-selected: var(--hf-surface);
+  --hf-glass-rim: transparent;
+  --hf-glass-rim-soft: transparent;
+  --hf-glass-edge: rgb(0 0 0 / 0.16);
+  --hf-glass-sheen: transparent;
+  --hf-glass-shadow: 0 2px 2px rgb(0 0 0 / 0.04);
+  --hf-glass-shadow-lg: 0 8px 16px -4px rgb(0 0 0 / 0.06);
+  --hf-glass-blur: 8px;
+  --hf-glass-blur-thin: 8px;
+  --hf-glass-saturate: 180%;
 
   /* Legacy aliases still referenced by a few components */
   --color-bg-page: hsl(var(--background));
@@ -87,99 +101,78 @@
   --color-text-secondary: hsl(var(--muted-foreground));
   --color-border-subtle: var(--hf-hairline);
   --color-accent: hsl(var(--primary));
-  --color-link: hsl(var(--primary));
-  --commune-radius-sm: 12px;
-  --commune-radius-md: 16px;
-  --commune-motion-instant: 150ms;
+  --color-link: hsl(var(--primary-text));
+  --commune-radius-sm: 6px;
+  --commune-radius-md: 12px;
+  --commune-motion-instant: 120ms;
 }
 
 .dark {
   color-scheme: dark;
   --background: 0 0% 0%;
-  --foreground: 0 0% 100%;
-  --card: 240 3% 11%; /* #1C1C1E */
-  --card-foreground: 0 0% 100%;
-  --popover: 240 2% 15%;
-  --popover-foreground: 0 0% 100%;
-  --secondary: 240 2% 18%;
-  --secondary-foreground: 0 0% 100%;
-  --muted: 240 2% 18%;
-  --muted-foreground: 240 2% 57%;
-  --accent: 240 2% 18%;
-  --accent-foreground: 0 0% 100%;
-  --destructive: 3 100% 61%;
-  --border: 240 2% 22%;
-  --input: 240 2% 26%;
+  --foreground: 0 0% 93%; /* #EDEDED */
+  --card: 0 0% 4%; /* #0A0A0A */
+  --card-foreground: 0 0% 93%;
+  --popover: 0 0% 4%;
+  --popover-foreground: 0 0% 93%;
+  --secondary: 0 0% 10%;
+  --secondary-foreground: 0 0% 93%;
+  --muted: 0 0% 10%;
+  --muted-foreground: 0 0% 63%;
+  --accent: 0 0% 10%;
+  --accent-foreground: 0 0% 93%;
+  --destructive: 358 75% 59%;
+  --border: 0 0% 16%;
+  --input: 0 0% 18%;
 
   --hf-window: #000000;
-  --hf-text-red: #fda4af;
-  --hf-text-amber: #fde68a;
-  --hf-text-green: #bbf7d0;
-  --hf-surface: #1c1c1e;
-  --hf-surface-elevated: #2c2c2e;
-  --hf-sidebar: rgb(24 24 28 / 0.82);
-  --hf-toolbar: rgb(8 8 10 / 0.78);
-  --hf-material: rgb(36 36 40 / 0.9);
-  --hf-fill: rgb(118 118 128 / 0.24);
-  --hf-fill-strong: rgb(118 118 128 / 0.36);
-  --hf-fill-hover: rgb(118 118 128 / 0.3);
-  --hf-hairline: rgb(255 255 255 / 0.08);
-  --hf-hairline-strong: rgb(255 255 255 / 0.14);
-  --hf-selection: hsl(var(--primary) / 0.2);
-  --hf-shadow-sm: 0 0 0 0.5px rgb(255 255 255 / 0.06);
-  --hf-shadow-md: 0 8px 24px rgb(0 0 0 / 0.4), 0 0 0 0.5px rgb(255 255 255 / 0.07);
-  --hf-shadow-lg: 0 16px 40px rgb(0 0 0 / 0.5), 0 0 0 0.5px rgb(255 255 255 / 0.08);
-  --hf-shadow-xl: 0 28px 72px rgb(0 0 0 / 0.6), 0 0 0 0.5px rgb(255 255 255 / 0.1);
+  --hf-surface: #0a0a0a;
+  --hf-surface-hover: #111111;
+  --hf-surface-elevated: #0a0a0a;
+  --hf-sidebar: #000000;
+  --hf-toolbar: rgb(0 0 0 / 0.8);
+  --hf-material: #0a0a0a;
+  --hf-overlay: rgb(0 0 0 / 0.72);
+  --hf-text-red: #ff6166;
+  --hf-text-amber: #f1a10d;
+  --hf-text-green: #62c073;
+  --hf-text-blue: #52a8ff;
+  --hf-fill: rgb(255 255 255 / 0.06);
+  --hf-fill-hover: rgb(255 255 255 / 0.09);
+  --hf-fill-strong: rgb(255 255 255 / 0.13);
+  --hf-hairline: rgb(255 255 255 / 0.1);
+  --hf-hairline-strong: rgb(255 255 255 / 0.16);
+  --hf-selection: hsl(var(--primary) / 0.1);
 
-  --hf-ambient-base: #050507;
-  --hf-ambient-a: hsl(var(--primary) / 0.1);
-  --hf-ambient-b: rgb(40 100 255 / 0.08);
-  --hf-ambient-c: rgb(130 70 255 / 0.07);
-  --hf-ambient-d: rgb(0 170 160 / 0.04);
-  --hf-glass: rgb(28 28 31 / 0.84);
-  --hf-glass-hover: rgb(38 38 42 / 0.9);
-  --hf-glass-thick: rgb(36 36 40 / 0.9);
-  --hf-glass-selected: rgb(255 255 255 / 0.1);
-  --hf-glass-rim: rgb(255 255 255 / 0.14);
-  --hf-glass-rim-soft: rgb(255 255 255 / 0.03);
-  --hf-glass-edge: rgb(0 0 0 / 0.55);
-  --hf-glass-sheen: rgb(255 255 255 / 0.12);
-  --hf-glass-shadow: 0 1px 2px rgb(0 0 0 / 0.35), 0 12px 32px -14px rgb(0 0 0 / 0.7);
-  --hf-glass-shadow-lg: 0 2px 8px rgb(0 0 0 / 0.4), 0 32px 80px -24px rgb(0 0 0 / 0.85);
+  --hf-ring: 0 0 0 1px rgb(255 255 255 / 0.12);
+  --hf-ring-hover: 0 0 0 1px rgb(255 255 255 / 0.22);
+  --hf-input-focus: 0 0 0 1px rgb(255 255 255 / 0.45), 0 0 0 4px rgb(255 255 255 / 0.12);
+  --hf-shadow-sm: var(--hf-ring), 0 2px 2px rgb(0 0 0 / 0.32);
+  --hf-shadow-md: var(--hf-ring), 0 2px 2px rgb(0 0 0 / 0.32), 0 8px 8px -8px rgb(0 0 0 / 0.32);
+  --hf-shadow-lg: var(--hf-ring), 0 2px 2px rgb(0 0 0 / 0.32), 0 8px 16px -4px rgb(0 0 0 / 0.4);
+  --hf-shadow-menu: var(--hf-ring), 0 1px 1px rgb(0 0 0 / 0.2), 0 4px 8px -4px rgb(0 0 0 / 0.4),
+    0 16px 24px -8px rgb(0 0 0 / 0.5);
+  --hf-shadow-modal: var(--hf-ring), 0 1px 1px rgb(0 0 0 / 0.2), 0 8px 16px -4px rgb(0 0 0 / 0.4),
+    0 24px 32px -8px rgb(0 0 0 / 0.6);
+  --hf-switch-knob: #ededed;
+
+  --hf-glass-edge: rgb(255 255 255 / 0.22);
+  --hf-glass-shadow: 0 2px 2px rgb(0 0 0 / 0.32);
+  --hf-glass-shadow-lg: 0 8px 16px -4px rgb(0 0 0 / 0.5);
 }
 
 /* Reduce transparency — the OS accessibility setting, or the in-app
-   toggle (html[data-transparency='reduced']). Glass becomes solid,
-   blurs and the ambient backdrop switch off. */
+   toggle (html[data-transparency='reduced']). The translucent toolbar,
+   tab bar and overlays become solid and stop blurring. */
 :root[data-transparency='reduced'] {
-  --hf-glass: var(--hf-surface);
-  --hf-glass-hover: var(--hf-surface);
-  --hf-glass-thick: var(--hf-surface-elevated);
-  --hf-glass-selected: var(--hf-fill-strong);
-  --hf-glass-rim: transparent;
-  --hf-glass-rim-soft: transparent;
-  --hf-glass-sheen: transparent;
-  --hf-glass-edge: var(--hf-hairline);
-  --hf-sidebar: var(--hf-surface);
   --hf-toolbar: var(--hf-window);
-  --hf-material: var(--hf-surface-elevated);
-  --hf-ambient-base: var(--hf-window);
+  --hf-overlay: rgb(0 0 0 / 0.4);
 }
 
 @media (prefers-reduced-transparency: reduce) {
   :root {
-    --hf-glass: var(--hf-surface);
-    --hf-glass-hover: var(--hf-surface);
-    --hf-glass-thick: var(--hf-surface-elevated);
-    --hf-glass-selected: var(--hf-fill-strong);
-    --hf-glass-rim: transparent;
-    --hf-glass-rim-soft: transparent;
-    --hf-glass-sheen: transparent;
-    --hf-glass-edge: var(--hf-hairline);
-    --hf-sidebar: var(--hf-surface);
     --hf-toolbar: var(--hf-window);
-    --hf-material: var(--hf-surface-elevated);
-    --hf-ambient-base: var(--hf-window);
+    --hf-overlay: rgb(0 0 0 / 0.4);
   }
 }
 
@@ -190,53 +183,29 @@
 
   html {
     min-height: 100%;
-    background: var(--hf-ambient-base);
+    /* Keep anchored and focused content clear of the fixed top bar and,
+       on phones, the tab bar. */
+    scroll-padding-top: 4.5rem;
+    scroll-padding-bottom: 4.5rem;
+    touch-action: manipulation;
+    background: var(--hf-window);
     font-family: theme('fontFamily.sans');
-    font-feature-settings: 'cv11', 'ss01';
+    /* Geist ligatures are structural; tabular figures stay opt-in. */
+    font-feature-settings: 'liga' 1, 'calt' 1;
     -webkit-text-size-adjust: 100%;
   }
 
   body {
-    min-height: 100vh;
+    min-height: 100dvh;
     margin: 0;
-    /* Transparent so the fixed ambient layer (body::before) shows. */
-    background: transparent;
+    background: var(--hf-window);
     color: hsl(var(--foreground));
     font-size: 0.875rem;
     line-height: 1.5;
-    letter-spacing: -0.006em;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     -webkit-tap-highlight-color: transparent;
-  }
-
-  /* Ambient backdrop: soft colour fields (one follows the accent) that
-     give the glass something to refract. Fixed, static, GPU-cheap. A
-     faint grain breaks up gradient banding on large displays. */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E"),
-      radial-gradient(52vmax 40vmax at 4% -4%, var(--hf-ambient-a), transparent 70%),
-      radial-gradient(44vmax 38vmax at 98% 2%, var(--hf-ambient-b), transparent 70%),
-      radial-gradient(52vmax 42vmax at 84% 100%, var(--hf-ambient-c), transparent 70%),
-      radial-gradient(40vmax 34vmax at 14% 92%, var(--hf-ambient-d), transparent 70%),
-      var(--hf-ambient-base);
-  }
-
-  :root[data-transparency='reduced'] body::before {
-    background: var(--hf-window);
-  }
-
-  @media (prefers-reduced-transparency: reduce) {
-    body::before {
-      background: var(--hf-window);
-    }
   }
 
   html[data-font-size='small'] {
@@ -251,10 +220,16 @@
     font-size: 18px;
   }
 
+  /* Geist runs tight at display sizes and relaxes toward body text. */
   h1,
   h2,
   h3 {
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   a {
@@ -279,7 +254,7 @@
   }
 
   /* Touch-first sizing only where a finger is the pointer. Desktop gets
-     Apple-density controls. */
+     Geist-density controls. */
   @media (pointer: coarse) {
     button,
     [role='button'],
@@ -297,21 +272,19 @@
   }
 
   input[type='checkbox'],
-  input[type='radio'] {
-    accent-color: hsl(var(--primary));
-  }
-
+  input[type='radio'],
   input[type='range'] {
     accent-color: hsl(var(--primary));
   }
 
+  /* Geist focus ring: a 2px blue outline, offset from the control. */
   :focus-visible {
-    outline: 3px solid hsl(var(--ring) / 0.45);
-    outline-offset: 1px;
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
   }
 
   ::selection {
-    background: hsl(var(--primary) / 0.28);
+    background: hsl(var(--hf-blue-500) / 0.22);
   }
 
   ::placeholder {
@@ -342,107 +315,111 @@
 
 @layer components {
   .hf-shell {
-    @apply min-h-screen text-foreground;
+    @apply min-h-dvh text-foreground;
   }
 
   /* ── Materials ─────────────────────────────────────────────────────── */
-  /* Thick glass for sheets, menus and popovers. */
+  /* Menus, popovers and sheets: solid surface, ring and menu shadow. */
   .hf-material {
     background: var(--hf-material);
-    -webkit-backdrop-filter: saturate(var(--hf-glass-saturate)) blur(var(--hf-glass-blur));
-    backdrop-filter: saturate(var(--hf-glass-saturate)) blur(var(--hf-glass-blur));
   }
 
+  /* Translucent chrome (top bar, phone tab bar): Vercel's frosted header. */
   .hf-toolbar-material {
     background: var(--hf-toolbar);
-    -webkit-backdrop-filter: saturate(var(--hf-glass-saturate)) blur(var(--hf-glass-blur-thin));
-    backdrop-filter: saturate(var(--hf-glass-saturate)) blur(var(--hf-glass-blur-thin));
+    -webkit-backdrop-filter: saturate(180%) blur(8px);
+    backdrop-filter: saturate(180%) blur(8px);
   }
 
   .hf-sidebar-material {
     background: var(--hf-sidebar);
-    -webkit-backdrop-filter: saturate(var(--hf-glass-saturate)) blur(var(--hf-glass-blur));
-    backdrop-filter: saturate(var(--hf-glass-saturate)) blur(var(--hf-glass-blur));
   }
 
-  /* A glass pane: translucent fill, hairline edge, soft lift and a
-     specular rim (::after). Content panes don't blur — they sit on the
-     static ambient backdrop, so translucency alone reads as glass and
-     scrolling stays cheap. Use .hf-glass-blur for panes over content. */
+  /* Content panes: solid surface with a shadow border. */
   .hf-glass {
     position: relative;
-    background: var(--hf-glass);
-    box-shadow:
-      inset 0 1px 0 var(--hf-glass-sheen),
-      0 0 0 0.5px var(--hf-glass-edge),
-      var(--hf-glass-shadow);
+    background: var(--hf-surface);
+    box-shadow: var(--hf-shadow-sm);
   }
 
   .hf-glass-blur {
-    -webkit-backdrop-filter: saturate(var(--hf-glass-saturate)) blur(var(--hf-glass-blur));
-    backdrop-filter: saturate(var(--hf-glass-saturate)) blur(var(--hf-glass-blur));
+    /* Content panes no longer blur; kept so older markup still works. */
   }
 
   .hf-glass-elevated {
-    background: var(--hf-glass-thick);
-    box-shadow:
-      inset 0 1px 0 var(--hf-glass-sheen),
-      0 0 0 0.5px var(--hf-glass-edge),
-      var(--hf-glass-shadow-lg);
-  }
-
-  /* Specular rim: a 1px gradient ring, bright where light would catch
-     the top-left edge and fading around the pane. */
-  .hf-glass::after,
-  .hf-card::after,
-  .op-panel::after,
-  .hf-rim::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    border-radius: inherit;
-    padding: 1px;
-    pointer-events: none;
-    background: linear-gradient(
-      160deg,
-      var(--hf-glass-rim) 0%,
-      var(--hf-glass-rim-soft) 26%,
-      transparent 52%,
-      var(--hf-glass-rim-soft) 100%
-    );
-    -webkit-mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
+    background: var(--hf-surface-elevated);
+    box-shadow: var(--hf-shadow-lg);
   }
 
   .hf-rim {
     position: relative;
   }
 
-  /* Chrome that floats above content: sidebar, tab bar, sheets, menus. */
+  /* Chrome that floats above content: sheets, menus, toasts. */
   .hf-floating-pane {
-    box-shadow:
-      inset 0 1px 0 var(--hf-glass-sheen),
-      0 0 0 0.5px var(--hf-glass-edge),
-      var(--hf-glass-shadow-lg);
+    box-shadow: var(--hf-shadow-menu);
   }
 
   .hf-hairline-b {
-    box-shadow: inset 0 -0.5px 0 var(--hf-hairline-strong);
+    box-shadow: inset 0 -1px 0 var(--hf-hairline);
   }
 
   .hf-hairline-r {
-    box-shadow: inset -0.5px 0 0 var(--hf-hairline-strong);
+    box-shadow: inset -1px 0 0 var(--hf-hairline);
+  }
+
+  .hf-hairline-t {
+    box-shadow: inset 0 1px 0 var(--hf-hairline);
+  }
+
+  /* ── Overlays ──────────────────────────────────────────────────────── */
+  .hf-overlay {
+    background: var(--hf-overlay);
+    animation: fade-in var(--hf-duration) var(--hf-ease-out) both;
+  }
+
+  .hf-dialog {
+    overscroll-behavior: contain;
+    background: var(--hf-material);
+    color: hsl(var(--card-foreground));
+    border-radius: 12px;
+    box-shadow: var(--hf-shadow-modal);
+    animation: scale-in 200ms var(--hf-ease-out) both;
+  }
+
+  /* On phones a dialog rises from the bottom edge as a sheet. */
+  @media (max-width: 639px) {
+    .hf-sheet {
+      animation: sheet-up 320ms var(--hf-ease-out) both;
+    }
+  }
+
+  .hf-popover {
+    background: var(--hf-material);
+    color: hsl(var(--popover-foreground));
+    border-radius: 12px;
+    box-shadow: var(--hf-shadow-menu);
+    animation: pop-in var(--hf-duration) var(--hf-ease-out) both;
+  }
+
+  .hf-menu-item {
+    @apply flex w-full items-center gap-2.5 rounded-md px-2.5 text-left text-[0.875rem] text-zinc-200 transition-colors;
+    min-height: 2.25rem;
+  }
+
+  .hf-menu-item:hover,
+  .hf-menu-item:focus-visible,
+  .hf-menu-item[data-active='true'] {
+    background: var(--hf-fill);
+    color: hsl(var(--foreground));
+    outline: none;
   }
 
   /* ── Page scaffolding ──────────────────────────────────────────────── */
-  /* Breathing room: generous page margins, a comfortable reading width
-     and clear separation between sections (closer to the landing page). */
+  /* Gallery whitespace: generous page margins, a comfortable reading
+     width and clear separation between sections. */
   .hf-page {
-    @apply min-h-screen px-4 pb-24 pt-7 text-foreground sm:px-8 sm:pt-10 lg:px-12 xl:px-14;
+    @apply min-h-dvh px-4 pb-24 pt-8 text-foreground sm:px-8 sm:pt-10 lg:px-12 xl:px-14;
   }
 
   .hf-page-inner {
@@ -453,55 +430,52 @@
     @apply flex flex-col gap-4 pb-2 sm:flex-row sm:items-end sm:justify-between;
   }
 
-  /* Apple large titles don't carry an eyebrow above them. */
+  /* Page headers carry the title alone; the kicker would repeat it. */
   .hf-page-header .hf-eyebrow {
     display: none;
   }
 
+  /* Geist Mono kicker: the "console" voice for technical labels. */
   .hf-eyebrow {
-    @apply text-[11px] font-semibold uppercase tracking-[0.04em] text-zinc-500;
+    @apply font-mono text-[0.6875rem] font-medium uppercase tracking-[0.02em] text-zinc-500;
   }
 
   .hf-title {
-    @apply text-[1.75rem] font-bold leading-tight tracking-[-0.022em] text-foreground sm:text-[2rem];
+    @apply text-[1.75rem] font-semibold leading-9 tracking-[-0.04em] text-foreground sm:text-[2rem] sm:leading-10;
   }
 
   .hf-description {
-    @apply mt-2 max-w-2xl text-[0.875rem] leading-6 text-zinc-500;
+    @apply mt-2 max-w-2xl text-[0.9375rem] leading-6 text-zinc-500;
   }
 
   .hf-section-title {
-    @apply text-[0.9375rem] font-semibold tracking-[-0.01em] text-zinc-100;
+    @apply text-[1rem] font-semibold tracking-[-0.02em] text-zinc-100;
   }
 
-  /* ── Grouped containers ────────────────────────────────────────────── */
+  /* ── Containers ────────────────────────────────────────────────────── */
   .hf-card {
     position: relative;
-    border-radius: 18px;
-    background: var(--hf-glass);
+    border-radius: 12px;
+    background: var(--hf-surface);
     color: hsl(var(--card-foreground));
-    box-shadow:
-      inset 0 1px 0 var(--hf-glass-sheen),
-      0 0 0 0.5px var(--hf-glass-edge),
-      var(--hf-glass-shadow);
+    box-shadow: var(--hf-shadow-sm);
   }
 
   .hf-card-muted {
-    border-radius: 10px;
+    border-radius: 8px;
     background: var(--hf-fill);
     color: hsl(var(--card-foreground));
   }
 
   .hf-interactive {
-    @apply transition duration-150;
+    transition:
+      box-shadow var(--hf-duration) ease,
+      background-color var(--hf-duration) ease,
+      transform var(--hf-duration) var(--hf-ease-out);
   }
 
   .hf-interactive:hover {
-    background: var(--hf-glass-hover);
-    box-shadow:
-      inset 0 1px 0 var(--hf-glass-sheen),
-      0 0 0 0.5px var(--hf-glass-edge),
-      var(--hf-glass-shadow-lg);
+    box-shadow: var(--hf-ring-hover), 0 2px 2px rgb(0 0 0 / 0.04), 0 8px 16px -4px rgb(0 0 0 / 0.06);
   }
 
   .hf-interactive:active {
@@ -509,11 +483,15 @@
   }
 
   .hf-list {
-    @apply divide-y divide-zinc-900 overflow-hidden;
+    @apply overflow-hidden;
+  }
+
+  .hf-list > * + * {
+    border-top: 1px solid var(--hf-hairline);
   }
 
   .hf-list-row {
-    @apply flex min-h-[52px] items-center gap-4 px-5 py-3.5 text-[0.8125rem] transition-colors;
+    @apply flex min-h-[52px] items-center gap-4 px-5 py-3.5 text-[0.875rem] transition-colors duration-150;
   }
 
   /* Roomier card padding without touching every component. Phones keep
@@ -534,31 +512,39 @@
 
   a.hf-list-row:hover,
   button.hf-list-row:hover {
-    background: var(--hf-fill);
+    background: var(--hf-surface-hover);
   }
 
   /* ── Controls ──────────────────────────────────────────────────────── */
   .hf-input,
   .hf-select {
-    @apply w-full rounded-lg px-3 text-[0.8125rem] text-zinc-100 transition disabled:cursor-not-allowed disabled:opacity-50;
+    @apply w-full rounded-md px-3 text-[0.875rem] text-zinc-100 disabled:cursor-not-allowed disabled:opacity-50;
     min-height: 2.5rem;
-    padding-top: 0.5625rem;
-    padding-bottom: 0.5625rem;
-    border: 0.5px solid transparent;
-    background-color: var(--hf-fill);
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    border: 0;
+    background-color: var(--hf-surface);
+    box-shadow: var(--hf-ring);
+    transition:
+      box-shadow var(--hf-duration) ease,
+      background-color var(--hf-duration) ease;
   }
 
   .hf-input:hover,
   .hf-select:hover {
-    background-color: var(--hf-fill-hover);
+    box-shadow: var(--hf-ring-hover);
   }
 
   .hf-input:focus,
-  .hf-select:focus {
+  .hf-select:focus,
+  .hf-input:focus-visible,
+  .hf-select:focus-visible {
     outline: none;
-    border-color: hsl(var(--primary) / 0.7);
-    background-color: var(--hf-glass-thick);
-    box-shadow: 0 0 0 3.5px hsl(var(--primary) / 0.25);
+    box-shadow: var(--hf-input-focus);
+  }
+
+  .hf-input[aria-invalid='true'] {
+    box-shadow: 0 0 0 1px hsl(var(--hf-red-500)), 0 0 0 4px hsl(var(--hf-red-500) / 0.16);
   }
 
   textarea.hf-input {
@@ -569,110 +555,160 @@
     appearance: none;
     -webkit-appearance: none;
     padding-right: 2rem;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='14' viewBox='0 0 10 14' fill='none' stroke='%238E8E93' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 5l3-3 3 3M2 9l3 3 3-3'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238F8F8F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
-    background-position: right 0.65rem center;
-    background-size: 10px 14px;
+    background-position: right 0.625rem center;
+    background-size: 16px 16px;
+  }
+
+  /* A field-shaped wrapper (icon + input) that focuses as one control. */
+  .hf-field {
+    @apply flex items-center gap-2 rounded-md px-3 text-[0.875rem];
+    min-height: 2.5rem;
+    background: var(--hf-surface);
+    box-shadow: var(--hf-ring);
+    transition: box-shadow var(--hf-duration) ease;
+  }
+
+  .hf-field:hover {
+    box-shadow: var(--hf-ring-hover);
+  }
+
+  .hf-field:focus-within {
+    box-shadow: var(--hf-input-focus);
+  }
+
+  .hf-field input,
+  .hf-field textarea {
+    min-height: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    outline: none;
   }
 
   .hf-label {
-    @apply text-[0.75rem] font-medium text-zinc-500;
+    @apply text-[0.8125rem] font-medium text-zinc-500;
+  }
+
+  /* Buttons: 6px radius, 14px/500 labels, flat fills, no glow. */
+  .hf-button-primary,
+  .hf-button-secondary,
+  .hf-button-tinted,
+  .hf-button-ghost,
+  .hf-button-danger {
+    @apply inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md text-[0.875rem] font-medium disabled:pointer-events-none disabled:opacity-50;
+    min-height: 2.25rem;
+    transition:
+      background-color var(--hf-duration-fast) ease,
+      box-shadow var(--hf-duration-fast) ease,
+      color var(--hf-duration-fast) ease,
+      transform var(--hf-duration-fast) var(--hf-ease-out);
+  }
+
+  .hf-button-primary:active,
+  .hf-button-secondary:active,
+  .hf-button-tinted:active,
+  .hf-button-ghost:active,
+  .hf-button-danger:active {
+    transform: scale(0.98);
   }
 
   .hf-button-primary {
-    @apply inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] px-4 text-[0.8125rem] font-semibold transition disabled:pointer-events-none disabled:opacity-40;
-    min-height: 2.375rem;
-    /* Flat fill: no glow, gradient or coloured shadow. */
+    @apply px-4;
     background: hsl(var(--primary));
     color: hsl(var(--primary-foreground));
   }
 
   .hf-button-primary:hover {
-    filter: brightness(1.08);
-  }
-
-  .hf-button-primary:active {
-    filter: brightness(0.92);
-    transform: scale(0.98);
+    background: color-mix(in srgb, hsl(var(--primary)) 86%, hsl(var(--background)));
   }
 
   .hf-button-secondary {
-    @apply inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] px-4 text-[0.8125rem] font-medium text-zinc-100 transition disabled:pointer-events-none disabled:opacity-40;
-    min-height: 2.375rem;
-    background: var(--hf-fill);
-    box-shadow:
-      inset 0 1px 0 var(--hf-glass-sheen),
-      0 0 0 0.5px var(--hf-glass-edge);
+    @apply px-4 text-zinc-100;
+    background: var(--hf-surface);
+    box-shadow: var(--hf-ring);
   }
 
   .hf-button-secondary:hover {
-    background: var(--hf-fill-hover);
-  }
-
-  .hf-button-secondary:active {
-    background: var(--hf-fill-strong);
-    transform: scale(0.98);
+    background: var(--hf-surface-hover);
+    box-shadow: var(--hf-ring-hover);
   }
 
   .hf-button-tinted {
-    @apply inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] px-4 text-[0.8125rem] font-semibold transition disabled:pointer-events-none disabled:opacity-40;
-    min-height: 2.375rem;
-    background: hsl(var(--primary) / 0.14);
-    color: hsl(var(--primary-text));
+    @apply px-4 text-zinc-100;
+    background: var(--hf-fill);
   }
 
   .hf-button-tinted:hover {
-    background: hsl(var(--primary) / 0.2);
+    background: var(--hf-fill-hover);
   }
 
   .hf-button-ghost {
-    @apply inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] px-3 text-[0.8125rem] font-medium text-zinc-400 transition hover:text-zinc-100;
-    min-height: 2.375rem;
+    @apply px-3 text-zinc-500;
   }
 
   .hf-button-ghost:hover {
     background: var(--hf-fill);
+    color: hsl(var(--foreground));
   }
 
   .hf-button-danger {
-    @apply inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] px-4 text-[0.8125rem] font-semibold transition disabled:pointer-events-none disabled:opacity-40;
-    min-height: 2.375rem;
-    background: hsl(var(--hf-red-500) / 0.14);
-    color: hsl(var(--hf-red-400));
+    @apply px-4;
+    background: hsl(var(--hf-red-500));
+    color: #fff;
   }
 
   .hf-button-danger:hover {
-    background: hsl(var(--hf-red-500) / 0.2);
+    background: color-mix(in srgb, hsl(var(--hf-red-500)) 88%, #000);
   }
 
   .hf-link {
     color: hsl(var(--primary-text));
-    @apply font-medium transition hover:underline;
+    text-underline-offset: 3px;
+    @apply font-medium transition-colors hover:underline;
   }
 
   .hf-pill {
-    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.75rem] font-medium text-zinc-400;
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[0.75rem] font-medium text-zinc-400;
+    min-height: 1.375rem;
     background: var(--hf-fill);
   }
 
   .hf-chip {
-    @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[0.75rem] font-medium text-zinc-300 transition focus-visible:outline-none;
+    @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[0.8125rem] font-medium text-zinc-400 focus-visible:outline-none;
     min-height: 2rem;
-    background: var(--hf-fill);
+    background: var(--hf-surface);
+    box-shadow: var(--hf-ring);
+    transition:
+      background-color var(--hf-duration-fast) ease,
+      box-shadow var(--hf-duration-fast) ease,
+      color var(--hf-duration-fast) ease;
   }
 
   .hf-chip:hover {
-    background: var(--hf-fill-hover);
+    color: hsl(var(--foreground));
+    box-shadow: var(--hf-ring-hover);
+  }
+
+  .hf-chip:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
   }
 
   .hf-chip-active,
   .hf-chip-active:hover {
     background: hsl(var(--primary));
     color: hsl(var(--primary-foreground));
+    box-shadow: 0 0 0 1px hsl(var(--primary));
   }
 
   .hf-icon-button {
-    @apply inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] text-zinc-400 transition hover:text-zinc-100 disabled:cursor-not-allowed disabled:opacity-40;
+    @apply inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-zinc-500 hover:text-zinc-100 disabled:cursor-not-allowed disabled:opacity-50;
+    transition:
+      background-color var(--hf-duration-fast) ease,
+      color var(--hf-duration-fast) ease,
+      transform var(--hf-duration-fast) var(--hf-ease-out);
   }
 
   .hf-icon-button:hover {
@@ -681,22 +717,28 @@
 
   .hf-icon-button:active {
     background: var(--hf-fill-strong);
+    transform: scale(0.94);
   }
 
   .hf-kbd {
-    @apply inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded-[5px] px-1 font-sans text-[0.6875rem] font-medium text-zinc-500;
-    background: var(--hf-fill);
+    @apply inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded px-1 font-sans text-[0.6875rem] font-medium text-zinc-500;
+    background: var(--hf-surface);
+    box-shadow: var(--hf-ring);
   }
 
-  /* Segmented control (iOS UISegmentedControl / macOS NSSegmentedControl) */
+  /* Segmented control (Geist Switch). */
   .hf-segmented {
-    @apply inline-flex items-center gap-0.5 rounded-[10px] p-[3px];
+    @apply inline-flex items-center gap-0.5 rounded-lg p-[3px];
     background: var(--hf-fill);
   }
 
   .hf-segment {
-    @apply inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-[8px] px-3.5 text-[0.75rem] font-medium text-zinc-300 transition;
+    @apply inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3.5 text-[0.8125rem] font-medium text-zinc-500;
     min-height: 1.875rem;
+    transition:
+      background-color var(--hf-duration-fast) ease,
+      box-shadow var(--hf-duration-fast) ease,
+      color var(--hf-duration-fast) ease;
   }
 
   .hf-segment:hover {
@@ -705,67 +747,93 @@
 
   .hf-segment-active {
     @apply text-zinc-50;
-    background: var(--hf-glass-selected);
-    box-shadow:
-      inset 0 1px 0 var(--hf-glass-sheen),
-      0 1px 3px rgb(0 0 0 / 0.12),
-      0 0 0 0.5px var(--hf-glass-edge);
+    background: var(--hf-surface);
+    box-shadow: var(--hf-ring), 0 1px 2px rgb(0 0 0 / 0.06);
   }
 
-  .dark .hf-segment-active {
-    background: rgb(255 255 255 / 0.18);
-  }
-
-  /* iOS switch with a glass knob */
+  /* Toggle switch */
   .hf-switch {
     position: relative;
     display: inline-flex;
     flex-shrink: 0;
-    width: 2.625rem;
-    height: 1.5rem;
+    width: 2.25rem;
+    height: 1.25rem;
     min-height: 0;
     border-radius: 999px;
     background: var(--hf-fill-strong);
-    transition: background-color 200ms ease;
+    transition: background-color var(--hf-duration) ease;
   }
 
   .hf-switch--on {
-    background: hsl(var(--hf-green-500));
+    background: hsl(var(--primary));
   }
 
   .hf-switch__knob {
     position: absolute;
     top: 2px;
     left: 2px;
-    width: 1.25rem;
-    height: 1.25rem;
+    width: 1rem;
+    height: 1rem;
     border-radius: 999px;
-    background: linear-gradient(180deg, #fff, #f4f4f6);
+    background: var(--hf-switch-knob);
     box-shadow:
-      0 2px 5px rgb(0 0 0 / 0.2),
-      0 0 0 0.5px rgb(0 0 0 / 0.06),
-      inset 0 1px 0 rgb(255 255 255 / 0.9);
-    transition: transform 240ms cubic-bezier(0.32, 0.72, 0, 1);
+      0 1px 2px rgb(0 0 0 / 0.16),
+      0 0 0 0.5px rgb(0 0 0 / 0.06);
+    transition:
+      transform 200ms var(--hf-ease-out),
+      background-color var(--hf-duration) ease;
   }
 
   .hf-switch--on .hf-switch__knob {
-    transform: translateX(1.125rem);
+    transform: translateX(1rem);
+    background: hsl(var(--primary-foreground));
+  }
+
+  .hf-switch:active .hf-switch__knob {
+    transform: scale(0.92);
+  }
+
+  .hf-switch--on:active .hf-switch__knob {
+    transform: translateX(1rem) scale(0.92);
   }
 
   .hf-stat-tile {
-    @apply rounded-[12px] p-4;
+    @apply rounded-lg p-4;
     background: var(--hf-fill);
+  }
+
+  /* Geist badge: pill, 12px/500, tinted fill. */
+  .hf-badge {
+    @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 text-[0.75rem] font-medium;
+    min-height: 1.375rem;
+  }
+
+  /* Skeleton shimmer */
+  .hf-skeleton {
+    position: relative;
+    overflow: hidden;
+    border-radius: 6px;
+    background: var(--hf-fill);
+  }
+
+  .hf-skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, var(--hf-fill), transparent);
+    animation: subtle-shimmer 1.6s ease-in-out infinite;
   }
 
   /* ── Evidence toggle buttons (graph controls) ── */
   .ev-toggle {
-    @apply inline-flex cursor-pointer select-none items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium text-zinc-400 transition hover:text-zinc-100;
-    background: var(--hf-fill);
+    @apply inline-flex cursor-pointer select-none items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium text-zinc-500 transition-colors hover:text-zinc-100;
+    background: var(--hf-surface);
+    box-shadow: var(--hf-ring);
   }
 
   .ev-toggle-active {
-    background: hsl(var(--primary) / 0.14);
-    color: hsl(var(--primary-text));
+    color: hsl(var(--foreground));
+    box-shadow: var(--hf-ring-hover);
   }
 
   .ev-toggle-dot {
@@ -774,33 +842,28 @@
   }
 
   .ev-toggle-dot-on {
-    background-color: hsl(var(--primary));
+    background-color: hsl(var(--hf-blue-500));
   }
 
-  /* Former "operator" panels now render as grouped cards. */
+  /* Former "operator" panels now render as cards. */
   .op-panel {
     position: relative;
     overflow: hidden;
-    border-radius: 16px;
-    background: var(--hf-glass);
-    box-shadow:
-      inset 0 1px 0 var(--hf-glass-sheen),
-      0 0 0 0.5px var(--hf-glass-edge),
-      var(--hf-glass-shadow);
+    border-radius: 12px;
+    background: var(--hf-surface);
+    box-shadow: var(--hf-shadow-sm);
   }
 
   .op-panel-amber {
-    background:
-      linear-gradient(180deg, hsl(var(--hf-orange-500) / 0.1), transparent 60%),
-      var(--hf-glass);
+    box-shadow: 0 0 0 1px hsl(var(--hf-orange-500) / 0.35), 0 2px 2px rgb(0 0 0 / 0.04);
   }
 
   .op-kicker {
-    @apply text-[11px] font-semibold uppercase tracking-[0.04em] text-zinc-500;
+    @apply font-mono text-[0.6875rem] font-medium uppercase tracking-[0.02em] text-zinc-500;
   }
 
   .op-kicker-amber {
-    color: hsl(var(--hf-orange-400));
+    color: var(--hf-text-amber);
   }
 
   .op-mono {
@@ -811,7 +874,7 @@
   .op-radar {
     position: relative;
     aspect-ratio: 1;
-    border-radius: 16px;
+    border-radius: 12px;
     background: var(--hf-fill);
   }
 
@@ -823,8 +886,41 @@
     border-color: var(--hf-hairline);
   }
 
-  .hf-page :where(section, article, aside) {
-    animation: panel-in 280ms cubic-bezier(0.32, 0.72, 0, 1) both;
+  /* ── Page entrance ─────────────────────────────────────────────────── */
+  /* Each top-level block of a page rises into place, one after another.
+     Transform and opacity only; the global reduced-motion rule turns it
+     off. */
+  /* `backwards`, not `both`: a transform kept after the animation would
+     make every block a stacking context and trap its menus underneath
+     the next block. */
+  .hf-page-inner > * {
+    animation: panel-in 320ms var(--hf-ease-out) backwards;
+  }
+
+  .hf-page-inner > :nth-child(2) {
+    animation-delay: 30ms;
+  }
+
+  .hf-page-inner > :nth-child(3) {
+    animation-delay: 60ms;
+  }
+
+  .hf-page-inner > :nth-child(4) {
+    animation-delay: 90ms;
+  }
+
+  .hf-page-inner > :nth-child(5) {
+    animation-delay: 120ms;
+  }
+
+  .hf-page-inner > :nth-child(n + 6) {
+    animation-delay: 150ms;
+  }
+
+  /* Staggered children for lists and grids that opt in. */
+  .hf-stagger > * {
+    animation: panel-in 280ms var(--hf-ease-out) backwards;
+    animation-delay: calc(min(var(--i, 0), 10) * 24ms);
   }
 }
 
@@ -840,7 +936,7 @@
 
     .min-h-\[40px\],
     .min-h-\[38px\] {
-      min-height: 2.375rem;
+      min-height: 2.25rem;
     }
   }
 
@@ -848,15 +944,23 @@
     text-wrap: balance;
   }
 
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
   .tabular-nums {
     font-variant-numeric: tabular-nums;
+  }
+
+  .shadow-border {
+    box-shadow: var(--hf-ring);
   }
 }
 
 @keyframes panel-in {
   from {
     opacity: 0;
-    transform: translateY(4px);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
@@ -864,38 +968,303 @@
   }
 }
 
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes subtle-shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* ── Marketing surface ─────────────────────────────────────────────────── */
+/* Scroll reveal (see src/lib/actions/reveal.ts). Only elements that start
+   below the fold get data-reveal, so content never flashes. */
+[data-reveal='hidden'] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+[data-reveal='shown'] {
+  opacity: 1;
+  transition:
+    opacity 700ms var(--hf-ease-out) var(--hf-reveal-delay, 0ms),
+    transform 700ms var(--hf-ease-out) var(--hf-reveal-delay, 0ms);
+}
+
+/* Hero entrance: each child rises in turn. */
+.hf-hero-in > * {
+  animation: fade-up-in 700ms var(--hf-ease-out) backwards;
+}
+
+.hf-hero-in > :nth-child(2) {
+  animation-delay: 60ms;
+}
+
+.hf-hero-in > :nth-child(3) {
+  animation-delay: 120ms;
+}
+
+.hf-hero-in > :nth-child(4) {
+  animation-delay: 180ms;
+}
+
+.hf-hero-in > :nth-child(n + 5) {
+  animation-delay: 240ms;
+}
+
+@keyframes fade-up-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Vercel's rails: a centred column framed by hairlines, sections split by
+   rules, and a small cross where the lines meet. */
+.hf-rails {
+  position: relative;
+  margin-inline: auto;
+  max-width: 1200px;
+  box-shadow:
+    inset 1px 0 0 var(--hf-hairline),
+    inset -1px 0 0 var(--hf-hairline);
+}
+
+.hf-rail-section {
+  position: relative;
+  box-shadow: inset 0 1px 0 var(--hf-hairline);
+}
+
+.hf-rail-section::before,
+.hf-rail-section::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  z-index: 1;
+  width: 11px;
+  height: 11px;
+  background:
+    linear-gradient(hsl(var(--hf-gray-text-600)), hsl(var(--hf-gray-text-600))) center / 1px 100% no-repeat,
+    linear-gradient(hsl(var(--hf-gray-text-600)), hsl(var(--hf-gray-text-600))) center / 100% 1px no-repeat;
+  pointer-events: none;
+}
+
+.hf-rail-section::before {
+  left: -6px;
+}
+
+.hf-rail-section::after {
+  right: -6px;
+}
+
+@media (max-width: 1240px) {
+  .hf-rails {
+    box-shadow: none;
+  }
+
+  .hf-rail-section::before,
+  .hf-rail-section::after {
+    display: none;
+  }
+}
+
+/* A faint grid behind the hero, fading out toward the edges. */
+.hf-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--hf-hairline) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--hf-hairline) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
+}
+
+/* A barely-there pastel wash behind hero imagery. */
+.hf-hero-wash {
+  background:
+    radial-gradient(40% 50% at 30% 40%, hsl(var(--hf-blue-500) / 0.1), transparent 70%),
+    radial-gradient(35% 45% at 70% 45%, hsl(var(--hf-pink-500) / 0.08), transparent 70%),
+    radial-gradient(30% 40% at 50% 70%, hsl(var(--hf-orange-500) / 0.06), transparent 70%);
+  filter: blur(24px);
+}
+
+/* Workflow colours (Develop → Preview → Ship), used only for pipeline
+   steps. */
+:root {
+  --hf-develop: #0a72ef;
+  --hf-preview: #de1d8d;
+  --hf-ship: #ff5b4f;
+}
+
+.dark {
+  --hf-develop: #3291ff;
+  --hf-preview: #f75f8f;
+  --hf-ship: #ff6166;
+}
+
+/* ── Route transitions (View Transitions API) ───────────────────────────
+   The layout starts a view transition on client-side navigation. The page
+   area cross-fades while the sidebar, top bar and tab bar stay put.
+
+   The names are set only while a transition runs (html.hf-vt): a
+   view-transition-name makes its element a stacking context, which would
+   otherwise trap page-level sheets and menus beneath the top bar and tab
+   bar. */
+:root.hf-vt .hf-main {
+  view-transition-name: hf-main;
+}
+
+:root.hf-vt .hf-topbar {
+  view-transition-name: hf-topbar;
+}
+
+:root.hf-vt .hf-tabbar {
+  view-transition-name: hf-tabbar;
+}
+
+:root.hf-vt .hf-sidebar {
+  view-transition-name: hf-sidebar;
+}
+
+::view-transition-old(hf-sidebar) {
+  display: none;
+}
+
+::view-transition-new(hf-sidebar) {
+  animation: none;
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-in {
+  from {
+    opacity: 0;
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 160ms;
+  animation-timing-function: ease;
+}
+
+::view-transition-old(hf-main) {
+  animation: vt-out 100ms ease-in both;
+}
+
+::view-transition-new(hf-main) {
+  animation: vt-in 200ms var(--hf-ease-out) 40ms both;
+}
+
+::view-transition-group(hf-topbar),
+::view-transition-group(hf-tabbar) {
+  z-index: 10;
+}
+
+::view-transition-old(hf-topbar),
+::view-transition-new(hf-topbar),
+::view-transition-old(hf-tabbar),
+::view-transition-new(hf-tabbar) {
+  animation-duration: 160ms;
+}
+
+/* Where view transitions aren't supported, the page area fades in. */
+@supports not (view-transition-name: none) {
+  .hf-route {
+    animation: fade-in 160ms var(--hf-ease-out) both;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  [data-reveal='hidden'] {
+    opacity: 1;
+    transform: none;
+  }
+
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  .hf-material,
-  .hf-toolbar-material,
-  .hf-sidebar-material,
-  .hf-glass-blur {
+  .hf-toolbar-material {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
 }
 
-:root[data-transparency='reduced'] :is(.hf-material, .hf-toolbar-material, .hf-sidebar-material, .hf-glass-blur) {
+:root[data-transparency='reduced'] .hf-toolbar-material {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-}
-
-/* Phones: lighter blur keeps scrolling smooth under the floating chrome. */
-@media (max-width: 640px) {
-  :root {
-    --hf-glass-blur: 10px;
-    --hf-glass-blur-thin: 8px;
-  }
 }
 
 /* ─── Print ───────────────────────────────────────────────────────────────
@@ -911,10 +1280,6 @@
   body,
   .hf-shell {
     background: #fff !important;
-  }
-
-  body::before {
-    display: none;
   }
 
   [data-print='hide'] {

@@ -110,14 +110,11 @@
 
 <style>
   .sync-card {
-    border-radius: 16px;
+    border-radius: 12px;
     background-color: var(--hf-glass);
     padding: 1.25rem;
     color: hsl(var(--foreground));
-    box-shadow:
-      inset 0 1px 0 var(--hf-glass-sheen),
-      0 0 0 0.5px var(--hf-glass-edge),
-      var(--hf-glass-shadow);
+    box-shadow: var(--hf-shadow-sm);
     display: flex;
     flex-direction: column;
     gap: 1rem;
@@ -207,12 +204,10 @@
     gap: 0.5rem;
     min-height: 40px;
     padding: 0.5rem 1rem;
-    border-radius: 0.5rem;
+    border-radius: 6px;
     border: 0;
-    background-color: var(--hf-glass-thick);
-    box-shadow:
-      inset 0 1px 0 var(--hf-glass-sheen),
-      0 0 0 0.5px var(--hf-glass-edge);
+    background-color: var(--hf-surface);
+    box-shadow: var(--hf-ring);
     color: hsl(var(--foreground));
     font-size: 0.875rem;
     font-weight: 600;

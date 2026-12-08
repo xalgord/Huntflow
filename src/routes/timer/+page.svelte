@@ -366,11 +366,9 @@
               {#each durationOptions as option}
                 <button
                   type="button"
-                  class="h-9 min-w-[3.5rem] rounded-full px-3.5 text-[0.8125rem] font-semibold tabular-nums transition {selectedDuration ===
-                  option.value
-                    ? 'bg-primary text-primary-foreground'
-                    : 'text-zinc-300 hover:text-zinc-100'}"
-                  style={selectedDuration === option.value ? '' : 'background: var(--hf-fill)'}
+                  class="hf-chip h-9 min-w-[3.5rem] justify-center tabular-nums {selectedDuration === option.value
+                    ? 'hf-chip-active'
+                    : ''}"
                   aria-pressed={selectedDuration === option.value}
                   on:click={() => (selectedDuration = option.value)}
                 >

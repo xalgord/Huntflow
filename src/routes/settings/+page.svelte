@@ -59,14 +59,14 @@
           {#if signedIn}
             {#if isPro}
               <span
-                class="inline-flex items-center gap-1 rounded-full border border-primary/40 bg-primary/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-primary"
+                class="inline-flex items-center gap-1 rounded-full border border-primary/40 bg-primary/10 px-2 py-0.5 text-[11px] font-mono font-medium uppercase tracking-[0.02em] text-primary"
               >
                 <BadgeCheck size={11} aria-hidden="true" />
                 Pro
               </span>
             {:else}
               <span
-                class="inline-flex items-center gap-1 rounded-full border border-border bg-muted/40 px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground"
+                class="inline-flex items-center gap-1 rounded-full border border-border bg-muted/40 px-2 py-0.5 text-[11px] font-mono font-medium uppercase tracking-[0.02em] text-muted-foreground"
               >
                 Free
               </span>

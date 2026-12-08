@@ -43,7 +43,7 @@
 
 <div class="space-y-4">
   <div
-    class="flex items-start gap-2.5 rounded-[10px] p-3 text-[0.8125rem] {completeness.ready
+    class="flex items-start gap-2.5 rounded-lg p-3 text-[0.8125rem] {completeness.ready
       ? 'bg-green-500/[0.12] text-green-400'
       : 'bg-orange-500/[0.12] text-orange-400'}"
     role="status"
@@ -105,7 +105,7 @@
       : `Each field matches a box on the ${EXPORT_PLATFORMS.find((option) => option.id === platform)?.label} submission form — copy them in order.`}
   </p>
 
-  <ul class="hf-list overflow-hidden rounded-[12px]" style="background: var(--hf-fill)">
+  <ul class="hf-list overflow-hidden rounded-xl" style="background: var(--hf-fill)">
     {#each fields as field (field.id)}
       <li class="px-3.5 py-3">
         <div class="flex items-center justify-between gap-3">
@@ -128,7 +128,7 @@
               class="mt-2 max-h-64 overflow-auto whitespace-pre-wrap break-words rounded-lg p-3 font-mono text-[0.72rem] leading-5 text-zinc-200"
               style="background: var(--hf-surface)">{field.value}</pre>
           {:else}
-            <p class="mt-1 break-words text-[0.8125rem] text-zinc-100">{field.value}</p>
+            <p class="mt-1 break-words text-[0.875rem] text-zinc-100">{field.value}</p>
           {/if}
         {:else}
           <p class="mt-1 text-[0.8125rem] italic text-zinc-600">Empty</p>

@@ -123,7 +123,7 @@
 </script>
 
 <div class="flex flex-wrap items-center gap-2 border-b border-zinc-700 bg-zinc-900/40 px-3 py-2">
-  <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-500">Hunter</span>
+  <span class="text-[11px] font-mono font-medium uppercase tracking-[0.02em] text-zinc-500">Hunter</span>
 
   <button
     type="button"
@@ -174,10 +174,10 @@
   {/if}
 
   <span class="ml-auto flex flex-wrap items-center gap-1.5">
-    <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-500">Severity</span>
+    <span class="text-[11px] font-mono font-medium uppercase tracking-[0.02em] text-zinc-500">Severity</span>
     <button
       type="button"
-      class="rounded-md border px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] transition {severity ===
+      class="rounded-md border px-2 py-1 text-[11px] font-mono font-medium uppercase tracking-[0.02em] transition {severity ===
       undefined
         ? 'border-primary/60 bg-primary/15 text-primary'
         : 'border-border/60 bg-muted/30 text-muted-foreground hover:border-primary/40 hover:text-foreground'}"
@@ -188,7 +188,7 @@
     {#each severityChips as chip}
       <button
         type="button"
-        class="rounded-md border px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] transition {severity ===
+        class="rounded-md border px-2 py-1 text-[11px] font-mono font-medium uppercase tracking-[0.02em] transition {severity ===
         chip.value
           ? 'border-primary/60 bg-primary/15 text-primary'
           : 'border-border/60 bg-muted/30 text-muted-foreground hover:border-primary/40 hover:text-foreground'}"
@@ -316,7 +316,7 @@
 {#if severity && cvssVector}
   <div class="border-b border-zinc-700 bg-zinc-900/40 px-3 py-1.5 text-[11px]">
     <span class="op-mono inline-flex items-center gap-2 rounded-md border border-border/60 bg-muted/30 px-2 py-0.5 text-muted-foreground">
-  <span class="font-semibold uppercase tracking-[0.08em] {severityClass} rounded px-1.5 py-0.5"
+  <span class="font-mono font-medium uppercase tracking-[0.02em] {severityClass} rounded px-1.5 py-0.5"
         >{severity}</span
       >
       {cvssVector}

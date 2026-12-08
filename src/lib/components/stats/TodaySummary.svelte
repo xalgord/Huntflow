@@ -14,11 +14,10 @@
 </script>
 
 <section class="hf-card relative overflow-hidden p-5">
-  <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" aria-hidden="true"></div>
   <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
     <div>
       <p class="hf-eyebrow">Today</p>
-      <h2 class="mt-2 text-3xl font-semibold tracking-normal text-foreground">{formatMinutes(todayMinutes)} hunted</h2>
+      <h2 class="mt-2 text-3xl font-semibold tracking-[-0.04em] tabular-nums text-foreground">{formatMinutes(todayMinutes)} hunted</h2>
       <p class="mt-2 text-sm text-muted-foreground">{todaySessions} completed sessions today</p>
     </div>
 

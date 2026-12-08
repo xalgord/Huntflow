@@ -81,7 +81,7 @@
     gap: 1.5rem;
     height: 100%;
     padding: 2rem 1.75rem;
-    border-radius: 18px;
+    border-radius: 12px;
     background: var(--hf-surface);
     color: hsl(var(--foreground));
     box-shadow: var(--hf-shadow-sm);
@@ -95,17 +95,20 @@
   }
 
   .plan-card__label {
-    margin: 0 0 0.375rem;
-    font-size: 0.8125rem;
-    font-weight: 600;
-    color: hsl(var(--primary));
+    margin: 0 0 0.5rem;
+    font-family: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: hsl(var(--muted-foreground));
   }
 
   .plan-card__name {
     margin: 0;
     font-size: 1.5rem;
     font-weight: 600;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.04em;
     line-height: 1.2;
   }
 
@@ -124,10 +127,11 @@
   }
 
   .plan-card__price {
-    font-size: 2.5rem;
+    font-size: 3rem;
     font-weight: 600;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.05em;
     line-height: 1;
+    font-variant-numeric: tabular-nums;
   }
 
   .plan-card__period {

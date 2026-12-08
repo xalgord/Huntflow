@@ -17,6 +17,7 @@
     Tooltip
   } from 'chart.js';
   import { onDestroy, onMount } from 'svelte';
+  import { chartScales, chartTheme, onAppearanceChange } from '$lib/utils/chartTheme';
 
   export let payouts: Payout[] = [];
 
@@ -38,6 +39,14 @@
     other: 'Other'
   };
 
+  const severityByLabel: Record<string, PayoutSeverity> = {
+    Critical: 'critical',
+    High: 'high',
+    Medium: 'medium',
+    Low: 'low',
+    Informational: 'informational'
+  };
+
   const severityLabels: Record<PayoutSeverity, string> = {
     critical: 'Critical',
     high: 'High',
@@ -45,8 +54,6 @@
     low: 'Low',
     informational: 'Informational'
   };
-
-  const palette = ['#16a34a', '#0ea5e9', '#f59e0b', '#dc2626', '#8b5cf6', '#14b8a6', '#71717a'];
 
   let mode: ChartMode = 'time';
   let canvas: HTMLCanvasElement;
@@ -109,17 +116,13 @@
 
     chart?.destroy();
 
+    const theme = chartTheme();
     const commonOptions = {
       responsive: true,
       maintainAspectRatio: false,
+      animation: { duration: 400 },
       plugins: {
-        tooltip: {
-          backgroundColor: '#09090b',
-          borderColor: '#27272a',
-          borderWidth: 1,
-          titleColor: '#f1f5f9',
-          bodyColor: '#cbd5e1'
-        }
+        tooltip: theme.tooltip
       }
     };
 
@@ -133,10 +136,14 @@
             {
               label: 'Paid',
               data: entries.map(([, amount]) => amount),
-              borderColor: '#16a34a',
-              backgroundColor: 'rgba(22, 163, 74, 0.18)',
-              pointBackgroundColor: '#86efac',
-              pointBorderColor: '#052e16',
+              borderColor: theme.series,
+              backgroundColor: theme.seriesFill,
+              borderWidth: 2,
+              pointRadius: 4,
+              pointHoverRadius: 5,
+              pointBackgroundColor: theme.series,
+              pointBorderColor: theme.surface,
+              pointBorderWidth: 2,
               tension: 0.3,
               fill: true
             }
@@ -144,10 +151,7 @@
         },
         options: {
           ...commonOptions,
-          scales: {
-            x: { ticks: { color: '#94a3b8' }, grid: { display: false } },
-            y: { beginAtZero: true, ticks: { color: '#94a3b8' }, grid: { color: '#27272a' } }
-          },
+          scales: chartScales(theme),
           plugins: {
             ...commonOptions.plugins,
             legend: { display: false }
@@ -167,18 +171,16 @@
             {
               label: 'Paid',
               data: entries.map(([, amount]) => amount),
-              backgroundColor: '#0ea5e9',
-              borderRadius: 6,
-              borderSkipped: false
+              backgroundColor: theme.series,
+              borderRadius: 4,
+              borderSkipped: 'start',
+              maxBarThickness: 40
             }
           ]
         },
         options: {
           ...commonOptions,
-          scales: {
-            x: { ticks: { color: '#94a3b8' }, grid: { display: false } },
-            y: { beginAtZero: true, ticks: { color: '#94a3b8' }, grid: { color: '#27272a' } }
-          },
+          scales: chartScales(theme),
           plugins: {
             ...commonOptions.plugins,
             legend: { display: false }
@@ -197,8 +199,8 @@
           {
             label: 'Paid',
             data: entries.map(([, amount]) => amount),
-            backgroundColor: entries.map((_, index) => palette[index % palette.length]),
-            borderColor: '#09090b',
+            backgroundColor: entries.map(([label]) => theme.severity[severityByLabel[label] ?? 'informational']),
+            borderColor: theme.surface,
             borderWidth: 2
           }
         ]
@@ -211,9 +213,13 @@
           legend: {
             position: 'bottom',
             labels: {
-              color: '#cbd5e1',
-              boxWidth: 12,
-              padding: 14
+              color: theme.text,
+              font: theme.font,
+              boxWidth: 10,
+              boxHeight: 10,
+              usePointStyle: true,
+              pointStyle: 'rectRounded',
+              padding: 16
             }
           }
         }
@@ -221,8 +227,15 @@
     });
   }
 
-  onMount(render);
-  onDestroy(() => chart?.destroy());
+  let stopWatchingAppearance: (() => void) | null = null;
+  onMount(() => {
+    render();
+    stopWatchingAppearance = onAppearanceChange(render);
+  });
+  onDestroy(() => {
+    stopWatchingAppearance?.();
+    chart?.destroy();
+  });
 </script>
 
 <section class="hf-card p-4">
@@ -250,7 +263,7 @@
     {#if hasPaidData}
       <canvas bind:this={canvas}></canvas>
     {:else}
-      <div class="flex h-full items-center justify-center rounded-[10px] text-[0.8125rem] text-zinc-500" style="background: var(--hf-fill)">
+      <div class="flex h-full items-center justify-center rounded-lg text-[0.875rem] text-zinc-500" style="background: var(--hf-fill)">
         Mark a payout as paid to chart earnings.
       </div>
     {/if}

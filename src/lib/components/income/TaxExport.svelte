@@ -82,7 +82,7 @@
   <h2 class="hf-section-title">Tax Export</h2>
   <p class="mt-0.5 text-xs leading-5 text-zinc-500">A CSV of paid payouts — date, program, amount and platform — for your accountant.</p>
 
-  <dl class="hf-list mt-4 overflow-hidden rounded-[10px]" style="background: var(--hf-fill)">
+  <dl class="hf-list mt-4 overflow-hidden rounded-lg" style="background: var(--hf-fill)">
     <div class="flex items-center justify-between px-3 py-2.5 text-[0.8125rem]">
       <dt class="text-zinc-400">Tax year</dt>
       <dd>

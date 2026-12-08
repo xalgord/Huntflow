@@ -269,7 +269,7 @@
                   <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full {severityDot[finding.severity]}" aria-hidden="true"></span>
                   <span class="min-w-0 flex-1">
                     <span class="flex items-baseline gap-2">
-                      <span class="min-w-0 flex-1 truncate text-[0.8125rem] font-semibold text-zinc-100">
+                      <span class="min-w-0 flex-1 truncate text-[0.875rem] font-semibold text-zinc-100">
                         {finding.title || 'Untitled finding'}
                       </span>
                       <span class="shrink-0 text-[0.6875rem] text-zinc-500">{formatRelativeDate(finding.updatedAt)}</span>
@@ -297,7 +297,7 @@
     <!-- Detail column -->
     <section class="min-h-0 {mobileDetail ? 'block' : 'hidden lg:block'}" aria-label="Finding detail">
       {#if selected}
-        <div class="hf-card h-full overflow-hidden lg:my-2 lg:mr-2 lg:h-[calc(100%-1rem)] lg:rounded-[20px]">
+        <div class="hf-card h-full overflow-hidden lg:my-2 lg:mr-2 lg:h-[calc(100%-1rem)] lg:rounded-xl">
           <FindingEditor
             finding={selected}
             programs={$targetStore}

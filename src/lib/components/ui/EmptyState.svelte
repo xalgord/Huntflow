@@ -23,15 +23,15 @@
   const dispatch = createEventDispatcher<{ action: void }>();
 </script>
 
-<section class="rounded-lg border border-zinc-700 bg-zinc-800 p-8 text-center shadow-sm dark:border-zinc-700 dark:bg-zinc-800">
+<section class="hf-card p-10 text-center">
   {#if icon}
-    <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-lg bg-zinc-900 text-zinc-600 dark:bg-zinc-900 dark:text-zinc-600">
-      <svelte:component this={icon} size={48} aria-hidden="true" />
+    <div class="mx-auto flex h-10 w-10 items-center justify-center rounded-lg text-zinc-500 shadow-border">
+      <svelte:component this={icon} size={20} aria-hidden="true" />
     </div>
   {/if}
-  <h2 class="mt-4 text-lg font-semibold text-zinc-300 dark:text-zinc-300">{title}</h2>
+  <h2 class="mt-4 text-[1rem] font-semibold tracking-[-0.02em] text-zinc-100">{title}</h2>
   {#if description}
-    <p class="mt-2 text-sm text-zinc-500 dark:text-zinc-500">{description}</p>
+    <p class="mx-auto mt-1.5 max-w-sm text-[0.875rem] leading-6 text-zinc-500">{description}</p>
   {/if}
   {#if actionLabel}
     <div class="mt-5">

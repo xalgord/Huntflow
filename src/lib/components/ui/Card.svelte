@@ -14,15 +14,12 @@
   export let disabled = false;
 
   const variantClass = {
-    standard: 'hf-glass p-4 text-card-foreground',
-    interactive:
-      'hf-glass hf-interactive cursor-pointer p-4 text-card-foreground hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99]',
-    feature: 'hf-glass hf-glass-elevated p-6 text-card-foreground'
+    standard: 'hf-card p-4',
+    interactive: 'hf-card hf-interactive cursor-pointer p-4',
+    feature: 'hf-card hf-glass-elevated p-6'
   };
 
   $: classes = cn(
-    variant === 'feature' ? 'rounded-[20px]' : 'rounded-2xl',
-    'transition duration-200',
     variantClass[variant ?? 'standard'],
     disabled && 'pointer-events-none opacity-60'
   );

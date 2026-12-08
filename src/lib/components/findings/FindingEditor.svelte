@@ -211,7 +211,7 @@
 
 <div class="flex h-full flex-col">
   <!-- Editor toolbar -->
-  <div class="flex flex-wrap items-center gap-2 border-b-[0.5px] border-zinc-800 px-4 py-2.5 sm:px-5">
+  <div class="flex flex-wrap items-center gap-2 border-b border-zinc-800 px-4 py-2.5 sm:px-5">
     <button type="button" class="hf-icon-button -ml-1 lg:hidden" aria-label="Back to findings" on:click={() => dispatch('back')}>
       <ChevronLeft size={18} aria-hidden="true" />
     </button>
@@ -262,7 +262,7 @@
       <textarea
         id="finding-title"
         rows="1"
-        class="block w-full resize-none bg-transparent text-[1.375rem] font-bold leading-tight tracking-[-0.015em] text-zinc-50 placeholder:text-zinc-600 focus:outline-none"
+        class="block w-full resize-none bg-transparent text-[1.375rem] font-semibold leading-tight tracking-[-0.03em] text-zinc-50 placeholder:text-zinc-600 focus:outline-none"
         placeholder="Untitled finding"
         maxlength="200"
         value={draft.title}
@@ -273,7 +273,7 @@
       </p>
 
       {#if similar.length > 0}
-        <div class="mt-4 rounded-[10px] bg-orange-500/[0.12] p-3 text-[0.8125rem] text-orange-400" role="status">
+        <div class="mt-4 rounded-lg bg-orange-500/[0.12] p-3 text-[0.8125rem] text-orange-400" role="status">
           <p class="flex items-center gap-2 font-semibold"><AlertTriangle size={15} aria-hidden="true" /> Possible duplicate</p>
           <ul class="mt-1.5 space-y-1">
             {#each similar as match (match.finding.id)}
@@ -396,7 +396,7 @@
       <div class="mt-5 space-y-5">
         {#each sections as section (section.key)}
           <section>
-            <label for={`finding-${section.key}`} class="block text-[0.8125rem] font-semibold text-zinc-100">{section.label}</label>
+            <label for={`finding-${section.key}`} class="block text-[0.875rem] font-semibold text-zinc-100">{section.label}</label>
             <p class="mb-1.5 text-xs text-zinc-500">{section.hint}</p>
             <AutoTextarea
               id={`finding-${section.key}`}
@@ -412,7 +412,7 @@
         <section>
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <p class="text-[0.8125rem] font-semibold text-zinc-100">Evidence</p>
+              <p class="text-[0.875rem] font-semibold text-zinc-100">Evidence</p>
               <p class="text-xs text-zinc-500">Requests are embedded in the report; attach screenshots on the platform too.</p>
             </div>
             <div class="flex gap-1.5">
@@ -431,13 +431,13 @@
                 </button>
                 {#if attachOpen}
                   <div class="fixed inset-0 z-30" role="presentation" on:click={() => (attachOpen = false)}></div>
-                  <ul class="hf-material hf-floating-pane absolute right-0 z-40 mt-1 max-h-72 w-72 overflow-y-auto rounded-[14px] p-1" role="menu">
+                  <ul class="hf-popover absolute right-0 z-40 mt-1.5 max-h-72 w-72 overflow-y-auto p-1.5" style="transform-origin: top right" role="menu">
                     {#each attachableEvidence as asset (asset.id)}
                       <li>
                         <button
                           type="button"
                           role="menuitem"
-                          class="flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-[0.8125rem] text-zinc-100 hover:bg-primary hover:text-white"
+                          class="hf-menu-item"
                           on:click={() => attachEvidence(asset.id)}
                         >
                           <span class="truncate">{asset.title}</span>
@@ -468,7 +468,7 @@
           {/if}
 
           {#if attachedEvidence.length > 0}
-            <ul class="hf-list mt-2 overflow-hidden rounded-[10px]" style="background: var(--hf-fill)">
+            <ul class="hf-list mt-2 overflow-hidden rounded-lg" style="background: var(--hf-fill)">
               {#each attachedEvidence as asset (asset.id)}
                 <li class="flex items-center gap-2.5 px-3 py-2">
                   {#if asset.kind === 'http-exchange'}
@@ -478,7 +478,7 @@
                   {:else}
                     <Paperclip size={14} class="shrink-0 text-zinc-500" aria-hidden="true" />
                   {/if}
-                  <span class="min-w-0 flex-1 truncate text-[0.8125rem] text-zinc-100">{asset.title}</span>
+                  <span class="min-w-0 flex-1 truncate text-[0.875rem] text-zinc-100">{asset.title}</span>
                   {#if asset.httpExchange?.statusCode}
                     <span class="font-mono text-[0.6875rem] text-zinc-500">{asset.httpExchange.statusCode}</span>
                   {/if}
@@ -492,7 +492,7 @@
         </section>
 
         <section>
-          <p class="text-[0.8125rem] font-semibold text-zinc-100">CVSS</p>
+          <p class="text-[0.875rem] font-semibold text-zinc-100">CVSS</p>
           <p class="mb-2 text-xs text-zinc-500">Picking metrics updates the severity above.</p>
           <div class="hf-card-muted p-3.5">
             <CvssPanel
@@ -560,7 +560,7 @@
 
         {#if linkedPayouts.length > 0}
           <section>
-            <p class="mb-1.5 text-[0.8125rem] font-semibold text-zinc-100">Payouts</p>
+            <p class="mb-1.5 text-[0.875rem] font-semibold text-zinc-100">Payouts</p>
             <ul class="hf-card-muted hf-list overflow-hidden">
               {#each linkedPayouts as payout (payout.id)}
                 <li class="flex items-center justify-between px-3.5 py-2.5 text-[0.8125rem]">
@@ -573,12 +573,12 @@
         {/if}
 
         <section>
-          <p class="mb-1.5 text-[0.8125rem] font-semibold text-zinc-100">Timeline</p>
+          <p class="mb-1.5 text-[0.875rem] font-semibold text-zinc-100">Timeline</p>
           <ol class="relative ml-2 space-y-3 border-l-[1.5px] border-zinc-800 pl-4">
             {#each [...(draft.timeline ?? [])].reverse() as entry (entry.id)}
               <li class="relative">
                 <span class="absolute -left-[1.3rem] top-1 h-2.5 w-2.5 rounded-full {isClosed && entry === draft.timeline[draft.timeline.length - 1] ? 'bg-zinc-500' : 'bg-primary'}"></span>
-                <p class="text-[0.8125rem] font-medium text-zinc-100">{STATUS_LABELS[entry.status]}</p>
+                <p class="text-[0.875rem] font-medium text-zinc-100">{STATUS_LABELS[entry.status]}</p>
                 <p class="text-xs text-zinc-500">{new Date(entry.at).toLocaleString()}{entry.note ? ` · ${entry.note}` : ''}</p>
               </li>
             {:else}
@@ -588,7 +588,7 @@
         </section>
 
         <section>
-          <label for="finding-notes" class="block text-[0.8125rem] font-semibold text-zinc-100">Private notes</label>
+          <label for="finding-notes" class="block text-[0.875rem] font-semibold text-zinc-100">Private notes</label>
           <p class="mb-1.5 text-xs text-zinc-500">Triage conversations, follow-ups, payout negotiations. Never exported.</p>
           <AutoTextarea
             id="finding-notes"

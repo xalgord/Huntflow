@@ -107,7 +107,7 @@
     />
     <span class="flex min-w-0 flex-col justify-center pr-2 py-1">
       <span class="truncate text-xs font-medium text-zinc-100">{title}</span>
-      <span class="text-[10px] uppercase tracking-wide text-zinc-500">screenshot</span>
+      <span class="text-[11px] font-mono uppercase tracking-[0.02em] text-zinc-500">screenshot</span>
     </span>
   </a>
 {:else}
@@ -120,7 +120,7 @@
     </span>
     <span class="flex min-w-0 flex-col">
       <span class="max-w-[14rem] truncate text-xs font-medium text-zinc-100">{title}</span>
-      <span class="text-[10px] uppercase tracking-wide text-zinc-500">{kind.replace('-', ' ')}</span>
+      <span class="text-[11px] font-mono uppercase tracking-[0.02em] text-zinc-500">{kind.replace('-', ' ')}</span>
     </span>
   </a>
 {/if}

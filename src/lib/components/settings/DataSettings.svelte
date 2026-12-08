@@ -208,7 +208,7 @@
     <span class="shrink-0 text-xs tabular-nums text-zinc-500">{storageText}</span>
   </div>
 
-  <ul class="hf-list border-t-[0.5px] border-zinc-900">
+  <ul class="hf-list border-t border-zinc-900">
     <li class="hf-list-row flex-wrap justify-between gap-y-2">
       <span class="flex items-center gap-2.5">
         <Download size={17} class="text-blue-500" aria-hidden="true" />
@@ -282,7 +282,7 @@
 
   {#if importStatus || importError || demoStatus || demoError || tourStatus}
     <p
-      class="border-t-[0.5px] border-zinc-900 px-4 py-2.5 text-xs {importError || demoError ? 'text-red-500' : 'text-green-600 dark:text-green-400'}"
+      class="border-t border-zinc-900 px-4 py-2.5 text-xs {importError || demoError ? 'text-red-500' : 'text-green-600 dark:text-green-400'}"
       role="status"
     >
       {importError || demoError || importStatus || demoStatus || tourStatus}

@@ -324,14 +324,11 @@
   /* on the same surface so the avatar reads as a single composition.        */
   /* ----------------------------------------------------------------------- */
   .profile-card {
-    border-radius: 16px;
+    border-radius: 12px;
     background-color: var(--hf-glass);
     padding: 1.25rem;
     color: hsl(var(--foreground)); /* zinc-50 */
-    box-shadow:
-      inset 0 1px 0 var(--hf-glass-sheen),
-      0 0 0 0.5px var(--hf-glass-edge),
-      var(--hf-glass-shadow);
+    box-shadow: var(--hf-shadow-sm);
     display: flex;
     flex-direction: column;
     gap: 1rem;
@@ -382,7 +379,8 @@
     border-radius: 9999px;
     overflow: hidden;
     background-color: var(--hf-hairline-strong); /* zinc-800 */
-    border: 1px solid var(--hf-hairline-strong); /* zinc-700 */
+    border: 0;
+    box-shadow: var(--hf-ring);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -470,8 +468,9 @@
     gap: 0.375rem;
     min-height: 32px;
     padding: 0.25rem 0.625rem;
-    border-radius: 0.5rem;
-    border: 1px solid var(--hf-hairline-strong);
+    border-radius: 6px;
+    border: 0;
+    box-shadow: var(--hf-ring);
     background-color: transparent;
     color: hsl(var(--foreground) / 0.85); /* zinc-300 */
     font-size: 0.8125rem;
@@ -482,8 +481,8 @@
   }
 
   .icon-btn:hover:not(:disabled) {
-    border-color: var(--hf-hairline-strong);
-    background-color: var(--hf-surface-elevated);
+    box-shadow: var(--hf-ring-hover);
+    background-color: var(--hf-surface-hover);
     color: hsl(var(--foreground));
   }
 
@@ -492,9 +491,8 @@
   }
 
   .icon-btn:focus-visible {
-    outline: none;
-    border-color: hsl(var(--primary));
-    box-shadow: 0 0 0 2px rgba(225, 29, 52, 0.35);
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
   }
 
   .icon-btn:disabled {
@@ -509,10 +507,10 @@
     gap: 0.375rem;
     min-height: 36px;
     padding: 0.375rem 0.875rem;
-    border-radius: 0.5rem;
+    border-radius: 6px;
     border: 1px solid transparent;
     background-color: hsl(var(--primary));
-    color: #ffffff;
+    color: hsl(var(--primary-foreground));
     font-size: 0.8125rem;
     font-weight: 600;
     cursor: pointer;
@@ -522,7 +520,7 @@
   }
 
   .primary-btn:hover:not(:disabled) {
-    background-color: #c81530;
+    background-color: color-mix(in srgb, hsl(var(--primary)) 86%, hsl(var(--background)));
   }
 
   .primary-btn:active:not(:disabled) {
@@ -530,8 +528,8 @@
   }
 
   .primary-btn:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 3px hsl(var(--primary) / 0.4);
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
   }
 
   .primary-btn:disabled {
@@ -547,9 +545,10 @@
     gap: 0.375rem;
     min-height: 36px;
     padding: 0.375rem 0.875rem;
-    border-radius: 0.5rem;
-    border: 1px solid var(--hf-hairline-strong);
-    background-color: var(--hf-glass-thick);
+    border-radius: 6px;
+    border: 0;
+    box-shadow: var(--hf-ring);
+    background-color: var(--hf-surface);
     color: hsl(var(--foreground) / 0.85);
     font-size: 0.8125rem;
     font-weight: 500;
@@ -559,8 +558,8 @@
   }
 
   .secondary-btn:hover:not(:disabled) {
-    border-color: var(--hf-hairline-strong);
-    background-color: var(--hf-surface-elevated);
+    box-shadow: var(--hf-ring-hover);
+    background-color: var(--hf-surface-hover);
     color: hsl(var(--foreground));
   }
 
@@ -569,9 +568,8 @@
   }
 
   .secondary-btn:focus-visible {
-    outline: none;
-    border-color: hsl(var(--primary));
-    box-shadow: 0 0 0 2px rgba(225, 29, 52, 0.35);
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
   }
 
   .secondary-btn:disabled {
@@ -598,20 +596,23 @@
   }
 
   .chip--ok {
-    background-color: rgba(34, 197, 94, 0.12); /* green-500 @ 12% */
-    border: 1px solid rgba(74, 222, 128, 0.35); /* green-400 @ 35% */
+    background-color: hsl(var(--hf-green-500) / 0.1);
+    border: 0;
+    box-shadow: 0 0 0 1px hsl(var(--hf-green-500) / 0.3);
     color: var(--hf-text-red); /* green-200 */
   }
 
   .chip--warn {
-    background-color: rgba(251, 191, 36, 0.14); /* amber-400 @ 14% */
-    border: 1px solid rgba(251, 191, 36, 0.45);
+    background-color: hsl(var(--hf-orange-500) / 0.1);
+    border: 0;
+    box-shadow: 0 0 0 1px hsl(var(--hf-orange-500) / 0.4);
     color: var(--hf-text-amber); /* amber-200 */
   }
 
   .chip--neutral {
     background-color: var(--hf-hairline-strong); /* zinc-700 @ 45% */
-    border: 1px solid var(--hf-hairline-strong);
+    border: 0;
+    box-shadow: var(--hf-ring);
     color: hsl(var(--foreground));
   }
 

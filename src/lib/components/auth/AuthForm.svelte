@@ -187,7 +187,7 @@
 
   <div class="flex items-center gap-3">
     <span class="h-px flex-1 bg-zinc-800" aria-hidden="true"></span>
-    <span class="text-[11px] uppercase tracking-wider text-zinc-500">or with email</span>
+    <span class="text-[11px] font-mono uppercase tracking-[0.02em] text-zinc-500">or with email</span>
     <span class="h-px flex-1 bg-zinc-800" aria-hidden="true"></span>
   </div>
 
@@ -292,28 +292,27 @@
     gap: 0.5rem;
     min-height: 44px;
     width: 100%;
-    border-radius: 0.5rem;
-    border: 1px solid var(--hf-hairline-strong); /* zinc-800 */
-    background-color: var(--hf-glass-thick);
+    border-radius: 6px;
+    border: 0;
+    box-shadow: var(--hf-ring);
+    background-color: var(--hf-surface);
     padding: 0.625rem 1rem;
     font-size: 0.875rem;
     font-weight: 500;
     color: hsl(var(--foreground)); /* zinc-50 */
-    box-shadow: inset 0 1px 0 var(--hf-hairline);
     transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
     cursor: pointer;
   }
   .oauth-btn:hover:not(:disabled) {
-    border-color: var(--hf-hairline-strong); /* zinc-700 */
-    background-color: var(--hf-surface-elevated);
+    box-shadow: var(--hf-ring-hover);
+    background-color: var(--hf-surface-hover);
   }
   .oauth-btn:active:not(:disabled) {
     transform: scale(0.985);
   }
   .oauth-btn:focus-visible {
-    outline: none;
-    border-color: hsl(var(--primary));
-    box-shadow: 0 0 0 2px rgba(225, 29, 52, 0.35);
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
   }
   .oauth-btn:disabled {
     cursor: not-allowed;
@@ -321,7 +320,7 @@
   }
 
   /* Primary submit button — saturated green that matches the agreed
-     accent. Contrast of `#070d0a` text on `hsl(var(--primary))` is ~13:1, well
+     accent. Label colour is `--primary-foreground`, chosen per accent for AA
      past WCAG AAA. */
   .primary-btn {
     display: inline-flex;
@@ -330,25 +329,25 @@
     gap: 0.5rem;
     min-height: 44px;
     width: 100%;
-    border-radius: 0.5rem;
+    border-radius: 6px;
     background-color: hsl(var(--primary));
     padding: 0.625rem 1rem;
     font-size: 0.875rem;
     font-weight: 600;
-    color: #ffffff;
+    color: hsl(var(--primary-foreground));
     box-shadow: none;
     transition: background-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
     cursor: pointer;
   }
   .primary-btn:hover:not(:disabled) {
-    background-color: #c81530;
+    background-color: color-mix(in srgb, hsl(var(--primary)) 86%, hsl(var(--background)));
   }
   .primary-btn:active:not(:disabled) {
     transform: scale(0.985);
   }
   .primary-btn:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 3px hsl(var(--primary) / 0.4);
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
   }
   .primary-btn:disabled {
     cursor: not-allowed;

@@ -70,11 +70,11 @@
       <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_180px_180px_180px]">
         <label class="block">
           <span class="hf-label">Search</span>
-          <div class="mt-2 flex items-center gap-2 rounded-md border border-zinc-600 bg-[var(--hf-fill)] px-3 focus-within:border-primary-500 focus-within:ring-1 focus-within:ring-primary-500/50">
-            <Search size={18} class="text-zinc-500" aria-hidden="true" />
+          <div class="hf-field mt-2">
+            <Search size={16} class="shrink-0 text-zinc-500" aria-hidden="true" />
             <input
               bind:value={query}
-              class="min-h-[44px] w-full bg-transparent text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-none"
+              class="h-10 w-full bg-transparent text-[0.875rem] text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus-visible:outline-none"
               placeholder="Search notes, content, tags"
             />
           </div>

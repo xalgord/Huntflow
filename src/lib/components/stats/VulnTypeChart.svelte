@@ -10,6 +10,7 @@
     Tooltip
   } from 'chart.js';
   import { onDestroy, onMount } from 'svelte';
+  import { chartScales, chartTheme, onAppearanceChange } from '$lib/utils/chartTheme';
 
   export let byVulnType: Record<string, number> = {};
   export let templates: NoteTemplate[] = [];
@@ -29,6 +30,7 @@
 
     const entries = Object.entries(byVulnType).sort((a, b) => b[1] - a[1]).slice(0, 8);
     chart?.destroy();
+    const theme = chartTheme();
     chart = new Chart(canvas, {
       type: 'bar',
       data: {
@@ -37,35 +39,34 @@
           {
             label: 'Sessions',
             data: entries.map(([, count]) => count),
-            backgroundColor: '#16a34a',
-            borderRadius: 6,
-            borderSkipped: false
+            backgroundColor: theme.series,
+            borderRadius: 4,
+            borderSkipped: 'start',
+            maxBarThickness: 40
           }
         ]
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        scales: {
-          x: { ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } },
-          y: { beginAtZero: true, ticks: { color: '#94a3b8', precision: 0 }, grid: { color: '#1e293b' } }
-        },
+        scales: chartScales(theme, { precision: 0 }),
         plugins: {
           legend: { display: false },
-          tooltip: {
-            backgroundColor: '#020617',
-            borderColor: '#334155',
-            borderWidth: 1,
-            titleColor: '#f1f5f9',
-            bodyColor: '#cbd5e1'
-          }
+          tooltip: theme.tooltip
         }
       }
     });
   }
 
-  onMount(render);
-  onDestroy(() => chart?.destroy());
+  let stopWatchingAppearance: (() => void) | null = null;
+  onMount(() => {
+    render();
+    stopWatchingAppearance = onAppearanceChange(render);
+  });
+  onDestroy(() => {
+    stopWatchingAppearance?.();
+    chart?.destroy();
+  });
 
   $: chartKey = JSON.stringify({
     byVulnType,
@@ -75,13 +76,13 @@
 </script>
 
 <section class="hf-card p-4">
-  <h2 class="text-lg font-semibold text-zinc-100">Vulnerability Types</h2>
-  <p class="mt-1 text-sm text-zinc-400">Completed sessions by selected template.</p>
+  <h2 class="text-lg font-semibold tracking-[-0.02em] text-zinc-100">Vulnerability Types</h2>
+  <p class="mt-1 text-sm text-zinc-500">Completed sessions by selected template.</p>
   <div class="mt-4 h-72">
     {#if Object.keys(byVulnType).length > 0}
       <canvas bind:this={canvas}></canvas>
     {:else}
-      <div class="flex h-full items-center justify-center rounded-lg border border-dashed border-zinc-700 bg-zinc-900 text-sm text-zinc-500">
+      <div class="flex h-full items-center justify-center rounded-lg text-sm text-zinc-500" style="background: var(--hf-fill)">
         Complete sessions with templates to populate this chart.
       </div>
     {/if}

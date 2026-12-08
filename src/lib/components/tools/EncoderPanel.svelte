@@ -133,7 +133,7 @@
   </label>
 
   <div class="grid gap-3 md:grid-cols-2">
-    <div class="rounded-[14px] border border-border/70 bg-background/60 p-3 shadow-inner-line">
+    <div class="rounded-xl border border-border/70 bg-background/60 p-3 shadow-inner-line">
       <div class="mb-2 flex items-center justify-between">
         <span class="hf-label text-xs">Encoded</span>
         <div class="flex items-center gap-1">
@@ -169,7 +169,7 @@
           : 'text-foreground'}">{encoded || '—'}</pre>
     </div>
 
-    <div class="rounded-[14px] border border-border/70 bg-background/60 p-3 shadow-inner-line">
+    <div class="rounded-xl border border-border/70 bg-background/60 p-3 shadow-inner-line">
       <div class="mb-2 flex items-center justify-between">
         <span class="hf-label text-xs">Decoded</span>
         <div class="flex items-center gap-1">

@@ -802,14 +802,14 @@
           </button>
           {#if uploadMenuOpen}
             <div
-              class="absolute right-0 z-30 mt-2 w-64 overflow-hidden rounded-[14px] border border-border/80 bg-background/95 p-1 shadow-2xl backdrop-blur"
+              class="hf-popover absolute right-0 z-30 mt-2 w-64 overflow-hidden p-1.5" style="transform-origin: top right"
               role="menu"
               aria-label="Evidence upload options"
             >
               <button
                 type="button"
                 role="menuitem"
-                class="flex w-full items-start gap-3 rounded-[10px] px-3 py-3 text-left transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                class="flex w-full items-start gap-3 rounded-lg px-3 py-3 text-left transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 on:click={openFilePicker}
               >
                 <UploadCloud class="mt-0.5 text-primary" size={18} aria-hidden="true" />
@@ -821,7 +821,7 @@
               <button
                 type="button"
                 role="menuitem"
-                class="flex w-full items-start gap-3 rounded-[10px] px-3 py-3 text-left transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                class="flex w-full items-start gap-3 rounded-lg px-3 py-3 text-left transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 on:click={openFolderPicker}
               >
                 <Folder class="mt-0.5 text-primary" size={18} aria-hidden="true" />
@@ -843,24 +843,24 @@
     <section class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
       <div class="hf-card px-5 py-6">
         <p class="op-kicker">Vault</p>
-        <p class="mt-3 text-3xl font-bold tabular-nums tracking-tight text-foreground">{$evidenceAssetStore.length}</p>
+        <p class="mt-3 text-3xl font-semibold tabular-nums tracking-tight text-foreground">{$evidenceAssetStore.length}</p>
         <p class="mt-1.5 text-sm text-muted-foreground">assets captured</p>
       </div>
       <div class="hf-card px-5 py-6">
         <p class="op-kicker">Storage</p>
-        <p class="mt-3 text-3xl font-bold tabular-nums tracking-tight text-foreground">{formatEvidenceBytes(usedBytes)}</p>
+        <p class="mt-3 text-3xl font-semibold tabular-nums tracking-tight text-foreground">{formatEvidenceBytes(usedBytes)}</p>
         <p class="mt-1.5 text-sm text-muted-foreground">
           {formatEvidenceBytes(syncedBytes)} cloud · {folderCount} folders
         </p>
       </div>
       <div class="hf-card px-5 py-6">
         <p class="op-kicker">Signal</p>
-        <p class="mt-3 text-3xl font-bold tabular-nums tracking-tight text-primary">{highSignalCount}</p>
+        <p class="mt-3 text-3xl font-semibold tabular-nums tracking-tight text-primary">{highSignalCount}</p>
         <p class="mt-1.5 text-sm text-muted-foreground">critical / high tagged</p>
       </div>
       <div class="hf-card px-5 py-6">
         <p class="op-kicker">Report</p>
-        <p class="mt-3 text-3xl font-bold tabular-nums tracking-tight text-amber-300">{reportReadyCount}</p>
+        <p class="mt-3 text-3xl font-semibold tabular-nums tracking-tight text-amber-300">{reportReadyCount}</p>
         <p class="mt-1.5 text-sm text-muted-foreground">marked needs-report</p>
       </div>
     </section>
@@ -894,9 +894,9 @@
             on:change={handleFolderInput}
           />
           <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(260px,0.65fr)]">
-            <div class="rounded-[14px] border border-border/70 bg-background/45 p-5">
+            <div class="rounded-xl border border-border/70 bg-background/45 p-5">
               <div class="flex items-start gap-3">
-                <div class="rounded-[14px] border border-primary/30 bg-primary/10 p-3 text-primary">
+                <div class="rounded-xl border border-primary/30 bg-primary/10 p-3 text-primary">
                   <UploadCloud size={24} aria-hidden="true" />
                 </div>
                 <div>
@@ -962,14 +962,14 @@
                 <p class="mt-3 text-xs text-muted-foreground">Attaching to {selectedTarget()?.name}</p>
               {/if}
               {#if uploadError}
-                <p class="mt-3 rounded-[14px] border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-200">
+                <p class="mt-3 rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-200">
                   {uploadError}
                 </p>
               {/if}
             </div>
 
             <div class="space-y-3">
-              <div class="rounded-[14px] border border-border/70 bg-background/45 p-4">
+              <div class="rounded-xl border border-border/70 bg-background/45 p-4">
                 <div class="flex items-center gap-2">
                   <LinkIcon size={18} class="text-primary" aria-hidden="true" />
                   <h3 class="font-semibold text-foreground">Capture URL</h3>
@@ -981,7 +981,7 @@
                   Save URL
                 </button>
               </div>
-              <div class="rounded-[14px] border border-border/70 bg-background/45 p-4">
+              <div class="rounded-xl border border-border/70 bg-background/45 p-4">
                 <div class="flex items-center gap-2">
                   <Clipboard size={18} class="text-primary" aria-hidden="true" />
                   <h3 class="font-semibold text-foreground">Snippet</h3>
@@ -1058,7 +1058,7 @@
               {#each groupedAssetSections as section (section.key)}
                 <div class="space-y-2.5">
                   {#if groupedAssetSections.length > 1 || folderOptions.length > 0}
-                    <div class="flex items-center gap-2 px-1 pt-1 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                    <div class="flex items-center gap-2 px-1 pt-1 text-xs font-mono font-medium uppercase tracking-[0.02em] text-muted-foreground">
                       <Folder size={14} aria-hidden="true" />
                       <span class="truncate">{section.label}</span>
                       <span class="text-primary">{section.assets.length}</span>
@@ -1068,7 +1068,7 @@
                     {@const Icon = kindIcons[asset.kind]}
                     <button
                       type="button"
-                      class="w-full rounded-[14px] border px-4 py-3.5 text-left transition hover:border-primary/40 hover:bg-muted/40 {selectedAssetId === asset.id
+                      class="w-full rounded-xl border px-4 py-3.5 text-left transition hover:border-primary/40 hover:bg-muted/40 {selectedAssetId === asset.id
                         ? 'border-primary/50 bg-primary/10'
                         : 'border-border/70 bg-background/45'}"
                       on:click={() => {
@@ -1100,7 +1100,7 @@
                 </div>
               {/each}
             {:else if loaded}
-              <div class="rounded-[14px] border border-dashed border-border bg-background/40 px-8 py-10 text-center">
+              <div class="rounded-xl border border-dashed border-border bg-background/40 px-8 py-10 text-center">
                 <Filter class="mx-auto text-muted-foreground" size={28} aria-hidden="true" />
                 <p class="mt-3 font-semibold text-foreground">No matching evidence</p>
                 <p class="mt-1 text-sm text-muted-foreground">Adjust filters or capture the first proof item.</p>
@@ -1125,7 +1125,7 @@
               </button>
             </div>
 
-            <div class="mt-4 overflow-hidden rounded-[14px] border border-border/70 bg-black/40">
+            <div class="mt-4 overflow-hidden rounded-xl border border-border/70 bg-black/40">
               {#if previewLoading}
                 <div class="flex min-h-[260px] items-center justify-center text-sm text-muted-foreground">Loading preview...</div>
               {:else if previewError}
@@ -1179,7 +1179,7 @@
             </div>
 
             {#if selectedAsset.description}
-              <p class="mt-4 rounded-[14px] border border-border/70 bg-background/45 p-3 text-sm leading-6 text-muted-foreground">
+              <p class="mt-4 rounded-xl border border-border/70 bg-background/45 p-3 text-sm leading-6 text-muted-foreground">
                 {selectedAsset.description}
               </p>
             {/if}
@@ -1203,7 +1203,7 @@
               {/if}
             </div>
 
-            <div class="mt-6 rounded-[14px] border border-border/70 bg-background/45 p-4">
+            <div class="mt-6 rounded-xl border border-border/70 bg-background/45 p-4">
               <h3 class="font-semibold text-foreground">Relationships</h3>
               <div class="mt-3 grid gap-2">
                 <select bind:value={linkRelationship} class="hf-select" aria-label="Relationship">
@@ -1226,7 +1226,7 @@
 
               <div class="mt-4 space-y-2">
                 {#each connectedLinks as link (link.id)}
-                  <div class="flex items-center justify-between gap-3 rounded-[14px] border border-border/60 bg-background/60 px-3 py-2 text-sm">
+                  <div class="flex items-center justify-between gap-3 rounded-xl border border-border/60 bg-background/60 px-3 py-2 text-sm">
                     <span class="min-w-0 truncate text-muted-foreground">{link.label || link.relationship}</span>
                     <button type="button" class="text-red-300 hover:text-red-100" on:click={() => deleteEvidenceLink(link)}>Remove</button>
                   </div>
@@ -1237,7 +1237,7 @@
               </div>
             </div>
           {:else}
-            <div class="flex min-h-[360px] items-center justify-center rounded-[14px] border border-dashed border-border/50 bg-background/30 text-center">
+            <div class="flex min-h-[360px] items-center justify-center rounded-xl border border-dashed border-border/50 bg-background/30 text-center">
               <div class="px-6">
                 <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-border/60 bg-muted/40">
                   <Network class="text-muted-foreground" size={24} aria-hidden="true" />

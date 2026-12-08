@@ -33,7 +33,7 @@
     {#each groups as group}
       {#if group.items.length > 0}
         <section>
-          <h3 class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          <h3 class="flex items-center gap-2 text-xs font-mono font-medium uppercase tracking-[0.02em] text-muted-foreground">
             {#if group.name === 'Help'}
               <Keyboard size={14} aria-hidden="true" />
             {/if}
@@ -56,7 +56,7 @@
                       {key}
                     </kbd>
                     {#if index < item.keys.length - 1 && item.keys[0].toLowerCase() === 'g'}
-                      <span class="text-[10px] text-muted-foreground">then</span>
+                      <span class="text-[11px] text-muted-foreground">then</span>
                     {/if}
                   {/each}
                 </div>

@@ -253,7 +253,7 @@
         </p>
       {/if}
       <div
-        class="relative rounded-[12px] transition {dragging ? 'ring-2 ring-primary' : ''}"
+        class="relative rounded-xl transition {dragging ? 'ring-2 ring-primary' : ''}"
         style="background: var(--hf-fill)"
         role="group"
         aria-label="Import data"
@@ -296,7 +296,7 @@
       </div>
 
       {#if !text.trim()}
-        <details class="group rounded-[12px] px-3.5 py-2.5 text-xs text-zinc-500" style="background: var(--hf-fill)">
+        <details class="group rounded-xl px-3.5 py-2.5 text-xs text-zinc-500" style="background: var(--hf-fill)">
           <summary class="flex cursor-pointer list-none items-center justify-between font-medium text-zinc-300">
             What can I import?
             <ChevronRight size={14} class="transition group-open:rotate-90" aria-hidden="true" />
@@ -322,7 +322,7 @@
 
       {#if parsed && plan}
         {#if parsed.warnings.length}
-          <div class="flex items-start gap-2 rounded-[10px] bg-orange-500/[0.12] p-3 text-[0.8125rem] text-orange-500 dark:text-orange-400" role="status">
+          <div class="flex items-start gap-2 rounded-lg bg-orange-500/[0.12] p-3 text-[0.8125rem] text-orange-500 dark:text-orange-400" role="status">
             <AlertTriangle size={15} class="mt-0.5 shrink-0" aria-hidden="true" />
             <span>{parsed.warnings.join(' ')} Try choosing the format manually.</span>
           </div>
@@ -330,7 +330,7 @@
 
         <dl class="grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="Import summary">
           {#each [{ label: 'New targets', value: plan.newAssets.length }, { label: 'Updated', value: plan.updatedAssets.length }, { label: 'Draft findings', value: plan.findings.length }, { label: isScopeImport ? 'Scope rules' : 'Out of scope', value: isScopeImport ? parsed.scope.include.length + parsed.scope.exclude.length : plan.skipped.outOfScope }] as stat}
-            <div class="rounded-[10px] px-3 py-2" style="background: var(--hf-fill)">
+            <div class="rounded-lg px-3 py-2" style="background: var(--hf-fill)">
               <dt class="text-[0.6875rem] text-zinc-500">{stat.label}</dt>
               <dd class="text-lg font-semibold tabular-nums text-zinc-100">{stat.value.toLocaleString()}</dd>
             </div>
@@ -338,7 +338,7 @@
         </dl>
 
         {#if previewRows.length}
-          <ul class="hf-list max-h-56 overflow-y-auto rounded-[12px]" style="background: var(--hf-fill)" aria-label="Preview">
+          <ul class="hf-list max-h-56 overflow-y-auto rounded-xl" style="background: var(--hf-fill)" aria-label="Preview">
             {#each previewRows.slice(0, 40) as row (row.id)}
               <li class="flex items-center gap-3 px-3.5 py-2">
                 <div class="min-w-0 flex-1">
@@ -353,12 +353,12 @@
             {/if}
           </ul>
         {:else if !parsed.warnings.length}
-          <p class="rounded-[10px] px-3.5 py-3 text-[0.8125rem] text-zinc-500" style="background: var(--hf-fill)">
+          <p class="rounded-lg px-3.5 py-3 text-[0.8125rem] text-zinc-500" style="background: var(--hf-fill)">
             Everything here is already in {program?.name}.{plan.skipped.existingFindings ? ` ${plan.skipped.existingFindings} scanner result${plan.skipped.existingFindings === 1 ? ' was' : 's were'} imported before.` : ''}
           </p>
         {/if}
 
-        <div class="hf-list overflow-hidden rounded-[12px]" style="background: var(--hf-fill)">
+        <div class="hf-list overflow-hidden rounded-xl" style="background: var(--hf-fill)">
           {#if isScopeImport}
             <Toggle
               bind:checked={updateScope}
@@ -387,8 +387,8 @@
       {/if}
 
       <div
-        class="sticky -bottom-5 -mx-5 -mb-5 flex flex-col-reverse gap-2 px-5 pb-5 pt-3 backdrop-blur-md sm:flex-row sm:justify-end"
-        style="background: var(--hf-material)"
+        class="sticky -bottom-6 -mx-6 -mb-6 flex flex-col-reverse gap-2 px-6 pb-6 pt-4 sm:flex-row sm:justify-end"
+        style="background: var(--hf-material); box-shadow: inset 0 1px 0 var(--hf-hairline)"
       >
         <button type="button" class="hf-button-secondary" on:click={close}>Cancel</button>
         <button type="submit" class="hf-button-primary" disabled={busy || !plan || total === 0}>

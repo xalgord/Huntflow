@@ -11,6 +11,7 @@
 <script lang="ts">
   import { AlertCircle, CheckCircle, Info, X, XCircle } from 'lucide-svelte';
   import { createEventDispatcher, onDestroy } from 'svelte';
+  import { fade } from 'svelte/transition';
 
   export let open = true;
   export let type: ToastProps['type'] = 'info';
@@ -22,11 +23,11 @@
   let timer: ReturnType<typeof setTimeout> | null = null;
 
   const typeClass = {
-    success: 'text-green-400',
-    warning: 'text-amber-400',
-    danger: 'text-red-400',
-    info: 'text-blue-400',
-    primary: 'text-primary-400'
+    success: 'text-green-500',
+    warning: 'text-amber-500',
+    danger: 'text-red-500',
+    info: 'text-blue-500',
+    primary: 'text-zinc-100'
   };
 
   const iconByType = {
@@ -57,30 +58,31 @@
 
 {#if open}
   <section
-    class="hf-material hf-rim hf-floating-pane fixed inset-x-4 top-4 z-50 animate-slide-up rounded-[18px] px-4 py-3 sm:inset-x-auto sm:bottom-4 sm:right-4 sm:top-auto sm:w-96 {typeClass[
+    class="hf-popover fixed inset-x-4 top-[calc(1rem+env(safe-area-inset-top))] z-50 animate-slide-up px-4 py-3 sm:inset-x-auto sm:bottom-6 sm:right-6 sm:top-auto sm:w-[22rem] {typeClass[
       type ?? 'info'
     ]}"
     role="status"
+    out:fade={{ duration: 120 }}
   >
     <div class="flex items-start gap-3">
-      <svelte:component this={icon} size={20} aria-hidden="true" />
+      <svelte:component this={icon} size={16} class="mt-0.5 shrink-0" aria-hidden="true" />
       <div class="min-w-0 flex-1">
         {#if title}
-          <h2 class="text-sm font-semibold text-zinc-100 dark:text-zinc-100">{title}</h2>
+          <h2 class="text-[0.875rem] font-medium text-zinc-100">{title}</h2>
         {/if}
         {#if message}
-          <p class="mt-1 text-sm leading-5 text-zinc-400 dark:text-zinc-400">{message}</p>
+          <p class="mt-0.5 text-[0.8125rem] leading-5 text-zinc-500">{message}</p>
         {:else}
           <slot />
         {/if}
       </div>
       <button
         type="button"
-        class="inline-flex h-11 min-h-[44px] w-11 shrink-0 items-center justify-center rounded-full text-zinc-400 transition hover:bg-[var(--hf-fill)] hover:text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/50"
+        class="hf-icon-button -mr-1.5 -mt-1 h-7 min-h-0 w-7"
         aria-label="Dismiss notification"
         on:click={dismiss}
       >
-        <X size={18} aria-hidden="true" />
+        <X size={14} aria-hidden="true" />
       </button>
     </div>
   </section>

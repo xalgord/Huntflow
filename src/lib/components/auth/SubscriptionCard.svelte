@@ -234,14 +234,11 @@
   /* slots into the Account page beside `AccountProfileCard`.                */
   /* ----------------------------------------------------------------------- */
   .sub-card {
-    border-radius: 16px;
+    border-radius: 12px;
     background-color: var(--hf-glass);
     padding: 1.25rem;
     color: hsl(var(--foreground)); /* zinc-50 */
-    box-shadow:
-      inset 0 1px 0 var(--hf-glass-sheen),
-      0 0 0 0.5px var(--hf-glass-edge),
-      var(--hf-glass-shadow);
+    box-shadow: var(--hf-shadow-sm);
     display: flex;
     flex-direction: column;
     gap: 1rem;
@@ -271,7 +268,7 @@
     margin: 0;
     font-size: 0.8125rem;
     line-height: 1.5;
-    color: hsl(var(--muted-foreground)); /* zinc-400 — clears WCAG AA on `#0e1612` at ~7:1. */
+    color: hsl(var(--muted-foreground));
   }
 
   /* ----------------------------------------------------------------------- */
@@ -287,8 +284,8 @@
     gap: 0.25rem;
     padding: 0.125rem 0.5rem;
     border-radius: 9999px;
-    background-color: rgba(225, 29, 52, 0.14);
-    border: 1px solid rgba(225, 29, 52, 0.4);
+    background-color: hsl(var(--primary) / 0.08);
+    border: 1px solid hsl(var(--primary) / 0.24);
     color: var(--hf-text-red); /* green-300 */
     font-size: 0.6875rem;
     font-weight: 600;
@@ -327,10 +324,10 @@
     gap: 0.5rem;
     min-height: 40px;
     padding: 0.5rem 1rem;
-    border-radius: 0.5rem;
+    border-radius: 6px;
     border: 1px solid transparent;
     background-color: hsl(var(--primary));
-    color: #ffffff;
+    color: hsl(var(--primary-foreground));
     font-size: 0.875rem;
     font-weight: 600;
     cursor: pointer;
@@ -340,7 +337,7 @@
   }
 
   .primary-btn:hover:not(:disabled) {
-    background-color: #c81530;
+    background-color: color-mix(in srgb, hsl(var(--primary)) 86%, hsl(var(--background)));
   }
 
   .primary-btn:active:not(:disabled) {
@@ -348,8 +345,8 @@
   }
 
   .primary-btn:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 3px hsl(var(--primary) / 0.4);
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
   }
 
   .primary-btn:disabled {

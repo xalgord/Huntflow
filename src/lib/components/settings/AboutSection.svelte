@@ -9,7 +9,7 @@
   <div class="px-4 pb-2 pt-4">
     <h2 id="about-heading" class="hf-section-title">About</h2>
   </div>
-  <ul class="hf-list border-t-[0.5px] border-zinc-900">
+  <ul class="hf-list border-t border-zinc-900">
     <li class="hf-list-row justify-between">
       <span class="text-zinc-100">HuntFlow</span>
       <span class="text-xs text-zinc-500">Version {APP_VERSION}</span>

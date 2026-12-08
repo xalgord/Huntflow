@@ -259,8 +259,8 @@
     align-items: center;
     gap: 0.5rem;
     padding: 0.75rem 1rem;
-    background: rgba(255, 255, 255, 0.03);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    background: var(--hf-fill);
+    border-bottom: 1px solid var(--hf-hairline);
     flex-wrap: wrap;
   }
 
@@ -271,16 +271,16 @@
     border-radius: 6px;
     border: 1px solid;
     font-size: 0.75rem;
-    font-weight: 700;
-    font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+    font-weight: 600;
+    font-family: 'Geist Mono Variable', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     letter-spacing: 0.02em;
     flex-shrink: 0;
   }
 
   .url-text {
     font-size: 0.8125rem;
-    font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
-    color: var(--foreground, #e4e4e7);
+    font-family: 'Geist Mono Variable', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: hsl(var(--foreground));
     word-break: break-all;
     min-width: 0;
     flex: 1;
@@ -289,8 +289,8 @@
   .status-badge {
     flex-shrink: 0;
     font-size: 0.8125rem;
-    font-weight: 700;
-    font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+    font-weight: 600;
+    font-family: 'Geist Mono Variable', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   }
 
   .status-text {
@@ -304,7 +304,7 @@
     align-items: center;
     gap: 0.5rem;
     padding: 0.375rem 1rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid var(--hf-hairline);
     flex-wrap: wrap;
   }
 
@@ -313,10 +313,10 @@
     align-items: center;
     gap: 0.25rem;
     font-size: 0.6875rem;
-    color: var(--muted-foreground, #a1a1aa);
+    color: hsl(var(--muted-foreground));
     padding: 0.125rem 0.375rem;
     border-radius: 4px;
-    background: rgba(255, 255, 255, 0.04);
+    background: var(--hf-fill);
   }
 
   .actions-row {
@@ -324,7 +324,7 @@
     align-items: center;
     gap: 0.375rem;
     padding: 0.5rem 1rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid var(--hf-hairline);
     flex-wrap: wrap;
   }
 
@@ -335,28 +335,31 @@
     padding: 0.25rem 0.5rem;
     font-size: 0.6875rem;
     font-weight: 500;
-    color: var(--muted-foreground, #a1a1aa);
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: hsl(var(--muted-foreground));
+    background: var(--hf-fill);
+    border: 1px solid var(--hf-hairline);
     border-radius: 6px;
     cursor: pointer;
-    transition: all 0.15s ease;
+    transition:
+      color 0.15s ease,
+      background-color 0.15s ease,
+      border-color 0.15s ease;
   }
 
   .action-btn:hover {
-    color: var(--foreground, #e4e4e7);
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.14);
+    color: hsl(var(--foreground));
+    background: var(--hf-fill-hover);
+    border-color: var(--hf-hairline-strong);
   }
 
   .copy-feedback {
     font-size: 0.6875rem;
-    color: #34d399;
+    color: var(--hf-text-green);
     animation: fadeIn 0.2s ease;
   }
 
   .section {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid var(--hf-hairline);
   }
 
   .section:last-child {
@@ -371,7 +374,7 @@
     padding: 0.5rem 1rem;
     font-size: 0.75rem;
     font-weight: 600;
-    color: var(--muted-foreground, #a1a1aa);
+    color: hsl(var(--muted-foreground));
     background: none;
     border: none;
     cursor: pointer;
@@ -380,7 +383,7 @@
   }
 
   .section-header:hover {
-    color: var(--foreground, #e4e4e7);
+    color: hsl(var(--foreground));
   }
 
   .section-title {
@@ -389,8 +392,8 @@
 
   .header-count {
     font-size: 0.625rem;
-    color: var(--muted-foreground, #a1a1aa);
-    background: rgba(255, 255, 255, 0.06);
+    color: hsl(var(--muted-foreground));
+    background: var(--hf-fill);
     padding: 0 0.375rem;
     border-radius: 9999px;
     font-weight: 500;
@@ -405,10 +408,10 @@
     grid-template-columns: minmax(120px, auto) 1fr;
     gap: 0.75rem;
     padding: 0.25rem 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid var(--hf-hairline);
     font-size: 0.6875rem;
     line-height: 1.4;
-    font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+    font-family: 'Geist Mono Variable', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   }
 
   .header-row:last-child {
@@ -416,13 +419,13 @@
   }
 
   .header-name {
-    color: #818cf8;
+    color: var(--hf-text-blue);
     font-weight: 500;
     word-break: break-all;
   }
 
   .header-value {
-    color: var(--foreground, #e4e4e7);
+    color: hsl(var(--foreground));
     word-break: break-all;
     opacity: 0.85;
   }
@@ -437,7 +440,7 @@
     gap: 0.25rem;
     font-size: 0.6875rem;
     font-weight: 600;
-    color: var(--muted-foreground, #a1a1aa);
+    color: hsl(var(--muted-foreground));
     margin-bottom: 0.375rem;
   }
 
@@ -449,10 +452,10 @@
     padding: 0.5rem 0.75rem;
     font-size: 0.6875rem;
     line-height: 1.5;
-    font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
-    color: #d4d4d8;
-    background: rgba(0, 0, 0, 0.3);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    font-family: 'Geist Mono Variable', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: hsl(var(--foreground));
+    background: var(--hf-window);
+    border: 1px solid var(--hf-hairline);
     border-radius: 8px;
     margin: 0;
   }

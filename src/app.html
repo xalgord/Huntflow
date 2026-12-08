@@ -22,7 +22,7 @@
       property="og:description"
       content="Scope, targets, findings and payouts in one local-first app for bug bounty hunters and pentesters."
     />
-    <meta property="og:image" content="https://huntflow.xalgorix.com/screenshots/v4/og.png" />
+    <meta property="og:image" content="https://huntflow.xalgorix.com/screenshots/v5/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="750" />
     <meta property="og:image:alt" content="HuntFlow Today view for bug bounty hunters and pentesters" />
@@ -32,7 +32,7 @@
       name="twitter:description"
       content="Scope, targets, findings and payouts in one local-first app for bug bounty hunters and pentesters."
     />
-    <meta name="twitter:image" content="https://huntflow.xalgorix.com/screenshots/v4/og.png" />
+    <meta name="twitter:image" content="https://huntflow.xalgorix.com/screenshots/v5/og.png" />
     <meta name="twitter:image:alt" content="HuntFlow Today view for bug bounty hunters and pentesters" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -56,11 +56,11 @@
           theme === 'dark' ||
           (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
         root.classList.add(dark ? 'dark' : 'light');
-        root.dataset.accent = prefs.accent || 'crimson';
+        root.dataset.accent = prefs.accent || 'mono';
         if (prefs.fontSize) root.dataset.fontSize = prefs.fontSize;
         if (prefs.transparency) root.dataset.transparency = prefs.transparency;
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', dark ? '#050507' : '#f1f2f7');
+        if (meta) meta.setAttribute('content', dark ? '#000000' : '#fafafa');
       })();
     </script>
     %sveltekit.head%

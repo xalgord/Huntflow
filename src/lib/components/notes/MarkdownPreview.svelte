@@ -239,87 +239,92 @@
 </div>
 
 <style>
+  /* Geist prose: tight headings, hairline rules, code on a quiet fill. */
   :global(.markdown-preview h1),
   :global(.markdown-preview h2),
   :global(.markdown-preview h3) {
-    border-bottom: 1px solid #334155;
-    padding-bottom: 0.25rem;
-    font-weight: 700;
-    color: #f1f5f9;
+    padding-bottom: 0.375rem;
+    box-shadow: inset 0 -1px 0 var(--hf-hairline);
+    font-weight: 600;
+    color: hsl(var(--foreground));
   }
 
   :global(.markdown-preview h1) {
     margin: 0 0 1rem;
     font-size: 1.875rem;
-    line-height: 1.3;
+    line-height: 1.25;
+    letter-spacing: -0.04em;
   }
 
   :global(.markdown-preview h2) {
-    margin: 1.25rem 0 0.75rem;
+    margin: 1.5rem 0 0.75rem;
     font-size: 1.5rem;
-    line-height: 1.4;
+    line-height: 1.33;
+    letter-spacing: -0.04em;
   }
 
   :global(.markdown-preview h3) {
-    margin: 1rem 0 0.5rem;
+    margin: 1.25rem 0 0.5rem;
     font-size: 1.25rem;
     line-height: 1.4;
+    letter-spacing: -0.02em;
   }
 
   :global(.markdown-preview p) {
     margin: 0.75rem 0;
-    line-height: 1.5;
+    line-height: 1.65;
   }
 
   :global(.markdown-preview code) {
-    border-radius: 0.25rem;
-    background: #0f172a;
+    border-radius: 4px;
+    background: var(--hf-fill);
     padding: 0.125rem 0.375rem;
-    font-family: 'JetBrains Mono', 'Fira Code', 'SF Mono', 'Cascadia Code', monospace;
-    font-size: 0.875rem;
-    color: #86efac;
+    font-family: 'Geist Mono Variable', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.8125rem;
+    color: hsl(var(--foreground));
   }
 
   :global(.markdown-preview .code-block) {
     margin: 1rem 0;
     overflow: hidden;
-    border-radius: 0.5rem;
-    border: 1px solid #1e293b;
-    background: #020617;
+    border-radius: 8px;
+    background: var(--hf-surface);
+    box-shadow: var(--hf-ring);
   }
 
   :global(.markdown-preview .code-block__header) {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 1px solid #1e293b;
     padding: 0.375rem 0.75rem;
-    background: #0b1224;
-    font-family: 'JetBrains Mono', 'Fira Code', 'SF Mono', 'Cascadia Code', monospace;
+    box-shadow: inset 0 -1px 0 var(--hf-hairline);
+    background: var(--hf-window);
+    font-family: 'Geist Mono Variable', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 0.75rem;
     text-transform: lowercase;
-    color: #94a3b8;
+    color: hsl(var(--muted-foreground));
   }
 
   :global(.markdown-preview .code-block__lang) {
-    letter-spacing: 0.04em;
+    letter-spacing: 0.02em;
   }
 
   :global(.markdown-preview .code-block__copy) {
     cursor: pointer;
-    border-radius: 0.25rem;
-    border: 1px solid transparent;
+    border-radius: 6px;
+    border: 0;
     background: transparent;
     padding: 0.125rem 0.5rem;
     font: inherit;
-    color: #cbd5e1;
-    transition: border-color 0.15s, color 0.15s, background 0.15s;
+    color: hsl(var(--muted-foreground));
+    transition:
+      color 120ms ease,
+      background-color 120ms ease;
   }
 
   :global(.markdown-preview .code-block__copy:hover) {
-    border-color: #334155;
-    background: #0f172a;
-    color: #f1f5f9;
+    background: var(--hf-fill);
+    color: hsl(var(--foreground));
   }
 
   :global(.markdown-preview .code-block pre) {
@@ -329,14 +334,15 @@
     border: none;
     background: transparent;
     padding: 1rem;
-    font-family: 'JetBrains Mono', 'Fira Code', 'SF Mono', 'Cascadia Code', monospace;
-    font-size: 0.875rem;
+    font-family: 'Geist Mono Variable', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.8125rem;
+    line-height: 1.7;
   }
 
   :global(.markdown-preview .code-block pre code) {
     background: transparent;
     padding: 0;
-    color: #86efac;
+    color: hsl(var(--foreground));
   }
 
   :global(.markdown-preview ul) {
@@ -354,15 +360,33 @@
   }
 
   :global(.markdown-preview a) {
-    color: #4ade80;
+    color: var(--hf-text-blue);
     text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   :global(.markdown-preview blockquote) {
-    border-left: 4px solid #475569;
+    box-shadow: inset 2px 0 0 var(--hf-hairline-strong);
     padding-left: 1rem;
-    color: #94a3b8;
-    font-style: italic;
+    color: hsl(var(--muted-foreground));
+  }
+
+  :global(.markdown-preview table) {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+
+  :global(.markdown-preview th),
+  :global(.markdown-preview td) {
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    box-shadow: inset 0 -1px 0 var(--hf-hairline);
+  }
+
+  :global(.markdown-preview th) {
+    font-weight: 500;
+    color: hsl(var(--muted-foreground));
   }
 
   :global(.markdown-preview .evidence-ref-mount) {

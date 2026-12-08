@@ -20,10 +20,10 @@ const { light, dark, accentBlocks } = buildCssVariables();
  */
 const tokenPlugin = plugin(({ addBase }) => {
   addBase({
-    ':root': { ...light, ...accentBlocks.crimson.light },
+    ':root': { ...light, ...accentBlocks.mono.light },
     // `.dark` (not just `:root.dark`) so a subtree can opt into dark
     // appearance — the marketing pages use this.
-    '.dark': { ...dark, ...accentBlocks.crimson.dark }
+    '.dark': { ...dark, ...accentBlocks.mono.dark }
   });
   for (const [name, block] of Object.entries(accentBlocks)) {
     addBase({
@@ -95,7 +95,7 @@ const config = {
         }
       },
       // Role-specific gray scales: labels, separators and placeholders use
-      // Apple's label/separator ramps; everything else uses the fill ramp.
+      // their own ramps; everything else uses the fill ramp.
       textColor: {
         ...withGrays(grayText),
         primary: {
@@ -111,101 +111,146 @@ const config = {
       outlineColor: withGrays(grayBorder),
       fontFamily: {
         sans: [
+          '"Geist Variable"',
+          'Geist',
+          'ui-sans-serif',
+          'system-ui',
           '-apple-system',
-          'BlinkMacSystemFont',
-          '"SF Pro Text"',
-          '"SF Pro Display"',
-          '"Helvetica Neue"',
-          'Inter',
-          '"Segoe UI Variable Text"',
           '"Segoe UI"',
           'Roboto',
-          'system-ui',
-          'sans-serif'
+          'Arial',
+          'sans-serif',
+          '"Apple Color Emoji"',
+          '"Segoe UI Emoji"'
         ],
         mono: [
-          '"SF Mono"',
+          '"Geist Mono Variable"',
+          '"Geist Mono"',
           'ui-monospace',
           'SFMono-Regular',
+          '"Roboto Mono"',
           'Menlo',
-          '"JetBrains Mono"',
-          '"Cascadia Code"',
+          'Monaco',
           'Consolas',
+          '"Liberation Mono"',
           'monospace'
         ]
       },
+      // Geist uses three weights: 400 (read), 500 (interact), 600 (announce).
+      // `font-bold` and heavier collapse to 600 so legacy markup stays on
+      // the system.
+      fontWeight: {
+        bold: '600',
+        extrabold: '600',
+        black: '600'
+      },
       fontSize: {
-        // Apple-ish type ramp (desktop sizes).
-        caption: ['0.6875rem', { lineHeight: '0.875rem', letterSpacing: '0.01em' }],
+        // Geist type ramp. Tracking tightens as size grows.
+        caption: ['0.75rem', { lineHeight: '1rem' }],
         footnote: ['0.75rem', { lineHeight: '1rem' }],
         subhead: ['0.8125rem', { lineHeight: '1.125rem' }],
         callout: ['0.875rem', { lineHeight: '1.25rem' }],
-        body: ['0.9375rem', { lineHeight: '1.375rem' }],
-        headline: ['0.9375rem', { lineHeight: '1.375rem', fontWeight: '600' }],
-        title3: ['1.25rem', { lineHeight: '1.625rem', letterSpacing: '-0.01em' }],
-        title2: ['1.375rem', { lineHeight: '1.75rem', letterSpacing: '-0.015em' }],
-        title1: ['1.75rem', { lineHeight: '2.125rem', letterSpacing: '-0.02em' }],
-        'large-title': ['2.125rem', { lineHeight: '2.5rem', letterSpacing: '-0.025em' }]
+        body: ['0.875rem', { lineHeight: '1.375rem' }],
+        headline: ['1rem', { lineHeight: '1.5rem', letterSpacing: '-0.02em', fontWeight: '600' }],
+        title3: ['1.25rem', { lineHeight: '1.625rem', letterSpacing: '-0.02em' }],
+        title2: ['1.5rem', { lineHeight: '2rem', letterSpacing: '-0.04em' }],
+        title1: ['2rem', { lineHeight: '2.5rem', letterSpacing: '-0.04em' }],
+        'large-title': ['2.5rem', { lineHeight: '3rem', letterSpacing: '-0.05em' }],
+        display: ['3rem', { lineHeight: '3.5rem', letterSpacing: '-0.05em' }]
       },
+      // Geist radii: 6px for controls, 8px for rows and small panels, 12px
+      // for cards, menus and dialogs, 16px for full-screen sheets.
       borderRadius: {
-        lg: 'var(--radius)',
-        md: 'calc(var(--radius) - 2px)',
-        sm: 'calc(var(--radius) - 4px)',
-        xl: 'calc(var(--radius) + 2px)',
-        '2xl': 'calc(var(--radius) + 6px)'
+        sm: '4px',
+        DEFAULT: '6px',
+        md: '6px',
+        lg: '8px',
+        xl: '12px',
+        '2xl': '12px',
+        '3xl': '16px'
       },
       boxShadow: {
+        // Shadow-as-border plus Geist's whisper-level elevation.
+        border: 'var(--hf-ring)',
         'dark-sm': 'var(--hf-shadow-sm)',
         'dark-md': 'var(--hf-shadow-md)',
         'dark-lg': 'var(--hf-shadow-lg)',
         'dark-xl': 'var(--hf-shadow-xl)',
         'inner-line': 'none',
-        sheet: 'var(--hf-shadow-xl)'
+        menu: 'var(--hf-shadow-menu)',
+        sheet: 'var(--hf-shadow-modal)'
       },
       backdropBlur: {
-        material: '30px'
+        material: '8px'
+      },
+      transitionTimingFunction: {
+        // Geist-style curves: quick out for entrances, gentle in-out for
+        // moves.
+        out: 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'in-out': 'cubic-bezier(0.65, 0, 0.35, 1)',
+        swift: 'cubic-bezier(0.2, 0, 0, 1)'
       },
       keyframes: {
         'fade-in': {
           from: { opacity: '0' },
           to: { opacity: '1' }
         },
+        'fade-out': {
+          from: { opacity: '1' },
+          to: { opacity: '0' }
+        },
         'slide-up': {
-          from: { opacity: '0', transform: 'translateY(6px)' },
+          from: { opacity: '0', transform: 'translateY(8px)' },
+          to: { opacity: '1', transform: 'translateY(0)' }
+        },
+        'slide-down': {
+          from: { opacity: '0', transform: 'translateY(-6px)' },
           to: { opacity: '1', transform: 'translateY(0)' }
         },
         'scale-in': {
-          from: { opacity: '0', transform: 'scale(0.97)' },
+          from: { opacity: '0', transform: 'scale(0.96)' },
           to: { opacity: '1', transform: 'scale(1)' }
+        },
+        'pop-in': {
+          from: { opacity: '0', transform: 'scale(0.97) translateY(-4px)' },
+          to: { opacity: '1', transform: 'scale(1) translateY(0)' }
+        },
+        'sheet-up': {
+          from: { transform: 'translateY(100%)' },
+          to: { transform: 'translateY(0)' }
         },
         'priority-pulse': {
           '0%, 100%': { opacity: '1' },
-          '50%': { opacity: '0.6' }
+          '50%': { opacity: '0.45' }
         },
         'fade-up': {
           from: { opacity: '0', transform: 'translateY(8px)' },
           to: { opacity: '1', transform: 'translateY(0)' }
         },
         'panel-in': {
-          from: { opacity: '0', transform: 'translateY(4px)' },
+          from: { opacity: '0', transform: 'translateY(6px)' },
           to: { opacity: '1', transform: 'translateY(0)' }
         },
         'subtle-shimmer': {
-          '0%': { transform: 'translateX(-120%)' },
-          '100%': { transform: 'translateX(120%)' }
+          '0%': { transform: 'translateX(-100%)' },
+          '100%': { transform: 'translateX(100%)' }
         },
         'radar-scan': {
           to: { transform: 'rotate(360deg)' }
         }
       },
       animation: {
-        'fade-in': 'fade-in 180ms ease-out',
-        'slide-up': 'slide-up 240ms cubic-bezier(0.32, 0.72, 0, 1)',
-        'scale-in': 'scale-in 240ms cubic-bezier(0.32, 0.72, 0, 1)',
-        'priority-pulse': 'priority-pulse 2s infinite',
-        'fade-up': 'fade-up 360ms cubic-bezier(0.32, 0.72, 0, 1) both',
-        'panel-in': 'panel-in 280ms cubic-bezier(0.32, 0.72, 0, 1) both',
-        'subtle-shimmer': 'subtle-shimmer 2.8s ease-in-out infinite',
+        'fade-in': 'fade-in 150ms cubic-bezier(0.16, 1, 0.3, 1) both',
+        'fade-out': 'fade-out 120ms ease-in both',
+        'slide-up': 'slide-up 240ms cubic-bezier(0.16, 1, 0.3, 1) both',
+        'slide-down': 'slide-down 200ms cubic-bezier(0.16, 1, 0.3, 1) both',
+        'scale-in': 'scale-in 200ms cubic-bezier(0.16, 1, 0.3, 1) both',
+        'pop-in': 'pop-in 160ms cubic-bezier(0.16, 1, 0.3, 1) both',
+        'sheet-up': 'sheet-up 320ms cubic-bezier(0.16, 1, 0.3, 1) both',
+        'priority-pulse': 'priority-pulse 2s ease-in-out infinite',
+        'fade-up': 'fade-up 400ms cubic-bezier(0.16, 1, 0.3, 1) both',
+        'panel-in': 'panel-in 320ms cubic-bezier(0.16, 1, 0.3, 1) both',
+        'subtle-shimmer': 'subtle-shimmer 1.6s ease-in-out infinite',
         'radar-scan': 'radar-scan 7s linear infinite'
       }
     }
