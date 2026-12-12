@@ -345,7 +345,7 @@
     width: 100%;
     gap: 0.625rem;
     padding: 0.625rem 0.75rem;
-    border-radius: 10px;
+    border-radius: 8px;
     text-align: left;
     transition: background-color 120ms ease;
   }

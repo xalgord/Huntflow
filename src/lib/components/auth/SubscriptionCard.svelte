@@ -260,7 +260,7 @@
     margin: 0;
     font-size: 0.9375rem;
     font-weight: 600;
-    letter-spacing: 0.005em;
+    letter-spacing: -0.02em;
     color: hsl(var(--foreground));
   }
 
@@ -287,9 +287,9 @@
     background-color: hsl(var(--primary) / 0.08);
     border: 1px solid hsl(var(--primary) / 0.24);
     color: var(--hf-text-red); /* green-300 */
+    font-family: 'Geist Mono Variable', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
+    font-weight: 500;
     text-transform: uppercase;
     line-height: 1.2;
     white-space: nowrap;

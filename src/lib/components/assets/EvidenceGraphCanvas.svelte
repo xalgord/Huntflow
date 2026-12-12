@@ -40,7 +40,7 @@
         cyan: theme.categorical[2],
         violet: theme.categorical[6]
       } as Record<string, string>,
-      neutral: theme.dark ? '#737373' : '#8f8f8f',
+      neutral: theme.dark ? '#737373' : '#808080',
       grid: theme.grid,
       edgeProves: `rgba(${ink}, 0.55)`,
       edge: `rgba(${ink}, 0.22)`,
@@ -521,7 +521,7 @@
     {#if graph.nodes.length > 0}
       <canvas
         bind:this={canvas}
-        class="block cursor-grab touch-none focus:outline-none"
+        class="block cursor-grab touch-none focus-visible:[outline-offset:-2px]"
         aria-label="Interactive evidence graph canvas"
         tabindex="0"
         on:pointerdown={handlePointerDown}

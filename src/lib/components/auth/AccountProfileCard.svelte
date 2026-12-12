@@ -344,7 +344,7 @@
     margin: 0;
     font-size: 0.9375rem;
     font-weight: 600;
-    letter-spacing: 0.005em;
+    letter-spacing: -0.02em;
     color: hsl(var(--foreground));
   }
 
@@ -435,7 +435,7 @@
   }
 
   .field__value--mono {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+    font-family: 'Geist Mono Variable', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 0.8125rem;
     color: hsl(var(--foreground)); /* zinc-200 */
   }

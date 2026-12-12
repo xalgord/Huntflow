@@ -527,7 +527,7 @@
       aria-modal="true"
       aria-label="Command palette"
     >
-      <div class="flex items-center gap-3 px-4" style="box-shadow: inset 0 -1px 0 var(--hf-hairline)">
+      <div class="flex items-center gap-3 px-4 [box-shadow:inset_0_-1px_0_var(--hf-hairline)] focus-within:[box-shadow:inset_0_-1px_0_hsl(var(--ring))]">
         <Search size={18} class="shrink-0 text-zinc-500" aria-hidden="true" />
         <input
           bind:this={inputEl}

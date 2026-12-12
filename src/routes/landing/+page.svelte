@@ -19,7 +19,7 @@
   <link rel="canonical" href="https://huntflow.xalgorix.com/" />
 </svelte:head>
 
-<main class="flex min-h-screen items-center justify-center px-6 text-center text-foreground" style="background: var(--hf-window)">
+<main class="flex min-h-dvh items-center justify-center px-6 text-center text-foreground" style="background: var(--hf-window)">
   <div class="max-w-sm">
     <p class="text-sm text-muted-foreground">Redirecting to the new home page&hellip;</p>
     <a class="mt-3 inline-block text-sm font-medium text-primary underline-offset-4 hover:underline" href="/">

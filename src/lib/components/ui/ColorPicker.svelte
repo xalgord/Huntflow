@@ -66,7 +66,7 @@
   .hf-accent-swatch {
     min-height: 0;
     background: var(--swatch-light);
-    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
     transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 

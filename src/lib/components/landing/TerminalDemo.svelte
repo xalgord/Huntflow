@@ -45,8 +45,8 @@
     background: #0a0a0a;
     box-shadow:
       0 0 0 1px rgb(255 255 255 / 0.1),
-      0 1px 1px rgb(0 0 0 / 0.02),
-      0 8px 16px -4px rgb(0 0 0 / 0.12),
-      0 24px 32px -8px rgb(0 0 0 / 0.16);
+      0 2px 2px rgb(0 0 0 / 0.04),
+      0 8px 16px -4px rgb(0 0 0 / 0.04),
+      0 24px 32px -8px rgb(0 0 0 / 0.08);
   }
 </style>

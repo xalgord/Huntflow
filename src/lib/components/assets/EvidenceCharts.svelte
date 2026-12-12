@@ -105,7 +105,7 @@
     chart?.destroy();
 
     const theme = chartTheme();
-    const neutral = theme.dark ? '#737373' : '#8f8f8f';
+    const neutral = theme.dark ? '#737373' : '#808080';
     const readinessColors: Record<string, string> = {
       'Report-ready': theme.categorical[5],
       'High signal': theme.severity.critical,

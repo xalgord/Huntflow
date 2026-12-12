@@ -54,12 +54,13 @@
   --hf-fill-hover: rgb(0 0 0 / 0.08);
   --hf-fill-strong: rgb(0 0 0 / 0.1);
   --hf-hairline: rgb(0 0 0 / 0.08);
-  --hf-hairline-strong: rgb(0 0 0 / 0.14);
+  --hf-hairline-strong: rgb(0 0 0 / 0.08);
   --hf-selection: hsl(var(--primary) / 0.08);
 
   /* Shadow-as-border and Geist elevation */
   --hf-ring: 0 0 0 1px rgb(0 0 0 / 0.08);
-  --hf-ring-hover: 0 0 0 1px rgb(0 0 0 / 0.16);
+  /* Hover intensifies with elevation rather than a darker ring (whisper-level, ≤ 0.08). */
+  --hf-ring-hover: var(--hf-ring), 0 2px 2px rgb(0 0 0 / 0.04), 0 8px 8px -8px rgb(0 0 0 / 0.04);
   --hf-input-focus: 0 0 0 1px rgb(0 0 0 / 0.4), 0 0 0 4px rgb(0 0 0 / 0.08);
   --hf-shadow-sm: var(--hf-ring), 0 2px 2px rgb(0 0 0 / 0.04);
   --hf-shadow-md: var(--hf-ring), 0 2px 2px rgb(0 0 0 / 0.04), 0 8px 8px -8px rgb(0 0 0 / 0.04);
@@ -86,7 +87,6 @@
   --hf-glass-selected: var(--hf-surface);
   --hf-glass-rim: transparent;
   --hf-glass-rim-soft: transparent;
-  --hf-glass-edge: rgb(0 0 0 / 0.16);
   --hf-glass-sheen: transparent;
   --hf-glass-shadow: 0 2px 2px rgb(0 0 0 / 0.04);
   --hf-glass-shadow-lg: 0 8px 16px -4px rgb(0 0 0 / 0.06);
@@ -156,7 +156,6 @@
     0 24px 32px -8px rgb(0 0 0 / 0.6);
   --hf-switch-knob: #ededed;
 
-  --hf-glass-edge: rgb(255 255 255 / 0.22);
   --hf-glass-shadow: 0 2px 2px rgb(0 0 0 / 0.32);
   --hf-glass-shadow-lg: 0 8px 16px -4px rgb(0 0 0 / 0.5);
 }
@@ -475,7 +474,7 @@
   }
 
   .hf-interactive:hover {
-    box-shadow: var(--hf-ring-hover), 0 2px 2px rgb(0 0 0 / 0.04), 0 8px 16px -4px rgb(0 0 0 / 0.06);
+    box-shadow: var(--hf-ring-hover), 0 8px 16px -4px rgb(0 0 0 / 0.04);
   }
 
   .hf-interactive:active {
@@ -777,8 +776,8 @@
     border-radius: 999px;
     background: var(--hf-switch-knob);
     box-shadow:
-      0 1px 2px rgb(0 0 0 / 0.16),
-      0 0 0 0.5px rgb(0 0 0 / 0.06);
+      0 0 0 1px rgb(0 0 0 / 0.08),
+      0 2px 2px rgb(0 0 0 / 0.04);
     transition:
       transform 200ms var(--hf-ease-out),
       background-color var(--hf-duration) ease;

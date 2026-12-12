@@ -398,7 +398,7 @@
     margin: 0;
     font-size: 0.9375rem;
     font-weight: 600;
-    letter-spacing: 0.005em;
+    letter-spacing: -0.02em;
     color: var(--hf-text-red);
   }
 

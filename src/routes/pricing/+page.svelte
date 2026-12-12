@@ -138,7 +138,7 @@
     on private offline installs.
   -->
   <main
-    class="flex min-h-screen flex-col items-center justify-center gap-3 px-4 text-center text-zinc-300"
+    class="flex min-h-dvh flex-col items-center justify-center gap-3 px-4 text-center text-zinc-300"
     aria-busy="true"
     aria-live="polite"
   >

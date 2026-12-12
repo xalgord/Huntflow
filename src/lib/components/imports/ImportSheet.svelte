@@ -253,7 +253,7 @@
         </p>
       {/if}
       <div
-        class="relative rounded-xl transition {dragging ? 'ring-2 ring-primary' : ''}"
+        class="relative rounded-xl transition focus-within:[box-shadow:var(--hf-input-focus)] {dragging ? 'ring-2 ring-primary' : ''}"
         style="background: var(--hf-fill)"
         role="group"
         aria-label="Import data"
