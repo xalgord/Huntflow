@@ -53,4 +53,29 @@ test.describe('theme switcher', () => {
     await page.getByRole('banner').getByRole('button', { name: 'Switch to dark theme' }).click();
     await expect.poll(() => isDark(page)).toBe(true);
   });
+
+  test('a saved theme that differs from the first paint swaps colours without fading', async ({ page }) => {
+    // First visit on a device: the appearance cache in localStorage is empty,
+    // so the page paints light, then the dark theme saved in IndexedDB (the
+    // demo seed) arrives. Colours must change in one step, not fade.
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.addInitScript(() => {
+      const runs: string[] = [];
+      (window as unknown as { __colourTransitions: string[] }).__colourTransitions = runs;
+      document.addEventListener(
+        'transitionrun',
+        (event) => {
+          if (/color|background|shadow/.test(event.propertyName)) runs.push(event.propertyName);
+        },
+        true
+      );
+    });
+    await seedDemoApp(page);
+
+    await expect.poll(() => isDark(page)).toBe(true);
+    const runs = await page.evaluate(
+      () => (window as unknown as { __colourTransitions: string[] }).__colourTransitions
+    );
+    expect(runs).toEqual([]);
+  });
 });

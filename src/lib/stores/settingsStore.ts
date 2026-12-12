@@ -36,8 +36,23 @@ function resolveTheme(theme: Settings['theme']): boolean {
 function applyTheme(theme: Settings['theme']): void {
   if (!browser) return;
   const dark = resolveTheme(theme);
-  document.documentElement.classList.toggle('dark', dark);
-  document.documentElement.classList.toggle('light', !dark);
+  const root = document.documentElement;
+  if (root.classList.contains('dark') !== dark) {
+    // Swap colours in one step. Without this, every button and surface
+    // fades from the old appearance for ~150ms: on a first visit (the
+    // appearance cache is empty, so the page paints light before the saved
+    // theme loads), after a sync from another device, or when the OS flips
+    // while on "system". setTheme() pauses transitions the same way.
+    root.classList.add('hf-theme-switching');
+    root.classList.toggle('dark', dark);
+    root.classList.toggle('light', !dark);
+    void getComputedStyle(root).color; // apply the new colours while transitions are off
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => root.classList.remove('hf-theme-switching'))
+    );
+  }
+  root.classList.toggle('dark', dark);
+  root.classList.toggle('light', !dark);
   const meta = document.querySelector('meta[name="theme-color"]:not([media])');
   meta?.setAttribute('content', dark ? '#000000' : '#fafafa');
 }
