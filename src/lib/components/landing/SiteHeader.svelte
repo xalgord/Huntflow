@@ -5,6 +5,7 @@
    * "Open App"; a page can pass its own through the `actions` slot.
    */
   import BrandMark from '$lib/components/brand/BrandMark.svelte';
+  import ThemeSwitcher from '$lib/components/ui/ThemeSwitcher.svelte';
   import { Github } from 'lucide-svelte';
 
   /** Marks a nav link as the current page. */
@@ -40,6 +41,7 @@
       {/each}
     </div>
     <div class="flex items-center gap-2">
+      <ThemeSwitcher variant="toggle" class="h-8 w-8" />
       <slot name="actions">
         <a href={REPO} class="hf-icon-button h-8 w-8" target="_blank" rel="noreferrer" aria-label="HuntFlow on GitHub">
           <Github size={16} aria-hidden="true" />

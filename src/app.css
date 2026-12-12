@@ -1232,6 +1232,21 @@
   }
 }
 
+/* Theme switch (src/lib/utils/theme.ts): colours change in one step, and
+   where view transitions exist the whole page cross-fades. */
+:root.hf-theme-switching,
+:root.hf-theme-switching *,
+:root.hf-theme-switching *::before,
+:root.hf-theme-switching *::after {
+  transition: none !important;
+}
+
+:root.hf-theme-vt::view-transition-old(root),
+:root.hf-theme-vt::view-transition-new(root) {
+  animation-duration: 260ms;
+  animation-timing-function: var(--hf-ease-in-out);
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-reveal='hidden'] {
     opacity: 1;

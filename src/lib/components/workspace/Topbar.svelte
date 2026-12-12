@@ -2,6 +2,7 @@
   import { goto } from '$app/navigation';
   import GlobalSearch from '$lib/components/workspace/GlobalSearch.svelte';
   import QuickAddMenu from '$lib/components/workspace/QuickAddMenu.svelte';
+  import ThemeSwitcher from '$lib/components/ui/ThemeSwitcher.svelte';
   import { sessionStore, targetStore, timerStore } from '$lib/stores';
   import { quickCaptureStore } from '$lib/stores/quickCaptureStore';
   import { formatTimer } from '$lib/utils/workspace';
@@ -69,6 +70,7 @@
       <PenSquare size={16} aria-hidden="true" />
     </button>
 
+    <ThemeSwitcher variant="toggle" />
     <QuickAddMenu />
 
     {#if !timerActive}

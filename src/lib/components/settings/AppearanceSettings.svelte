@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { setTheme } from '$lib/utils/theme';
   import { settingsStore } from '$lib/stores';
   import type { Settings } from '$lib/types';
   import ColorPicker from '$lib/components/ui/ColorPicker.svelte';
@@ -32,7 +33,7 @@
         role="radio"
         aria-checked={active}
         class="group flex flex-col items-center gap-2 text-xs font-medium {active ? 'text-zinc-50' : 'text-zinc-400'}"
-        on:click={() => settingsStore.setTheme(theme.id)}
+        on:click={() => void setTheme(theme.id)}
       >
         <span
           class="hf-theme-thumb hf-theme-thumb--{theme.id} relative block h-[54px] w-[84px] overflow-hidden rounded-lg transition {active

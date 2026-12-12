@@ -1,6 +1,7 @@
 <script lang="ts">
   /** Footer shared by the public marketing pages (landing, pricing). */
   import BrandMark from '$lib/components/brand/BrandMark.svelte';
+  import ThemeSwitcher from '$lib/components/ui/ThemeSwitcher.svelte';
 
   const REPO = 'https://github.com/xalgord/huntflow';
 
@@ -60,6 +61,9 @@
   </div>
   <div class="mx-auto mt-12 flex max-w-[1200px] flex-col gap-2 text-[0.75rem] text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
     <p>© 2026 HuntFlow by xalgorix · MIT License</p>
-    <p class="font-mono uppercase tracking-[0.02em]">Local-first · No telemetry</p>
+    <div class="flex items-center gap-4">
+      <p class="font-mono uppercase tracking-[0.02em]">Local-first · No telemetry</p>
+      <ThemeSwitcher />
+    </div>
   </div>
 </footer>

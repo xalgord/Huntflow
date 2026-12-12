@@ -42,6 +42,17 @@ function applyTheme(theme: Settings['theme']): void {
   meta?.setAttribute('content', dark ? '#000000' : '#fafafa');
 }
 
+let followingSystem = false;
+
+/** While the theme is "system", follow the OS when it flips light ↔ dark. */
+function followSystemAppearance(): void {
+  if (!browser || followingSystem) return;
+  followingSystem = true;
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+    if (value.theme === 'system') applyTheme('system');
+  });
+}
+
 /** Current appearance generation (see `Settings.designVersion`). */
 export const DESIGN_VERSION = 2;
 
@@ -128,6 +139,7 @@ async function load(): Promise<Settings> {
     loaded = true;
     source.set(settings);
     applyAppearance(settings);
+    followSystemAppearance();
     // Persist a one-time migration so it doesn't run again.
     if (settings.designVersion !== stored.designVersion) scheduleSave();
     return settings;
